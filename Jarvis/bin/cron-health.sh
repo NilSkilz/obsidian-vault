@@ -22,6 +22,7 @@ food nudge|$STATE/jarvis-food-nudge.log|26
 OT reminder|$STATE/jarvis-ot-reminder.log|26
 auth expiry check|$STATE/jarvis-auth-expiry.log|26
 vault git sync|$STATE/memory-git-sync.log|26
+config snapshot|$STATE/jarvis-config-snapshot.log|26
 finance sync|$HOME/finance/sync.log|30
 finance refresh poller|$STATE/jarvis-finance-poll.log|1
 weekly self-learn|$STATE/jarvis-self-learn.log|192
