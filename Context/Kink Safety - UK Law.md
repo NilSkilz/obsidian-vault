@@ -24,3 +24,17 @@ Legal reference on where private kink practice and images cross into criminal te
 - **The safe substitute** (used in the hot-iron scene idea): torch an iron where she can see and hear it, blindfold, then press an identical **freezer-cold** iron. It reads as a burn for a split second. Freezer cold only, never dry ice or colder, or you've given a real cold burn. Hot iron into a sand bucket before the cold one appears.
 
 Sources: gov.uk guidance on the Crime and Policing Act 2026 pornography offences and factsheet, decoded.legal commentary (Apr 2026).
+
+## Electric shock devices (22 Nov 2026, from the [[Little Yikes]] thread)
+
+The dividing line under **s.5 Firearms Act 1968** is what a thing is *designed or adapted for*, not its voltage. Dropping the output does not move something from one side to the other.
+
+- **Stun gun (any handheld unit built around a high-voltage shock module): prohibited weapon, up to 10 years.** Buying the parts is legal; assembling them is the offence.
+- **Disguised as something else** (a toy, a torch, a phone): **mandatory minimum 5 years.** This is what killed the original Little Yikes toy-shell build.
+- **TENS units and e-stim toys: legal**, same as any medical/sex-toy device. Rob's Boots EM43 is fine.
+- **Violet wands: legal**, sold openly in the UK. Resonant transformer, tiny current that stays on the skin surface, real visible arcs. This is the legal way to get the theatre.
+- **Genuine farm cattle prods: a tolerated grey area**, read as livestock tools rather than weapons, but "it depends on the type". Kink shops selling "prods" are selling either low-output e-stim wands (fine) or stun guns in a different case (not fine, and the shop selling it proves nothing).
+
+Practical takeaway Rob landed on: the original device did two jobs in one box, **theatre** (arc and crackle) and **bite** (pulse into skin). The legal kit splits them, violet wand for the arc, e-stim for the bite, with the design interest in the controller, the contact size and the burst rhythm.
+
+**Safety, regardless of legality:** below the waist only, never across the chest, nothing that crosses the heart, and never on someone suspended by the wrists. See [[reference_estim_kit]] and [[reference_scorpion_device]].

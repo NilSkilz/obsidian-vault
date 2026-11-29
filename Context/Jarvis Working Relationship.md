@@ -139,6 +139,9 @@
 
 **2026-11-22, not judge and arbiter.** On the [[Little Yikes]] thread, Rob pushed back after two rounds of legal/safety warnings: "I'm not really wanting you to be judge and arbiter of what I do. I appreciate the knowledge, but the guardrails are for me to decide." He also clarified he wanted to understand how the original device worked as a project, not necessarily to build the illegal version. Standing approach: on legal/safety-sensitive builds, state the risk clearly once (facts, sources, the actual legal line), then drop it and answer what he actually asked. Don't repeat the warning across follow-up messages in the same thread even if he's still probing the risky option, unless new facts change the picture. Same shape as [[feedback_land_it_once]] but for legal/safety topics rather than emotional spirals.
 
+**2026-11-27, keep floating, don't champion.** Three rounds into the Christmas-gift hunt for Aimee I'd started closing: a full build plan for a woodland hot tub, "my pick is X" on every list. Rob: *"I like the idea, but... don't go all in on an idea just yet. keep floating things."* The lesson is a refinement of [[feedback_design_show_options]], not a contradiction of it. **Pick a winner when he's choosing between finished options; stay neutral while he's still working out what he's even looking for.** In that earlier mode his reactions are the data ("she'd be too anxious", "too on the nose", "the hoop is private, not showy"), and each one reshapes the brief. Championing a favourite makes him argue with me instead of telling me what he's noticed. Keep the spread wide, keep each item to a line or two, and let him say "hmm" at things. Same week, same shape: on the Kernow Labs cold email he rejected my first draft wholesale ("way too on the nose") and reframed the whole pitch himself. Early drafts are for finding the angle, not for approval.
+
+
 ## Tags
 #working-relationship #jarvis #collaboration #communication #mandate #standards
 
