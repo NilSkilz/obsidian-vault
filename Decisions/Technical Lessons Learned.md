@@ -10,6 +10,10 @@ A Fusion Scripts-and-Add-Ins script only shows up if it sits in its own folder w
 
 Separately: generating a Fusion API script and smoke-testing its build123d/headless twin (STEP/STL export looks right) is not the same as the script working *in Fusion*. Rob ran it and the resulting model was wrong ("looked rubbish") despite the exported geometry checking out offline. Treat a Fusion API script as unverified until Rob has actually run it in Fusion and eyeballed the result.
 
+## Local cutout scripts don't cut it for photo edits; point Rob at Gemini instead (2026-11-29)
+
+Rob tried the local rembg+OpenCV background-cutout/restyle pipeline on a real photo and called it out as not great. For actual photo editing (background removal/restyle, mood/colour work), the better free option is Google Gemini ("Nano Banana"): prompt-driven edits in a browser, keeps the subject looking like themselves, ~20 free images/day, can iterate in the same chat. Two caveats to flag when suggesting it: content filters are twitchy on rope/skin and may refuse or over-sanitise; and uploads go to Google and can be used for training on the free tier, so think twice before sending anything identifiable. If Gemini refuses, Photopea (browser Photoshop clone, free, no AI filter) or Canva's background remover are the fallback. Don't reach for a local rembg/OpenCV script as the first move on a real edit Rob cares about.
+
 ## Chrome auto-translate crashes React's removeChild, and it looks like your bug (2026-10-03, Tethered)
 
 GlitchTip flagged `NotFoundError: removeChild`, 5 hits in 10 minutes, one Android Chrome user (Spanish locale, Peru) hitting the sign-in modal. Looked like a modal-switching bug in Tethered's own code. It wasn't: Chrome's page-translate feature wraps text nodes in `<font>` tags behind React's back, so when React goes to remove a node it moved, the DOM has already changed under it (facebook/react#11538). Any English-site user with a non-English browser locale can trigger this on any view transition, not just this modal.

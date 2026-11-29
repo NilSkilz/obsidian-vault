@@ -109,3 +109,10 @@ Rob flagged cost (motor + sensor) as the main blocker. Findings:
 ## Edge Lab simulator (18 Nov 2026)
 
 Sensor ordered (XGZP6847A 0-40 kPa from AliExpress). While it ships: **Edge Lab**, a browser simulator of the plug + detector + machine controller. Private artifact: https://claude.ai/artifact/FLJ6D6bxz3GjakV4w4xt8N, source `Projects/Fuck-io Edge Lab.html`. Simulated body (arousal build, clenches, point of no return, 8-12 contractions ~0.8s apart, fidgets, thrust bleed into the plug), realistic sensor + ESP32 ADC path, nogasm-style detector (fast EMA, slow baseline frozen up to 3s during clenches, score accumulates excess over sensitivity, exponential decay), edge / release-after-N / manual modes. Headless check at defaults: ~80-90% true arousal at most edges, about 1 slip per 10 min once the body runs hot, so there's real tuning to do. The detector pseudocode in the page is the port target for firmware.
+
+## Spin-off idea: flashable vibrator (29 Nov 2026)
+
+Rob asked whether anyone does an open source, flashable vibe with your own patterns. Findings:
+- **No mainstream open-firmware vibe exists.** The open ecosystem works on the *control* side instead: buttplug.io / Intiface, with Lovense's BLE protocol fully documented in STPIHKAL (plain-text commands like `Vibrate:N;`). Patterns live on the host, not the toy.
+- **Flashing a commercial toy has been done once publicly:** smealum's `butthax` (Lovense Hush, nRF52, custom image pushed over BLE DFU). Dated (2018-19), assume Lovense has since locked/signed DFU; brick risk.
+- **Recommended route: brain transplant.** Cheap rechargeable wand/bullet for the shell + motor + battery, swap the board for a XIAO ESP32-C3 / nRF52840 + MOSFET. Our firmware, patterns via web UI, and optionally emulate the Lovense BLE protocol so XToys/Intiface/Lovense-style apps drive it for free. Same ESP32 + web app stack as Fuck-io, could take the Edge-o-Matic arousal signal later.

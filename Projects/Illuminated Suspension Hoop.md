@@ -15,3 +15,5 @@ Tangent idea, raised 27 Nov 2026 (not a gift). No off-the-shelf lit shibari susp
 **27 Nov, IKEA KABBLEKA:** Rob is buying one to try, planning to cut it for parts. Not addressable: 5V DC, max 15W, cut only at the marked black lines. Dimmable version = single warm white; adjustable-colour version changes the whole strip at once, no chasing effects. Offcuts are usable: solder onto the copper pads at the cut mark, reseal with clear neutral-cure silicone if sleeved. 5V suits an 18650+boost or a power bank directly. For the dimmable version, ESP32 + one logic-level MOSFET (IRLZ44N-class) gives WLED single-channel PWM dimming/breathing. Adjustable-colour offcuts are riskier, channel count at the cut (2 = single colour, 3-4 = channels) needs checking in person before planning around it.
 
 Rough budget either way: ~£25-40 with the ESP32.
+
+**29 Nov, first live test:** works. Continuous ring with no visible dots, KABBLEKA diffusion holds up in use. Shoot tip for next time: a dark backdrop or a short black sleeve over the rope above the ring would make editing almost unnecessary (the cutting-out had to work around the ceiling hardware/hook this time).
