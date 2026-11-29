@@ -14,3 +14,8 @@ Format per entry:
 **Option:** what I'd do about it
 **Risk:** what could go wrong / why I didn't just do it
 ```
+
+## 2026-11-29: Proxmox host reboot pending (kernel update)
+- Problem: updates.sh upgraded the host kernel; reboot needed to load it.
+- Option: Rob picks a quiet window and reboots; everything is down ~5 min and the dead CMOS battery may need F1 at the console.
+- Risk: whole house stack (HA, me) goes dark until booted. Not urgent.
