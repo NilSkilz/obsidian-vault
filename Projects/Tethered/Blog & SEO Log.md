@@ -1460,3 +1460,9 @@ Shelf after this run: four open jobs.
 ### Update 30 Nov 10:45: render fix done (Rob said yes)
 
 Commit `fb1049d` on develop, not pushed. The prerender now stamps `data-prerender-path` on `#root`; `main.tsx` captures that markup before `createRoot` wipes it (`src/lib/prerenderSnapshot.ts`), and `BlogPostPage` / `BlogListPage` render it as their loading state instead of the spinner when the path matches. tsc clean, 537 tests (8 new) pass, build green. Shelf job "yes or no on the render fix" is answered. Next: once it is live, re-run the Googlebot probe (expect no 0-char frames), then request indexing on `best-ds-task-apps-compared` and `fireplay-101`.
+
+### Update 30 Nov 21:05: render fix verified on the live site
+
+Googlebot-UA render probe against production: `fireplay-101` returns 200 with the full 7,326-char article (H1 correct, 9 H2s, canonical self-referencing, Article JSON-LD, no 404 language); `best-ds-task-apps-compared` returns 14,241 chars likewise. `data-prerender-path` is present in the served HTML, so the prerender snapshot path is live. Prediction from the diagnosis holds: nothing blank for Googlebot to soft-404.
+
+Next and last step: request indexing on both URLs in Search Console. My GSC credential is read-only (analytics + sitemaps), so this one is Rob's click, not mine.
