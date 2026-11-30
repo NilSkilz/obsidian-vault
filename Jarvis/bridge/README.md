@@ -55,6 +55,29 @@ pasted Mary thread) had to be hand-tagged with sed. If live `classify_topic`
 hits the same refusal it falls back to the previous topic, which is the right
 behaviour anyway; expect the odd sticky misfile on explicit messages.
 
+## Replies to cron messages (2026-11-30)
+
+Cron scripts send to Telegram with their own curl, so the bridge never saw
+them: Rob replied "Fix it pls" to the weekly SEO review and it got filed
+under an unrelated thread (second time). Two fixes:
+
+- **Telegram replies carry the quote.** When an incoming message has
+  `reply_to_message`, `reply_context()` prepends
+  `[Replying to your message: "<first 800 chars, one line>"]` to his text,
+  so it reaches `classify_topic` (which now reads 1500 chars of the message,
+  not 500), the run prompt and the conversation log. Works for text, voice,
+  photos, files and fold-ins. Collapsed to one line so it can't fake an
+  entry start in the log.
+- **Cron sends are logged.** `Jarvis/bin/tg-convo-log.sh <slug> <text> [chat_id]`
+  appends `[<slug>] Jarvis [<stamp>]: (automated <slug> message) ...` to
+  Rob's `conversation.log` (one flock-guarded append; continuation lines that
+  look like an entry start get a leading space; no-op for any chat that isn't
+  Rob's). Every script in `Jarvis/bin` that messages Rob calls it after its
+  send (briefing, blog-suggest, email/slack/glitchtip checks, contract-hunt,
+  nudges, reminders, EV alerts...). **Any new script that messages Rob must
+  call it too.** Not hooked: `jarvis-voice.sh` (called mid-run, the run's own
+  reply is already logged).
+
 ## Fold-ins (2026-08-24)
 
 A plain text message that lands while a job is running is **folded into the

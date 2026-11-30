@@ -141,6 +141,7 @@ BRIEF="$("$CLAUDE_BIN" -p "$PROMPT" --model claude-opus-5 --dangerously-skip-per
     curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
       --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
       --data-urlencode "text=${FB}" >/dev/null || true
+    /data/memory/Jarvis/bin/tg-convo-log.sh "${MODE}-brief" "${FB}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
     echo "$(date -Iseconds) sent comms/mood-only fallback"
   fi
   exit 0
@@ -152,5 +153,6 @@ echo "$BRIEF"
 curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
   --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
   --data-urlencode "text=${BRIEF:0:4000}" >/dev/null
+/data/memory/Jarvis/bin/tg-convo-log.sh "${MODE}-brief" "${BRIEF:0:4000}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
 
 echo "----- $(date -Iseconds) briefing ($MODE) end -----"

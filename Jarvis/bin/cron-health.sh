@@ -100,4 +100,5 @@ if [ -f "$TCONF" ]; then
   curl -sS --max-time 10 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
     -d "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=${MSG}" >/dev/null \
     && echo "pinged Rob" >> "$LOG" || echo "telegram send failed" >> "$LOG"
+  /data/memory/Jarvis/bin/tg-convo-log.sh cron-health "${MSG}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
 fi

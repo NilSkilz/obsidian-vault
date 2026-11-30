@@ -36,4 +36,5 @@ MSG="How's today been on the whole? Give me a 1-5 (1 rough, 5 great) or just tel
 curl -sS --max-time 10 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
   --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
   --data-urlencode "text=🌤 ${MSG}" >/dev/null || true
+/data/memory/Jarvis/bin/tg-convo-log.sh mood-nudge "🌤 ${MSG}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
 echo "nudged for mood"

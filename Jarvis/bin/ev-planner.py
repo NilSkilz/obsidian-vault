@@ -97,6 +97,13 @@ def tg(text, who=None):
             urllib.request.urlopen(f"https://api.telegram.org/bot{TG['TELEGRAM_BOT_TOKEN']}/sendMessage", data, timeout=15)
         except Exception as e:
             print("telegram failed", cid, e, file=sys.stderr)
+        # Bridge sees cron sends (tg-convo-log.sh no-ops for any chat but Rob's).
+        try:
+            import subprocess
+            subprocess.run([os.path.join(os.path.dirname(os.path.abspath(__file__)), "tg-convo-log.sh"),
+                            "ev-charging", text, str(cid)], capture_output=True, timeout=15, check=False)
+        except Exception:
+            pass
 
 
 def flag(name, today):

@@ -47,4 +47,5 @@ esac
 curl -sS --max-time 10 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
   --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
   --data-urlencode "text=🍽 ${MSG}" >/dev/null || true
+/data/memory/Jarvis/bin/tg-convo-log.sh food-nudge "🍽 ${MSG}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
 echo "nudged for $MEAL"

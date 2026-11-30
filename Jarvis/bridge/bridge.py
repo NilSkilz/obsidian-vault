@@ -484,7 +484,7 @@ def classify_topic(text, person):
         "Active threads (oldest first; slug {broad tags}: a line from the thread):\n"
         + ("\n".join(threads) or "(none yet)")
         + "\n\nLast lines of the conversation:\n" + "\n".join(flat[-8:])
-        + f"\n\nNew message from {who}: {text[:500]}\n\n"
+        + f"\n\nNew message from {who}: {text[:1500]}\n\n"
         "Answer with ONE slug and nothing else. Reuse an active slug if the message continues that thread; "
         "short replies like \"yes do that\" continue the thread of the lines directly above. Only mint a new "
         "lowercase-kebab-case slug (max 20 chars) for a genuinely new subject. Use general for greetings or "
@@ -1252,7 +1252,9 @@ def process(chat, text, image_path=None, file_path=None, person=None):
 
 def worker_loop():
     while True:
-        chat, text, voice, photo, doc = JOBS.get()
+        job = JOBS.get()
+        chat, text, voice, photo, doc = job[:5]
+        quoted = job[5] if len(job) > 5 else None
         BUSY.set()
         image_path = None
         file_path = None
@@ -1283,6 +1285,8 @@ def worker_loop():
                     continue
                 if not text:
                     text = f"(sent a file: {name}, no caption)"
+            if quoted:
+                text = f"{quoted}\n{text}"
             process(chat, text, image_path, file_path)
         except Exception as e:
             log(f"worker error: {e}")
@@ -1364,6 +1368,25 @@ def admin_command(chat, text):
         JOBS.put((int(target), pend.get("text"), pend.get("voice"), pend.get("photo"), pend.get("doc")))
 
 
+REPLY_QUOTE_CHARS = 800
+
+
+def reply_context(msg):
+    """When Rob uses Telegram's reply feature, return a one-line prefix quoting the
+    message he replied to, else None. Cron scripts send via their own curl, so the
+    quoted text is often the ONLY copy of what "it" refers to. Collapsed to a single
+    line so it can never fake an entry start in conversation.log."""
+    r = msg.get("reply_to_message") or {}
+    q = r.get("text") or r.get("caption") or ""
+    q = " ".join(q.split())
+    if not q:
+        return None
+    if len(q) > REPLY_QUOTE_CHARS:
+        q = q[:REPLY_QUOTE_CHARS] + "..."
+    whose = "your message" if (r.get("from") or {}).get("is_bot") else "an earlier message"
+    return f'[Replying to {whose}: "{q}"]'
+
+
 def main():
     offset = int(OFFSET_FILE.read_text()) if OFFSET_FILE.exists() else 0
     log(f"bridge started (agentic; model={MODEL}, people={sorted(p['name'] for p in PEOPLE.values())})")
@@ -1406,6 +1429,9 @@ def main():
             if person is None:
                 handle_unknown(chat, msg, text, voice, photo, doc)
                 continue
+            quoted = reply_context(msg)
+            if quoted:
+                log(f"<< (reply to: {quoted[:80]})")
             if person.get("role") == "rob" and text and text.strip().startswith(("/allow", "/deny", "/people")):
                 admin_command(chat, text.strip())
                 continue
@@ -1463,14 +1489,14 @@ def main():
                     with CURRENT_LOCK:
                         inj = CURRENT["inject"] if CURRENT["chat"] == chat else None
                         cur_topic = CURRENT["topic"]
-                    if inj and inj(text):
+                    if inj and inj(f"{quoted}\n{text}" if quoted else text):
                         # Fold-ins skip the classifier: mid-job messages continue
                         # the live run's topic (and must not add latency).
-                        append_convo(f"{person['name']}: {text}", person, topic=cur_topic)
+                        append_convo(f"{person['name']}: " + (f"{quoted}\n{text}" if quoted else text), person, topic=cur_topic)
                         log(f"<< folded into live run: {text[:60]}")
                         continue
                 send(chat, "Noted, I'll pick this up right after the current job.")
-            JOBS.put((chat, text, {"file_id": voice["file_id"]} if voice else None, photo, doc))
+            JOBS.put((chat, text, {"file_id": voice["file_id"]} if voice else None, photo, doc, quoted))
 
 
 if __name__ == "__main__":

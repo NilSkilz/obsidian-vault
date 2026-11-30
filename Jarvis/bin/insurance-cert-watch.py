@@ -63,6 +63,12 @@ def telegram(chat, text):
     urllib.request.urlopen(
         f"https://api.telegram.org/bot{TG['TELEGRAM_BOT_TOKEN']}/sendMessage", data, timeout=15
     ).read()
+    # Bridge sees cron sends (tg-convo-log.sh no-ops for any chat but Rob's).
+    try:
+        subprocess.run([str(Path(__file__).resolve().parent / "tg-convo-log.sh"), "insurance-cert", text, str(chat)],
+                       capture_output=True, timeout=15, check=False)
+    except Exception:
+        pass
 
 
 def remove_cron():

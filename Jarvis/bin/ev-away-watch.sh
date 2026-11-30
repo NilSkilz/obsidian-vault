@@ -16,7 +16,8 @@ END=$(date -d "today $UNTIL" +%s)
 
 get() { curl -s -m 10 -H "Authorization: Bearer $HA_TOKEN" "$HA_URL/api/states/$1" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("state","?"))' 2>/dev/null || echo "?"; }
 tg() { curl -sS -m 10 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-  --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$1" >/dev/null; }
+  --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$1" >/dev/null
+  /data/memory/Jarvis/bin/tg-convo-log.sh ev-charging "$1" >/dev/null 2>&1 || true; }  # bridge sees cron sends (tg-convo-log.sh)
 age() { python3 -c 'import sys,datetime; print(int((datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(sys.argv[1])).total_seconds()))' "$1" 2>/dev/null || echo 999999; }
 
 echo "$(date '+%F %T') watching until $UNTIL" >> "$LOG"

@@ -24,6 +24,7 @@ MSG="$(printf '%b' "$MSG")"
 curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
   --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
   --data-urlencode "text=${MSG:0:4000}" >/dev/null
+/data/memory/Jarvis/bin/tg-convo-log.sh reminder "${MSG:0:4000}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
 
 # Fire once: strip this reminder's line (matched by its unique tag) out of the crontab.
 ( crontab -l 2>/dev/null | grep -v "reminder-oneshot.sh $TAG" ) | crontab - || true

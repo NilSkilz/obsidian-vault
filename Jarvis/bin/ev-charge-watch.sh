@@ -21,7 +21,8 @@ import json,sys,datetime
 t=json.load(sys.stdin).get("attributes",{}).get("last_triggered")
 print(int((datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(t)).total_seconds()) if t else 10**9)' 2>/dev/null || echo 1000000000; }
 tg() { curl -sS -m 10 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-  --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$1" >/dev/null; }
+  --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$1" >/dev/null
+  /data/memory/Jarvis/bin/tg-convo-log.sh ev-charging "$1" >/dev/null 2>&1 || true; }  # bridge sees cron sends (tg-convo-log.sh)
 lt() { python3 -c "import sys; sys.exit(0 if float(sys.argv[1])<float(sys.argv[2]) else 1)" "$1" "$2" 2>/dev/null; }
 # Wifi association on the UDM: the real "is the charger alive" tell (see the trip notes below).
 podwifi() { curl -sk -m 10 -H "X-API-KEY: $UNIFI_API_KEY" "https://${UNIFI_HOST:-192.168.1.1}/proxy/network/api/s/default/stat/sta" \

@@ -30,6 +30,7 @@ send_tg() {
   curl -s --max-time 15 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
     --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
     --data-urlencode "text=${1:0:4000}" >/dev/null || echo "telegram send failed"
+  /data/memory/Jarvis/bin/tg-convo-log.sh seo-review "${1:0:4000}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
 }
 
 # Fresh view of the week's work. Fetch is nice-to-have; the local checkout is

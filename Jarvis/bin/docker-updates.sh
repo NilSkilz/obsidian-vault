@@ -105,5 +105,6 @@ if [ ${#PROBLEMS[@]} -gt 0 ] && [ "$MODE" = "apply" ] && [ -f "$TCONF" ]; then
   msg="🐳 Docker updates need a look:"$'\n'"$(printf '%s\n' "${PROBLEMS[@]}")"
   curl -sS --max-time 10 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
     --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=${msg}" >/dev/null || echo "telegram send failed"
+  /data/memory/Jarvis/bin/tg-convo-log.sh docker-updates "${msg}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
 fi
 echo "----- $(date -Iseconds) done -----"

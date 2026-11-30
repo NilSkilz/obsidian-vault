@@ -82,6 +82,7 @@ case "$OUT" in
         --data-urlencode "text=💬 ${OUT}" >/dev/null \
         && { echo "pinged Rob"; echo "$(date +%Y-%m-%d) $(date +%H:%M) pinged" >>"$STATS"; } \
         || echo "telegram send failed"
+      /data/memory/Jarvis/bin/tg-convo-log.sh slack-check "💬 ${OUT}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
     fi
     ;;
 esac

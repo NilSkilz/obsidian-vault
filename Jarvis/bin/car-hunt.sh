@@ -230,6 +230,8 @@ if [ -n "$MSG" ] && [ "$SEED" != "1" ]; then
       --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
       --data-urlencode "text=🚗 New in the car hunt:
 ${MSG}" >/dev/null || echo "telegram send failed"
+    /data/memory/Jarvis/bin/tg-convo-log.sh car-hunt "🚗 New in the car hunt:
+${MSG}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
     echo "pinged Rob"
   fi
 else

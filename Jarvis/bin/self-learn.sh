@@ -35,6 +35,7 @@ send_tg() {
   curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
     --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
     --data-urlencode "text=${1:0:4000}" >/dev/null || true
+  /data/memory/Jarvis/bin/tg-convo-log.sh self-learn "${1:0:4000}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
 }
 
 if [ ! -f "$CONVO" ]; then

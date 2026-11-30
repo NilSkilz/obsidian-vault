@@ -31,4 +31,5 @@ echo "$(date '+%F %T') STOPPED soc=$SOC est=$EST" >> "$S/log"
 NEXT=$(crontab -l | grep -q ev-start-once.sh && echo " Restarts 00:30 on the cheap rate." || echo "")
 curl -sS -m 10 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
   --data-urlencode "text=⏸️ MG4 paused at ~$(printf '%.0f' "$EST")% ($(date +%H:%M)).$NEXT" >/dev/null
+/data/memory/Jarvis/bin/tg-convo-log.sh ev-charging "⏸️ MG4 paused at ~$(printf '%.0f' "$EST")% ($(date +%H:%M)).$NEXT" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
 done_

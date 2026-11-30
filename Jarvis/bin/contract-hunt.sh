@@ -61,6 +61,8 @@ if [ -s "$RETRYQ" ] && [ "$DRYRUN" != "1" ]; then
         --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
         --data-urlencode "text=💼 Applied on your behalf (retry after JobServe's bot-wall cleared):
 ${rtitle}" >/dev/null || echo "telegram send failed"
+      /data/memory/Jarvis/bin/tg-convo-log.sh contract-hunt "💼 Applied on your behalf (retry after JobServe's bot-wall cleared):
+${rtitle}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
     elif [ "$rrc" -eq 2 ] && [ "$((attempts+1))" -lt 3 ]; then
       echo "retry-queue: '$rtitle' still walled (attempt $((attempts+1)) of 3), keeping"
       printf '%s\t%s\n' "$((attempts+1))" "$job" >>"$RQTMP"
@@ -74,6 +76,11 @@ ${rtitle}
 It needs one human click, cover note is already written. Apply here:
 https://www.jobserve.com/gb/en/W${rid}.jsap
 Cover: ~/contract-hunt/out/cover-auto-${rid}.txt" >/dev/null || echo "telegram send failed"
+      /data/memory/Jarvis/bin/tg-convo-log.sh contract-hunt "💼 Auto-apply kept hitting JobServe's Verify Human wall for:
+${rtitle}
+It needs one human click, cover note is already written. Apply here:
+https://www.jobserve.com/gb/en/W${rid}.jsap
+Cover: ~/contract-hunt/out/cover-auto-${rid}.txt" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
     fi
   done <"$RETRYQ"
   mv "$RQTMP" "$RETRYQ"
@@ -218,6 +225,8 @@ if [ "$APPLIED_N" -gt 0 ] && [ "$DRYRUN" != "1" ]; then
     --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
     --data-urlencode "text=💼 Applied on your behalf just now:
 ${SENT_MSG}Full detail in tonight's brief as usual." >/dev/null || echo "telegram send failed"
+  /data/memory/Jarvis/bin/tg-convo-log.sh contract-hunt "💼 Applied on your behalf just now:
+${SENT_MSG}Full detail in tonight's brief as usual." >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
 fi
 
 # Twine matches can't be auto-applied (no API; applying needs Rob's login and
@@ -239,6 +248,8 @@ if [ -n "$TWINE_MSG" ]; then
       --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
       --data-urlencode "text=💼 Twine match worth a look (I can't apply there, free tier = 1 pitch/day, needs your login):
 ${TWINE_MSG}" >/dev/null || echo "telegram send failed"
+    /data/memory/Jarvis/bin/tg-convo-log.sh contract-hunt "💼 Twine match worth a look (I can't apply there, free tier = 1 pitch/day, needs your login):
+${TWINE_MSG}" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
   fi
 fi
 
@@ -249,6 +260,8 @@ if [ "$FAILED_N" -gt 0 ] && [ "$DRYRUN" != "1" ]; then
     --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
     --data-urlencode "text=💼 Tried to auto-apply and it fell over, might want a look:
 ${FAILED_MSG}Log: ~/.local/state/jarvis-contract-hunt.log" >/dev/null || echo "telegram send failed"
+  /data/memory/Jarvis/bin/tg-convo-log.sh contract-hunt "💼 Tried to auto-apply and it fell over, might want a look:
+${FAILED_MSG}Log: ~/.local/state/jarvis-contract-hunt.log" >/dev/null 2>&1 || true  # bridge sees cron sends (tg-convo-log.sh)
 fi
 
 # Alert emails are actioned: bin them (Deleted Messages, 30-day recovery).
