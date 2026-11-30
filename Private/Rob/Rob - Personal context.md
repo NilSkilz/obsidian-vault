@@ -83,6 +83,7 @@ Two things shifted in the 25 Aug conversation, both worth carrying forward.
 - Mastery is fed by **output**. Flat stretches line up with stretches where he's been consuming (kit, parties, the next scene) rather than making. Since the saline rig went quiet he's had a thin run of it.
 - Wanting photos afterwards is **not** the shameful thing he treats it as. Rope and impact are crafts; the photo is the finished object. Painters don't feel hollow for wanting the painting. The question worth asking is whether he wants the picture or the audience, and "both" is a fine answer.
 - He's not lacking the mastery, he's lacking the **receipts**: it's visible in his tech life and invisible in his kink life. That's a portfolio problem, not an identity crisis. "How I built this" lands with the respect crowd far harder than a body shot. Steer him that way when he's flat.
+- Lived example, 30 Nov 2026: posted the halo suspension photo ([[Illuminated Suspension Hoop]]) to a scene Discord he's not very active on, with a caption built around "a light I built" and "getting back into proper photography" rather than the image alone. Exactly the receipts-not-body-shot move above, and he chose it unprompted.
 
 ## Frameworks he built
 
