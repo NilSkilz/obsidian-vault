@@ -98,3 +98,9 @@ Floated (non-forest, all unwrap-able, nothing anxiety-making):
 - Earlier non-forest options still standing: heated throw, Gucci Guilty £49 at Boots (to 8 Dec), Kindle Colorsoft (unverified).
 
 **Confirmed list so far:** weighted blanket, trail camera, tree tent.
+
+## 2026-11-30 (weighted blanket: fleece/fluffy)
+Rob wants fleece/fluffy, not the plain Silentnight. He sent a Sivio reversible (Amazon B0GGNS2Z29), Amazon blocked me reading it so price unknown.
+- **Ooble Weighted Sherpa, grey:** sherpa one side, plush fleece the other, 6.9kg, MACHINE WASHABLE, free UK delivery. "From £28.49, was £69.99" (the from price is probably the 127x152 size; 150x203 price unread). ooblehome.com/product/weighted-sherpa-blanket-grey/
+- **OHS / Brentfords Teddy Fleece 8kg, 150x200:** ~£28 at Argos (green £27.99, charcoal £28.99) or Tesco Marketplace £27.99. Snag: hand wash only.
+- For reference, Silentnight 9kg (not fleece) is ~£44 at Tesco now, not the £67.99 noted earlier.
