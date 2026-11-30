@@ -1319,3 +1319,140 @@ Shelf after this run: four open jobs.
 - Whether Bing's "how to keep rules for sub in a d/s dynamic" placing recurs, and whether the October assistant-shaped consent cluster comes back
 - AlternativeTo: is the 16 Nov submission approved, and if it is still absent after a fortnight, resubmit under a disambiguated name
 - Whether Kneel publishes further, and in particular whether its comparison post ever grows a safety section. That is the clock on the safety pitch
+
+## 2026-11-30
+
+Second quiet repo week: still nothing since 16 Nov, so this is another pure measurement week. Two things happened anyway, one bad and one genuinely good, and chasing the bad one down found a root cause that explains the whole indexing picture since the blog launched.
+
+### Broken: every blog post renders as a blank spinner, and that is why Google soft-404s them
+
+**What changed.** `best-ds-task-apps-compared` moved from "Crawled, currently not indexed" to **Soft 404**. Google crawled it this morning (30 Nov 08:47) with `pageFetchState: SUCCESSFUL`, against the current, correct HTML. That kills last week's reading of the `fireplay-101` Soft 404 as a stale leftover from the slug change. Two posts now carry the verdict, and one of them was just re-crawled clean.
+
+**What is actually happening.** The prerendered HTML is fine. The app throws it away.
+
+`src/main.tsx:74` mounts with `ReactDOM.createRoot(...).render(...)`, not `hydrateRoot`. `createRoot().render()` wipes whatever is inside `#root`, so the prerendered article is destroyed the instant the bundle boots. `src/pages/blog/BlogPostPage.tsx:17` then starts with `loading = true`, and lines 98 to 104 return a full-screen spinner with no text in it while the post is fetched. The article only reappears when that fetch resolves.
+
+Measured in headless Chrome on the live site, as Googlebot mobile, sampling `document.body.innerText` every 250ms from DOMContentLoaded:
+
+| Page | Visible text at 0 to 500ms | After | Google's verdict |
+|---|---|---|---|
+| `/` (home) | **5,171 chars, H1 present** | unchanged | **Indexed**, and the only page taking impressions |
+| `/blog` | 204 chars (heading only) | 3,172 | Crawled, not indexed |
+| `best-ds-task-apps-compared` | **0** | 14,260 at ~900ms | **Soft 404** |
+| `fireplay-101` | **0** | 7,345 at ~750ms | **Soft 404** |
+| `solo-play-safety-guide` | **0** | 10,358 at ~750ms | Indexed (crawled 20 Nov) |
+| `negotiating-consent-checklist` | **0** | 8,240 at ~750ms | not in GSC yet |
+
+The correlation is clean: the one page that never blanks is the one page Google reliably indexes. Every page that blanks has an indexing problem.
+
+Confirming detail from the same probe: at 0ms `document.body.textContent` is 134,328 chars while `innerText` is 0. The DOM is not empty, it is a 134KB Amplify theme `<style>` block (`display: none`) plus a dark full-viewport div containing a `spinner-border`. With JavaScript blocked the same URL shows 14,187 visible chars immediately, which is the prerender doing its job right up until the bundle undoes it.
+
+**Why this explains the Bing and Google split too.** Bing leans on the raw HTML and is ranking the content at positions 4 to 7 (below). Google renders JavaScript, and its renderer works to a budget rather than waiting politely. A snapshot taken inside that 500 to 900ms window is a page with no text on it, which is the definition of a soft 404. Same site, same content, opposite verdicts, and the difference is exactly the thing the renderer sees.
+
+This is the leading explanation rather than a proven one, because Google's actual render snapshot is not visible to me. It fits every data point available, and nothing else found this week fits any of them.
+
+**Fix shape.** Not a straight `hydrateRoot` swap: the prerender is a snapshot pipeline, so the markup will not match React's first render and hydration would mismatch. The low-risk version is to stop `BlogPostPage` rendering a contentless spinner, by seeding its initial state from the prerendered markup already in the document (or by rendering the prerendered HTML as the loading state instead of a spinner), so there is never a frame with no article in it. `BlogListPage` needs the same treatment for its 204-char window. Code job, mine, one sitting, and it is the single highest-leverage change available on the site.
+
+### Moved: Bing's best non-branded week ever, and the assistant queries came back
+
+Week of 27 Nov, from the Bing Webmaster API: **six non-branded queries**, against one the week before.
+
+| Query | Position |
+|---|---|
+| `bdsm tethering` | 1 |
+| `how do you negotiate rules with a partner before starting a dynamic` | 4 |
+| `how should players set consent and boundaries before intense scenes -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org` | 4 |
+| `submissive task list` | 6 |
+| `how often should partners review rules and renegotiate their dynamic` | 7 |
+| `tasks for a submissive` | 10 (2 impressions) |
+| `bdsm app` | 101 |
+
+The third row is the one that matters. No human types a query with six `-site:` exclusions and a `-filetype:pdf` on the end. That is a retrieval tool stripping Reddit, Quora and Wikipedia out of its sources, and Tethered came back at position 4 for it. It directly answers last week's open question about whether the October assistant-shaped consent cluster would recur: it did, four to six weeks later, in a stronger form, and this time alongside ordinary human queries too.
+
+Pages earning it, from Bing page stats: `negotiating-consent-checklist` (7 impressions, avg position 5 and 4), `setting-rules-ds-dynamic` (positions 6 and 2), `task-ideas-for-submissives` (position 9). The practical how-to guides are what machines retrieve. That is now three separate weeks of the same signal.
+
+**Google re-fetched the sitemap on its own.** Last downloaded 26 Nov 18:48, and it now holds all 17 URLs including `/signup`. The shelf job for this is therefore moot; nobody had to click anything. Indexed count against the sitemap is still 0.
+
+**Google week on week:** 3 clicks / 22 impressions (23 to 29 Nov) against 4 clicks / 23 impressions (16 to 22 Nov, revised upward by backfill from the 2/21 reported last week). Every click went to the home page. The blog's first-ever impression did not recur: **zero blog impressions in Google this week**. Visible queries were branded only, plus `thedaring` at position 79.
+
+### Site health check (read-only)
+
+| Check | Result |
+|---|---|
+| Sitemap vs blog posts | 17 URLs, all 11 posts, complete |
+| llms.txt vs blog posts | All 11 posts present. `/signup` still absent from Canonical pages (carried from last week) |
+| Home page | Title, meta and H1 all on the D/s positioning, 10 blog links, no blank window. Healthy |
+| `/signup` | Renders as **the home page with a signup form appended**: H1 is "Run your D/s dynamic.", and the first 5,000 of its 5,306 chars are home page copy. A near-duplicate of `/` after render, not a thin page. Still "unknown to Google" |
+| Unknown URLs | `/blog/<bad-slug>` correctly returns 404 with an empty body. But `/nope` and any other unknown non-blog path return **200 with the full home page shell**, canonical `/` |
+| Old blog slugs | `/blog/fireplay-101-a-beginner-s-guide-to-playing-with-fire-safely` returns **200 with a 186-char meta-refresh stub** ("This guide has moved") rather than a 301 |
+| www | 301s to apex correctly. Bing's cumulative page stats still carry `www.tethered.me.uk/dashboard` rows taking clicks at position 4, but those predate the 28 Sep migration. Not a live fault |
+| robots.txt | Unchanged and correct |
+| Em dashes | 48 across four live posts: `negotiating-consent-checklist` 26, `meeting-new-partners-safely` 13, `when-things-go-wrong` 8, `fireplay-101` 1. Also `src/pages/LandingPage.tsx:40`, the home hero CTA, joins "Start your dynamic" and "free" with an em dash (it is in the bundle, not the prerendered HTML, so it only appears after hydration) |
+
+### Competitors and AI answers
+
+Three searches: the kink safety check-in lane, the D/s app lane, and the safety-contact question.
+
+**The D/s app lane is structurally closed to Tethered, and that is the more useful finding than any ranking.** Every result for "best app for D/s dynamic tasks rewards punishments" was an App Store or Play Store listing, plus AlternativeTo pages, appgoblin pages, and Kneel's own comparison post. The engine built its entire answer from those surfaces. Tethered is a PWA with no store listing, no AlternativeTo entry and no appgoblin presence, so it is not absent because it ranks badly, it is absent because it has no object of the type this query returns. New names since last week: **Devotion** (`id6774494898`) and **Collar** (`id6762292055`), both iOS. No blog post fixes this; a directory presence does.
+
+**The kink safety check-in lane is still unclaimed, and the generic field around it has exploded.** No kink-specific result again. But the generic side has gone from four or five names to a dozen in a week: Deadman Switch, Beacon Safe, SoloSafe, StillHere, AreYouOK, JustInCase, Safety Send Pro, Safe the Date, imhere, alongside RUOK, Herline and Alive. The lane Tethered would enter is empty, but the neighbouring lane is filling fast and it is all App Store listings again.
+
+**The safety-contact vacuum repeated, verbatim.** For the second week running, a search for what to tell a safety contact before a scene returned only generic negotiation and self-bondage advice, the engine stated in its own words that none of its sources addressed briefing a safety contact specifically, and then improvised a list from fragments. The content Tethered shipped on 16 Nov answers that question properly, and it is buried as an H2 inside a post whose title and URL are about a safety timer. Two weeks is enough to say the burial is the problem, not the content.
+
+### This week's post pitch
+
+**Title:** What to Tell Your Safety Contact: Scripts for Solo Play, First Meets and Heavy Scenes
+**Slug:** `safety-contact-script`
+
+This replaces last week's `safety-check-in-apps-compared` at the front of the queue. That one is not dropped, it is reordered, and the reason is this week's evidence: the app-comparison lane returns nothing but app-store listings, which a blog post cannot compete with, while the safety-contact question has now been measured as an unanswered vacuum twice in a row, and the queries Tethered actually ranks for on Bing are all practical how-to procedures of exactly this shape.
+
+**Target queries and assistant questions:**
+- what to tell your safety contact, safe call script, how to brief a safety contact
+- what information does my safety contact need, safe call checklist BDSM
+- "What should I tell a friend before a solo bondage session?"
+- "How do I set up a safe call for a first meet from FetLife?"
+- "What should my emergency contact do if I do not check in?"
+- "How much do I have to tell my safety contact about what I am doing?"
+
+**Outline:**
+- The five things any safety contact needs, regardless of scene: where, until when, what happens when you do not hear from me, how to get in, when to call 999. Stated as a list they can be sent.
+- Script 1, solo play with a contact who knows you are kinky. Plain, specific, includes the release tool and the escalation clock.
+- Script 2, solo play with a contact who does not know. Truthful but vague, no lying, because a contact who feels deceived hesitates, and hesitation is the whole failure mode.
+- Script 3, a first meet from FetLife or an app. What to send before, what to send on arrival, the check-in times, and what you want them to do with the details afterwards. This is the safe call, written out.
+- Script 4, a heavy scene with a known partner, where the contact is a backup rather than the only line.
+- What to tell them to actually do, since "check on me" is not an instruction. Call twice, then this, then that, and treat it as real the first time. Plus the limits: no script makes solo breath play safe, and a timer is not a spotter.
+- Closes into `solo-play-safety-guide`, `meeting-new-partners-safely` and `when-things-go-wrong`.
+
+**Why this one now.** Two consecutive weeks of a search engine saying out loud that nothing answers this, then writing its own answer from scraps. That is a citation going begging. Scripts and templates are the single most quotable format for an assistant, the site already has the raw material from 16 Nov, and it sits on the one topic where Rob has genuine first-hand authority. It also feeds the page Google already trusts rather than competing with it.
+
+**Caveat worth stating plainly:** Google currently indexes 1 of 11 posts. Publishing a twelfth into that is pouring water into a bucket with a hole in it. This post should ship after, or alongside, the render fix, and it must be linked from `solo-play-safety-guide`, which is the referring URL Google uses to discover the rest of the blog.
+
+### Suggested site updates
+
+Highest leverage first. Nothing was changed this run; the repo and the live site were read-only throughout.
+
+1. **Stop the blog pages rendering a contentless spinner.** `BlogPostPage` and `BlogListPage` should never have a frame with no article in it. Seed initial state from the prerendered markup, or render the prerendered HTML as the loading state. This is the one change that could move the blog from 1 indexed post to 11. Code job, mine, one sitting.
+2. **Give `/signup` its own rendered page.** It currently renders as the home page with a form at the bottom, H1 and all, which is a duplicate rather than a thin page. Its own H1, three lines on what the free tier includes, a line on partner linking, two guide links. Code job, mine, one sitting. Supersedes last week's "give `/signup` real copy", which was the right instinct against the wrong diagnosis.
+3. **301 the old blog slugs** instead of serving a 200 meta-refresh stub. A 186-char page returning 200 is soft-404 bait and it drops the link equity the redirect is there to pass. Code job, mine, small.
+4. **Return a real 404 for unknown non-blog paths.** `/nope` currently serves the full home page with a 200. The blog route already does this correctly, so the pattern exists. Code job, mine, small.
+5. **Add `/signup` to llms.txt** under Canonical pages. Carried from last week, still a one-line change. Code job, mine.
+6. **Strip the remaining 48 em dashes** from the four posts that still have them, and from the home hero CTA in `src/pages/LandingPage.tsx:40`. Code job, mine, mechanical.
+7. **Get Tethered onto AlternativeTo and Product Hunt.** Not a site change, but this week showed the D/s app lane is made entirely of store and directory objects, and Tethered has none. The 16 Nov AlternativeTo submission is still not live and the `tethered` slug belongs to a space strategy game, so this needs a disambiguated name. Worth doing properly once rather than resubmitting into the same collision.
+
+### Shelf
+
+Read at the start of the run: four open jobs, nothing completed since 16 Nov.
+
+- **Deleted:** the Search Console job. Its first step is done (Google re-fetched the sitemap itself on 26 Nov) and its second step is now actively counterproductive: requesting indexing on `fireplay-101`, `/signup` and `best-ds-task-apps-compared` while they still render blank would just get the same verdicts reconfirmed against a fresh crawl. It comes back after the render fix, when it will actually work.
+- **Added:** one job, a yes or no on the render fix. It touches how every page boots, so it gets a text rather than me just doing it.
+- **Unchanged:** the auth merge plus live counted-task test, the reply to Ophelia, and the Plausible API key.
+
+Shelf after this run: four open jobs.
+
+### Follow-ups for next week
+
+- Does `negotiating-consent-checklist` hold its Bing position 4 to 5, and does the assistant-shaped query cluster recur a third time
+- Whether `best-ds-task-apps-compared` or `fireplay-101` change verdict without any code change (they should not, which is the prediction the render diagnosis makes)
+- Whether Google ever crawls `/signup` now that the sitemap it holds contains it
+- AlternativeTo: the 16 Nov submission is still absent, so the name collision needs resolving rather than another blind resubmit
+- Whether Kneel's comparison post grows a safety section
