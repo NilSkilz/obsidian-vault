@@ -1456,3 +1456,7 @@ Shelf after this run: four open jobs.
 - Whether Google ever crawls `/signup` now that the sitemap it holds contains it
 - AlternativeTo: the 16 Nov submission is still absent, so the name collision needs resolving rather than another blind resubmit
 - Whether Kneel's comparison post grows a safety section
+
+### Update 30 Nov 10:45: render fix done (Rob said yes)
+
+Commit `fb1049d` on develop, not pushed. The prerender now stamps `data-prerender-path` on `#root`; `main.tsx` captures that markup before `createRoot` wipes it (`src/lib/prerenderSnapshot.ts`), and `BlogPostPage` / `BlogListPage` render it as their loading state instead of the spinner when the path matches. tsc clean, 537 tests (8 new) pass, build green. Shelf job "yes or no on the render fix" is answered. Next: once it is live, re-run the Googlebot probe (expect no 0-char frames), then request indexing on `best-ds-task-apps-compared` and `fireplay-101`.
