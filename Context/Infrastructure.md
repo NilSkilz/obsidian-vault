@@ -254,6 +254,7 @@ These live outside the box so the rebuild didn't touch them, but confirm before 
   - **Contacts (CardDAV):** `contacts.icloud.com`, authenticates fine (not yet used).
   - **Reminders: NOT accessible.** Both lists (Reminders, Family) were upgraded to Apple's new Reminders format, which no longer syncs over CalDAV; the CalDAV view only shows the "Where are my reminders?" placeholder stubs. No API for upgraded Reminders exists. Todoist is the task system anyway.
   - Tide's calendar still uses the separate *published* read-only ICS (`CALENDAR_ICS_URL` in CT 112's `.env`); unchanged.
+- **Google Drive connector (claude.ai, reconnected 2026-11-30):** was signed out; Rob re-authed it against his personal Google account (`rob_stokes@me.com`), not the cracky.co.uk Workspace (that one's mail-only now, old Drive emptied). Every session gets it automatically once signed in. Confirmed working with a real search, not just the settings toggle. Contains his Finances sheet, House Projects, some April image-export decks, older personal docs. Every existing file reports `canEdit: false` via the connector, so treat it as read-only until proven otherwise on a specific file. Gmail, Google Calendar, Docs and Sheets connectors are in the same signed-out state; reconnect any of those the same way if needed.
   - Revocable any time at account.apple.com → Sign-In & Security → App-Specific Passwords.
 - **Tethered** is AWS Amplify-deployed (cloud), live at https://tethered.me.uk — unaffected by the home rebuild.
 
