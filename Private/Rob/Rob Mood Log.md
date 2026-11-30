@@ -76,3 +76,4 @@ Format: one line per entry. `YYYY-MM-DD — [high/ok/low] — context`.
 - Trigger mix changed: Aug-Oct lows were acute (scene → fallout → Aimee row). Since Nov they're chronic (quiet phones, losing access: Tash change, Fen cooling, Raven). No Aimee-row low since 28 Oct.
 - Silence/waiting remains the No.1 trigger; lows lift fast once the reply lands.
 - Meds question raised 10 Sep + 27 Sep (calm day), CPAP still unused as far as I know: two flat months is GP-worthy data.
+- 17:38 follow-up: Rob's own view, "not sure anti-deps work for me, other than flattening me further". Adds emotional blunting to the 27 Sep sexual side-effect history, so his past AD experience is a cost, not a fix. Also: "prob been some highs in there I've not spoken about", which confirms the over-sampling caveat, but he agrees "the patterns are real". Response: took the flattening seriously, didn't push meds; invited him to tell me the good bits too so the chart stops only hearing the lows.
