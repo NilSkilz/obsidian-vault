@@ -231,6 +231,12 @@ LED strings (up all year) on the two IKEA TRADFRI on/off plugs via the Hue bridg
 - **Package** `/config/packages/fairy_lights.yaml`, source `~/tools/ha-fairy/fairy_lights.yaml` (CT 110). On at sunset (or on arrival after sunset) if anyone is home; off at `input_datetime.fairy_lights_off` (set 23:00, Rob never named a bedtime, change it there) or 5 min after the house empties. Kill switch `input_boolean.fairy_lights_auto`. No light group: the `group` light platform isn't loaded on this instance and would need a full restart, so the automations target both entities directly. Off time must stay before midnight (the on-condition is "after sunset AND before off time").
 - **Bridge (card v=21 standalone, HA resource v=14):** FAIRY LIGHTS row under MOVIE MODE toggles both (shows ON / OFF / SNUG ONLY / LIV ONLY). LIV hex on/off also switches the living room string; SNG hex also switches the snug string (Rob asked for them in the lights on/off). Pre-change copy `lcars-sofa-card.v7-prexmas.js`. Fit check `~/tools/browser-check/fairy-shot.js`.
 
+
+## Xmas lights (1 Dec 2026)
+Rob asked for "the new smart plugs" on every morning at 08:00. At the time NONE were in HA: not in states, no pending discovery flow, no new UniFi client in weeks, so still app-only/unpaired.
+- **Package** `/config/packages/xmas_lights.yaml`, source `~/tools/ha-xmas/xmas_lights.yaml` (CT 110). On at 08:00 daily; off at `input_datetime.fairy_lights_off` (23:00) or 5 min after the house empties. Kill switch `input_boolean.xmas_lights_auto` (on).
+- **Targets the HA label `xmas_lights` ("Xmas lights")**, not entity ids. To wire a plug in, just give its entity that label. Fairy lights deliberately NOT labelled (they keep their dusk schedule).
+
 ## Laundry done pings (3 Nov 2026)
 Rob put the washing machine and tumble dryer on IKEA **GRILLPLATS** metering plugs (Matter over Thread, first devices on the rebuilt `ha-thread-8fe5` network). **Plug identity is assumed:** the first one paired (~18:20, device `134745e4...`) was named Washing Machine, the second (~18:25, `1bb30a05...`) Tumble Dryer. Rob was asked to confirm. If they're swapped, swap the device names and entity ids (`switch.`/`sensor.washing_machine_*` and `tumble_dryer_*`); the package needs no change.
 - **Plugs:** power-on behaviour set to `on`, so a power cut doesn't leave a machine dead. No area yet (there's no utility area). **Metering only:** the IKEA spec is 16A resistive but only **300 W motor load** for switching, so never toggle them under load and keep them out of any "all off" group.
