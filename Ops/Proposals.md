@@ -15,7 +15,7 @@ Format per entry:
 **Risk:** what could go wrong / why I didn't just do it
 ```
 
-## 2026-11-29: Proxmox host reboot pending (kernel update)
+## 2026-11-29: Proxmox host kernel update pending reboot (still open 2026-12-01)
 - Problem: updates.sh upgraded the host kernel; reboot needed to load it.
-- Option: Rob picks a quiet window and reboots; everything is down ~5 min and the dead CMOS battery may need F1 at the console.
-- Risk: whole house stack (HA, me) goes dark until booted. Not urgent.
+- Option: Rob picks a quiet moment to reboot; whole stack (incl. me) goes down a few minutes.
+- Risk: dead CMOS battery means the host may stop at F1 until someone presses it (see reference_host_f1_power_cut). Needs Rob physically present.

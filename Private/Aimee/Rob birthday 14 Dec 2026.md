@@ -52,3 +52,36 @@ A couple of his project threads are tangled up with other people or with things 
 ## Timing
 
 92 days from 13 Sep. AliExpress lead times (a lot of his parts come from there) run 2-4 weeks, so anything sourced that way wants ordering by mid-November at the latest. UK tool stock is fine right up to December, apart from the usual Black Friday chaos.
+
+## Little ones (added 1 Dec 2026, 13 days out)
+
+Stocking-filler scale, all UK stock so fine for the 14th:
+- 2mm chisel cartridge tip (plus a fine one) for the Pinecil, ~£8-15
+- Silicone soldering mat, ~£10-15
+- PCB vice / helping hands, ~£15-25
+- Small fume extractor fan, ~£20-30
+- Faithfull 6-42mm pipe cutter, Screwfix £20.99 (code 161YL), check he hasn't bought it
+- 100W USB-C PD power bank for the Pinecil, ~£50-70 (the top end of "little")
+
+## Multimeter idea (1 Dec)
+He already owns one (used it on the saline pump board, Sept 2026), so a basic one would be a duplicate. Better angles:
+- Upgrade: UNI-T UT61E+ (~£55) or Fluke 101 (~£50, the "proper tool" badge).
+- DC clamp meter: UNI-T UT210E (~£35), measures current without breaking the circuit.
+- Cheap add-on: silicone test leads with hook/grabber clips (~£10-15).
+
+## Top-ups and small gadgets (1 Dec)
+Consumables his builds burn through (soldering the saline pump board, Dupont prototyping, crimped 12V rails):
+- Decent solder, 0.7-0.8mm flux-core (Stannol / Multicore), ~£10-15
+- No-clean flux pen, ~£6-8, plus desoldering braid, ~£5
+- Heat shrink assortment box, ~£8-10
+- Silicone hookup wire set (22/24AWG, several colours), ~£15-20
+- Wago 221 lever connector assortment, ~£15-20
+- Dupont + JST-XH connector kit, ~£10-15
+- 99.9% isopropyl alcohol (1L) for flux cleanup, ~£8-10
+Gadgets:
+- Self-adjusting wire strippers, ~£15 (Knipex ~£40 if splurging)
+- Precision screwdriver set, iFixit Mako ~£30
+- ESD tweezers set, ~£8
+- Magnetic parts tray, ~£5
+- Rechargeable head torch, ~£15-25
+Pick: flux pen + braid + heat shrink + strippers, under £40, all used weekly.
