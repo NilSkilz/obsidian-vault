@@ -25,3 +25,8 @@ Log into Patreon as rob@cracky.co.uk; current Patreon Share links live in Mike's
 
 ## Servo lessons (for when it restarts)
 Cheap SG90-class servos are the usual failure: plastic gears, weak torque, jitter. Fixes in order: separate 5-6V supply (UBEC) with common ground, not the Arduino's 5V; PCA9685 driver board; metal-gear MG90S or better; free-move each hatch by hand first, binding kills servos.
+
+### Rob's actual failure (2 Dec 2026)
+Cheap 9g servos would open a panel but not close it, and were inconsistent. Diagnosis: closing is the loaded stroke (fighting the hinge/friction/gravity, often driven past the physical stop), so a weak plastic servo stalls there; brownouts make it worse when several move at once; cheap pots/deadband explain the inconsistency.
+Plan: (1) MG90S as the cheap drop-in (same 9g footprint, metal gears), or a digital micro (EMAX ES08MD II / ES9051) for repeatability, Hitec HS-5065MG if he wants the best; (2) PCA9685 + 5-6V UBEC 3A+, common ground, 1000uF cap on the servo rail; (3) calibrate endpoints a few degrees short of the hard stop, never stall against it; (4) detach/stop pulsing once in position so they don't buzz and cook.
+
