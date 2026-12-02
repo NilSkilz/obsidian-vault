@@ -22,6 +22,12 @@ The plug (headless Edge-o-Matic, see [[Fuck-io Edge-o-Matic Build]]) is Phase 2;
 
 Given the 2021 stall history and that this thing will be remote-driven (a silent stall mid-session is exactly what closed loop prevents), the OSSM-standard **closed-loop integrated servo (iHSV57 / 57AIM30 class, £90-130 with a 36V PSU)** is the right buy. Budget fallback: NEMA 23 3Nm + DM542 digital driver + 36V 10A PSU, ~£60-80 all in, but it can still stall. Firmware base is now settled (custom + StrokeEngine, see Decisions), and StrokeEngine drives either motor via step/dir, so the servo choice is purely about stall immunity, not firmware compatibility.
 
+## Motor deal check (2 Dec 2026)
+
+Rob asked for deals on the Wishlist motor. Verified listings:
+- **Best value: StepperOnline UK kit 1-CLYS30-V20, £53.73** ("from", VAT not stated on page). 3Nm closed-loop NEMA23 (23HS40-5004D-E1000, 8mm shaft, 1000PPR encoder) + separate CL57Y-V20 driver (24-50VDC, pulse/dir-style input, 0-200kHz) + 36V 5.9A PSU. Ships from China (stock 50) or Germany (+£9.42). Driver-only version 1-CL57Y-S30-V20 £41.96. Closed-loop stepper: corrects lost steps and alarms on position error instead of silently stalling, which covers the 2021 failure mode at half the servo price. Trade-off vs servo: more noise, torque falls off at high RPM.
+- **Servo route:** JMC iHSV57-30-18-36 (180W, 0.6Nm continuous) at Skysmotor £88.12 motor only, ships from factory, shipping at checkout, plus a PSU. 57AIM30 ~$78 at SMC Powers (site cert expired, unverified).
+
 ## The idea
 
 A stepper-motor fucking machine, built on an existing open source design, paired with an orgasm-detecting butt plug, with remote control over the internet. Working name: **fuck-io**.
