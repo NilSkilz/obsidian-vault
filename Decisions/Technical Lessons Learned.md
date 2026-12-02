@@ -331,6 +331,8 @@ Rules that generalise:
 ## Sonarr ManualImport can delete the files it's "importing" (2026-10-21)
 Clearing "importBlocked" queue items, I called `/manualimport?folder=<outputPath>&seriesId=39`. Sonarr scanned the series' own folder (the files were already in place), returned every episode five times over, and a `ManualImport` with `importMode: auto` on those treated each as an upgrade of itself: deleted the existing file, then failed "File doesn't exist". 14 Rivals episodes gone, no recycle bin. Re-grabbed via SeriesSearch. Rules: only ever submit paths under the downloads folder, dedupe by path, never submit a file whose path is already inside the series root, and check `episodefile` count before and after. Recycle bin now on for both *arrs.
 
+**Safe recipe that worked (1 Dec 2026):** 9 Rivals S2 episodes were importBlocked ("matched to series by ID", releases named `Rivals.2026...`). `/manualimport?folder=...&seriesId=39` again returned the library files, so ignored it. Instead built the payload by hand from `/queue`: for each record, list `outputPath` via `/filesystem` (normalise a trailing slash, one video file each), then POST `ManualImport` with `path`, `seriesId`, `episodeIds:[queue.episodeId]`, `quality`, `languages`, `downloadId`. Episodefile count 10 to 19, queue empty, nothing deleted.
+
 ## HA is the engine room, Tide is the front door (2026-10-19, Rob's call)
 
 Rob opened the home-automation push with the right first question: build dashboards in Home Assistant, in Tide, or somewhere else? Answer agreed: **both, with a hard line between them.** Worth holding, because every future "can you add a screen for X" lands on it.
