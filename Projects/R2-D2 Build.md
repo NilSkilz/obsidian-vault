@@ -1,5 +1,7 @@
 # R2-D2 Build (life-size, 3D printed)
 
+**Status (2 Dec 2026): parked until after Christmas** (or after the Lego Falcon rebuild). Dome is mostly printed and stored in the loft. See [[3D Print Queue]].
+
 Dormant project. Rob backed **Michael Baddeley (Mr Baddeley)** on Patreon for his printable full-size R2-D2 / astromech files. Stalled on the electronics: hobby servos for the dome/body hatches never worked reliably.
 
 ## Where the files are (checked 2026-12-02)

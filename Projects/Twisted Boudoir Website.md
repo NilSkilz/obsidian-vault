@@ -151,3 +151,5 @@ Needs Rob/her: Amplify build going green (started 23 Nov), her calendar shared w
   - Both are full-account secrets: send via a password manager share or similar, not plain chat/email. Rob pastes them into the `TB_PAYMENTS` Amplify secret and redeploys.
   - **Amelia detail (25 Nov):** Amelia is the WordPress booking plugin (by TMS) running her current booking page, under WP admin > Amelia > Settings > Payments. PayPal Client ID/Secret are likely saved there. Square probably isn't: Amelia links Square via a "Connect with Square" button rather than storing a token, so she'll most likely still need to create the Square developer app from scratch.
 - **Admin password:** deferred by Rob (do later, before she relies on it).
+
+- **2 Dec 2026:** Rob now has her **PayPal** details, and the **IONOS creds for twistedboudoir.com**. **Square is on hold** for now (PayPal only at launch). Next (Rob, 3 Dec): put PayPal into `TB_PAYMENTS` (sandbox run first, then live) and add the .com DNS CNAMEs in IONOS (SES DKIM for the .com, plus whatever the .com should point at). Same rule as the .co.uk: don't touch the .com MX/SPF, her mail is on IONOS.
