@@ -348,3 +348,8 @@ The old NUC ("HomeServer", i3-8109U) ran HA Supervised on Debian 12 with a Docke
 
 ### data1 backup retention (set 2026-08-25)
 `/data` in CT 110 is a bind mount of `/mnt/data1/jarvis`, so `df` inside me shows the whole 440GB `data1` disk (mostly `data1-backups`: weekly vzdump job `backup-cf999020-84ea`, Sunday 01:00, 18 guests). Rob approved **`keep-last=4`** (flat, ~4 weeks of restore points, ~36GB/week so ~150GB steady state). Set via `pvesh set /cluster/backup/backup-cf999020-84ea --prune-backups keep-last=4` and pruned immediately (91 dumps removed, 72 kept, disk 90% -> 55%). Change it: `ssh proxmox`, same command with a new policy.
+
+
+## cracky.co.uk email (checked 2026-12-02)
+
+MX for cracky.co.uk points at IONOS (`mx00/mx01.ionos.co.uk`), so `rob@cracky.co.uk` is an **IONOS Mail Basic mailbox** (set up 6 Feb 2025, webmail via my.ionos.co.uk; IONOS customer 726418221). It does **not** auto-forward to iCloud: zero messages addressed to it exist in rob_stokes@me.com, and the 2021 Patreon email there was a manual Fwd. IONOS account mail itself goes to the me.com address. Jarvis has no IONOS credentials, so the mailbox is unreadable from here. The IONOS WordPress Hosting Start contract (105101928) was cancelled 19 Jul 2026 then reinstated 25 Sep 2026. Don't touch the MX when changing apex A records.
