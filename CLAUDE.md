@@ -63,6 +63,7 @@ Read the relevant file at session start. Write durable new knowledge back to the
 | Saline Pump (ESP32 saline-injection rig) | `Projects/Saline Pump/` |
 | Fuck-io (stepper machine + orgasm-detect plug + remote, idea) | `Projects/Fuck-io.md` |
 | Scaffold Rig (key-clamp play furniture + toy mounts) | `Projects/Scaffold Rig.md` |
+| R2-D2 Build (Mr Baddeley Patreon, dormant) | `Projects/R2-D2 Build.md` |
 | UK law on kink images and practice | `Context/Kink Safety - UK Law.md` |
 | Technical lessons | `Decisions/Technical Lessons Learned.md` |
 | Daily logs | `Daily/YYYY-MM-DD.md` (format below) |
