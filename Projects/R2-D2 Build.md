@@ -9,6 +9,17 @@ Dormant project. Rob backed **Michael Baddeley (Mr Baddeley)** on Patreon for hi
 - **Google Drive:** only a shared "Mr. Baddeleys R2-D2 print list" sheet (owned by ben.riess, shared 11 Jun 2022). No STLs.
 - Not checked: Rob's Mac / any local SD cards / slicer folders, and the rob@cracky.co.uk IONOS mailbox. That mailbox does NOT auto-forward anywhere (checked 2 Dec 2026): the Patreon welcome only reached iCloud because Rob forwarded it by hand. Any later Patreon mail (download links, post notifications) would be sitting in IONOS webmail.
 
+## Update 2 Dec 2026
+Rob has found the STLs again (on his Mac, zipped as r2d2.zip). Instructions are the missing bit.
+
+## Instructions (there's no official manual)
+Baddeley never shipped a PDF build guide; the build knowledge is community-held:
+- **Ben's FAQ for Mr Baddeley's Printed R2-D2** (v1.3, Jan 2020), by Ben Riess, the same person who shared the "print list" sheet in Rob's Google Drive. Print settings, part list, electronics. Mirror: https://www.scribd.com/document/819991855/Bens-F-a-Q-for-Mr-Baddeleys-Printed-R2-D2-v1-3-01-2020
+- **Resource list Google Doc:** https://docs.google.com/document/d/1sEdePmSvd3TvrXh05-UN_JkLYgAaKN2NpQoJO4XIPhA
+- **AstroBuilders:** step-by-step video tutorials built on Baddeley's plans (free tier + paid tier with dome wiring diagrams): https://astrobuilders.my.canva.site/
+- **MrBaddeley Printed Droid** Facebook group, astromech.net (R2 Builders Club) forum and wiki.
+- **Printables add-ons:** data panel servo replacement kit (https://www.printables.com/model/582762), V2 tool lifter.
+
 ## Getting the files back
 Log into Patreon as rob@cracky.co.uk; current Patreon Share links live in Mike's pinned posts. Needs an active pledge to see them.
 
