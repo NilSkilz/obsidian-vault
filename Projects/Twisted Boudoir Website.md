@@ -153,3 +153,7 @@ Needs Rob/her: Amplify build going green (started 23 Nov), her calendar shared w
 - **Admin password:** deferred by Rob (do later, before she relies on it).
 
 - **2 Dec 2026:** Rob now has her **PayPal** details, and the **IONOS creds for twistedboudoir.com**. **Square is on hold** for now (PayPal only at launch). Next (Rob, 3 Dec): put PayPal into `TB_PAYMENTS` (sandbox run first, then live) and add the .com DNS CNAMEs in IONOS (SES DKIM for the .com, plus whatever the .com should point at). Same rule as the .co.uk: don't touch the .com MX/SPF, her mail is on IONOS.
+
+## PayPal live keys (3 Dec 2026)
+
+Owner sent live PayPal REST keys (app APP-17H32549PE221152B). Verified: rejected by sandbox, accepted by live; the real `shared/payments.ts` PayPal gateway created a live £1.00 order and `complete()` correctly returned unpaid (nothing approved, nothing captured, order lapses). Keys kept only in `~/projects/twisted-boudoir/.data/payments.live.json` (gitignored, 600), scrubbed from bridge logs. Still to do: Rob pastes them into the Amplify `TB_PAYMENTS` secret and redeploys (no AWS creds here). No sandbox keys, so the first real end-to-end capture will be a real-money booking (a £1 test option, refunded from the PayPal dashboard, is the cheap way). Square keys still outstanding.
