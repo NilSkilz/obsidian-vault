@@ -257,6 +257,7 @@ These live outside the box so the rebuild didn't touch them, but confirm before 
 - **Google Drive connector (claude.ai, reconnected 2026-11-30):** was signed out; Rob re-authed it against his personal Google account (`rob_stokes@me.com`), not the cracky.co.uk Workspace (that one's mail-only now, old Drive emptied). Every session gets it automatically once signed in. Confirmed working with a real search, not just the settings toggle. Contains his Finances sheet, House Projects, some April image-export decks, older personal docs. Every existing file reports `canEdit: false` via the connector, so treat it as read-only until proven otherwise on a specific file. Gmail, Google Calendar, Docs and Sheets connectors are in the same signed-out state; reconnect any of those the same way if needed.
   - Revocable any time at account.apple.com → Sign-In & Security → App-Specific Passwords.
 - **Tethered** is AWS Amplify-deployed (cloud), live at https://tethered.me.uk — unaffected by the home rebuild.
+- **AWS budget alert noise muted (1 Dec 2026):** the monthly zero-spend budget trip and the Free Tier 85% warning no longer ping Rob; only a $5+ spend or something genuinely new will.
 
 ## Projects (not migrated to this box yet, 2026-07-02)
 

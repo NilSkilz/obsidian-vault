@@ -108,6 +108,7 @@ Obedience also runs a Substack (2 yrs, obedienceapp.substack.com) as a content/r
   - **Task system (2):** a reward and a punishment button aren't visible when the test clicks them. **This is the one that could be a real user-facing bug** and deserves a proper look first.
   - **Safe words (1):** the known intermittent custom-safe-words test, diagnosed July 2026, never fixed.
   **Why it matters:** a suite that is never green can't catch anything new, so the nightly run currently buys nothing. I offered to fix the lot on 26 Oct (to develop locally, per [[feedback_tethered_commit_develop]]) and Rob hasn't answered either way, so it's **open and still unfixed**.
+  **Update 3 Dec 2026:** the count had grown to 18 since 17 Nov (Jarvis's own 16 Nov copy changes broke them). 12 fixed in commit `9699ca8` (stale landing/blog copy + detached-DOM profile-switcher selectors) — sat on local develop, waiting for Rob to push. Also found a genuine hosting bug while in there: unprerendered `/blog/<slug>` URLs return an empty 404 (Amplify rewrite gap); fix queued on the Todoist 10-minute shelf.
 - **Always run** `npx tsc --noEmit` before committing
 - Create branches off `develop`, push, create PRs
 - Don't merge - [[Rob]] handles releases
