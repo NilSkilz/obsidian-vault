@@ -169,3 +169,5 @@ Notes: Star Trek Beyond (8.6/7.9) unwatched while Star Trek 2009 and Into Darkne
 Rob: he's seen all three in-Plex picks despite Plex marking them unwatched. **Lesson: Plex viewCount undercounts badly (a lot was watched before this server or elsewhere), so "unwatched in Plex" is weak evidence he hasn't seen it. Lean on not-in-library picks; treat in-Plex unwatched picks as a guess and say so.** Galaxy Quest and Knives Out added to Radarr (HD-1080p, search on) at his say-so.
 
 Extra round offered (all confirmed absent from library, none in prior drops): Spaceballs (1987), Paul (2011), Attack the Block (2011), Looper (2012), Sicario (2015), In Bruges (2008), The Menu (2022), Oldboy (2003), Coherence (2013), Talk to Me (2022).
+
+Rob 17:07: "all the twisty ones sound good". Looper, Oldboy (2003), The Menu, Coherence added to Radarr (HD-1080p, search on). Taste signal: twisty/mind-bending lane is landing, lean on it in future drops.
