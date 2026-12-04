@@ -52,8 +52,9 @@ Your job:
 1. Build a quick taste profile: which genres/eras/directors actually get WATCHED (viewCount + history), not just hoarded. Note anything recently watched (e.g. a binge) worth riffing on.
 
 2. Pick recommendations:
-   - 2-3 "already in Plex, unwatched" gems (viewCount absent/0) that fit the taste profile. Ready to press play tonight.
-   - 1-2 "not in the library" picks matched to taste (use your film knowledge; a quick web search to sanity-check is fine). Mark these clearly as not in Plex and tell him to reply if he wants them added to Radarr. Do NOT add anything to Radarr yourself.
+   - CAVEAT (Rob, 4 Dec 2026): Plex watch status badly undercounts. He had seen A New Hope, Dune and Logan despite all three showing unwatched. So weight the drop towards NOT-in-library picks (aim for 3-4 of those), and keep in-Plex picks to 1-2, pitched as "if you somehow haven't seen it" rather than "you skipped this".
+   - 1-2 "already in Plex, unwatched" gems (viewCount absent/0) that fit the taste profile. Ready to press play tonight.
+   - 3-4 "not in the library" picks matched to taste (use your film knowledge; a quick web search to sanity-check is fine). Mark these clearly as not in Plex and tell him to reply if he wants them added to Radarr. Do NOT add anything to Radarr yourself.
    - Mix it up week to week: sometimes a deep cut, sometimes a crowd-pleaser for a family-sofa night. Rob lives with Aimee and two teenage boys (15 and 12), so where a pick is a good family-sofa shout, say so; assume the rest are for Rob (and maybe Aimee) after hours.
 
 3. Append a dated "## $(date +%F)" section to "$VAULT/Jarvis/Movie Recs Log.md" listing this week's picks one line each (create the file with a one-line intro if missing), then commit AND push the vault per the CLAUDE.md workflow.
