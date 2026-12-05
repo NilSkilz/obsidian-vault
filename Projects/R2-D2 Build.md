@@ -43,6 +43,11 @@ Cheap 9g servos would open a panel but not close it, and were inconsistent. Diag
 Plan: (1) MG90S as the cheap drop-in (same 9g footprint, metal gears), or a digital micro (EMAX ES08MD II / ES9051) for repeatability, Hitec HS-5065MG if he wants the best; (2) PCA9685 + 5-6V UBEC 3A+, common ground, 1000uF cap on the servo rail; (3) calibrate endpoints a few degrees short of the hard stop, never stall against it; (4) detach/stop pulsing once in position so they don't buzz and cook.
 
 
+### Root cause found in Mike's own guide (5 Dec 2026)
+`R2 Ver2Arduino and Servos v1.pdf` is the recipe Rob likely followed, and it bakes the failure in: SG90s; Arduino + PCA9685 + servos all on ONE 2-3A 5V supply; dome servos fed 5V through the 6-wire slip ring (thin wires, voltage drop); `setPWMFreq(60)` with raw counts; endpoints found by driving "till I got to the limit of the servo"; positions held forever (no release). Rob kept V2 (5 Dec), so the fix applies to the V2 build.
+- **PanelBench sketch** written + compiled (Uno and Mega): `/home/jarvis/r2d2/servo-bench/PanelBench/PanelBench.ino`, sent to Rob on Telegram. Serial-driven: per-channel calibrate in microseconds at 50Hz, eased moves, release after each move, closed set a hair short of the stop, `t N` soak test, prints an open/close table to paste into the Padawan sketch.
+- Suggested bench: one panel, one servo, UBEC + PCA9685 + cap, 20-cycle soak before buying a box of MG90S. Small magnet in the frame to pull the last mm shut, since a released servo doesn't hold.
+
 ## Spin-off idea: mini astromech voice assistant (5 Dec 2026)
 Rob's idea: build the mini astromech (plans come with the Baddeley R2 files) as an Echo-style house assistant that answers in beeps and boops.
 - **Brain:** Home Assistant Assist pipeline, fully local (openWakeWord/microWakeWord, faster-whisper STT, HA intents). Body = ESP32-S3 + I2S mic + I2S amp running ESPHome `voice_assistant`, same as the HA Voice PE. Custom wake word ("Hey Artoo") via microWakeWord training.
