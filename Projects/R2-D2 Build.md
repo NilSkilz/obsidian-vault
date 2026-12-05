@@ -7,6 +7,7 @@ Dormant project. Rob backed **Michael Baddeley (Mr Baddeley)** on Patreon for hi
 ## Where the files are (checked 2026-12-02)
 - **Patreon pledge:** 23 Jun 2021, made from the **rob@cracky.co.uk** Patreon account (welcome email forwarded to iCloud: "Here's your confirmation for Michael Baddeley"). Files were in Mike's OneDrive "Patreon Share" (main archive / Early bird / Exclusive). The 2021 share link now returns 403 (dead).
 - **Patreon account trouble:** the rob_stokes@me.com Patreon account was suspended June 2021 ("suspicious activity", ticket #1241977, Trust & Safety asked for ID/payment verification 27 Jun 2021). Outcome unknown.
+- **5 Dec 2026:** Rob couldn't get the login code for the rob@cracky account (IONOS mailbox, nothing arrived). Suggested a fresh account on `rob_stokes+patreon@me.com` (iCloud plus-address, lands in me.com so Jarvis can read codes; plain me.com is tied to the suspended 2021 account).
 - **Not on the 12TB Elements media drive** (/mnt/media), no STLs anywhere on it. Not on data1/data2.
 - **Google Drive:** only a shared "Mr. Baddeleys R2-D2 print list" sheet (owned by ben.riess, shared 11 Jun 2022). No STLs.
 - Not checked: Rob's Mac / any local SD cards / slicer folders, and the rob@cracky.co.uk IONOS mailbox. That mailbox does NOT auto-forward anywhere (checked 2 Dec 2026): the Patreon welcome only reached iCloud because Rob forwarded it by hand. Any later Patreon mail (download links, post notifications) would be sitting in IONOS webmail.
