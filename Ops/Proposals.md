@@ -24,3 +24,8 @@ Format per entry:
 - Problem: heartbeat updates applied a kernel update; host has a pending reboot.
 - Option: Rob picks a quiet moment to reboot. Remember the dead CMOS battery means F1 at the console on boot, and it takes every LXC (me included) and HAOS down meanwhile.
 - Risk: low if attended, long outage if not. Not rebooted by me.
+
+## 2026-12-05: Proxmox host reboot pending (kernel update)
+- Problem: updates.sh applied a kernel update on the host (192.168.1.2); a reboot is needed to load it.
+- Option: Rob picks a quiet window and reboots. Everything (me, HAOS, all LXCs) goes down briefly.
+- Risk: dead CMOS battery means a reboot that hits the BIOS may need F1 at the console (see host-F1 note). Not doing it unattended.
