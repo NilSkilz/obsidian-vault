@@ -23,6 +23,15 @@ Baddeley never shipped a PDF build guide; the build knowledge is community-held:
 - **MrBaddeley Printed Droid** Facebook group, astromech.net (R2 Builders Club) forum and wiki.
 - **Printables add-ons:** data panel servo replacement kit (https://www.printables.com/model/582762), V2 tool lifter.
 
+## Files back (5 Dec 2026)
+Rob re-subscribed on Patreon (new account, see above) and got both shares:
+- **Main Patreon share (Google Drive, public link):** https://drive.google.com/drive/folders/1HFJKr2-LeiB3dOgAp78-E1I68r-ZAub1 . Main Archive / EarlyBird / Exclusives / START HERE / Printer Profiles etc. **Current R2 = `EarlyBird/MK4 Astromech`** (427 files; body, MK4.1 dome, legs, centre ankle/foot, outer feet + drives, Jerrod Hofferth mods). `Main Archive/Astromech/Print Files` holds MKIII and v2, both labelled "Legacy, use MK4". `Main Archive/Astromech/Instructions` = MKIII/v2 PDF guides + Ben's FAQ + electronics BOQ + Padawan/Maestro control board.
+- **$5 "Dedicated share" (OneDrive):** baby astromechs, BR-2U, EggBot, KITT, Mousedroid, speeders etc, plus Fusion f3d + STEP source for everything (incl. "Mini & Micro", useful for the mini astromech idea). 943 files, 9.4GB. Readable anonymously via the OneDrive "badger" token API (see Technical Lessons).
+- **Downloaded to `/home/jarvis/r2d2/`:** `Instructions/` (MKIII+v2 guides) and `MK4 docs/` (every MK4 PDF/txt). STLs NOT mirrored (Rob has r2d2.zip on his Mac, probably the 2021 v2/MKIII set, so likely legacy now).
+- Sent to Rob on Telegram: "R2 MK4 core build guides.zip" and "R2 MKIII + v2 build guides.zip".
+- Parts overview sheet (Tiffany Bell-Horwath): https://docs.google.com/spreadsheets/d/1Q31WSJ8cIGnfoEhcMxKOSwyjHLp2DKnG8eaIaG6LK7M
+- MK4 flythrough video: https://youtu.be/UN1oApwIy_c
+
 ## Getting the files back
 Log into Patreon as rob@cracky.co.uk; current Patreon Share links live in Mike's pinned posts. Needs an active pledge to see them.
 

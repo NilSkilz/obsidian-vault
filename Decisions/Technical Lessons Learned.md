@@ -384,3 +384,7 @@ It is not a one-off. The same failure is in `bridge.log` on **4 Aug, 2 Sep, 1 Oc
 - **A predictable outage should never be discovered by the user.** `Jarvis/bin/auth-expiry-check.sh` now runs daily at 08:40, reads `refreshTokenExpiresAt` and pings Rob from 4 days out, then louder once it has lapsed. Registered in the `cron-health.sh` JOBS table.
 - **The real fix is Rob's to make (one browser login):** `claude setup-token` produces a long-lived token for `CLAUDE_CODE_OAUTH_TOKEN`, which is what unattended jobs are meant to use. Until that happens, this is a monthly chore with a four-day warning on it.
 - **The raw CLI error goes straight to whoever messaged**, Aimee included. Worth making the bridge catch that string and say something human instead.
+
+## Public OneDrive folder links without a browser (5 Dec 2026)
+New-style `1drv.ms/f/c/...` share links reject api.onedrive.com and Graph anonymously. What works: POST `https://api-badgerp.svc.ms/v1.0/token` with `{"appId":"5cbed6ac-a083-4e14-b191-b4ba07653de2"}`, then `GET https://my.microsoftpersonalcontent.com/_api/v2.0/shares/u!<base64url(link)>/driveitem` with `Authorization: Badger <token>` + `Prefer: autoredeem`; walk `/drives/<id>/items/<id>/children`, fetch `/items/<id>/content`. Public Google Drive folders: scrape `drive.google.com/embeddedfolderview?id=<id>`, download via `drive.usercontent.google.com/download?id=<id>&export=download&confirm=t`.
+Telegram file send: `Jarvis/bin/jarvis-send-file.sh <file> [caption]` (50MB bot cap; box has no `zip`, use python shutil.make_archive).
