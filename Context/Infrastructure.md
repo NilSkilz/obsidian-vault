@@ -334,6 +334,14 @@ Rob asked for Slack messages to "wake Jarvis up". True push isn't available: the
 - The window only advances on a successful judge run, so a failed run's messages are re-covered next tick. Log: `~/.local/state/jarvis-slack-check.log`. `DRYRUN=1` prints instead of sending. Model override: `JARVIS_SLACK_MODEL`.
 - Key fact discovered while building it: **claude.ai connectors (Slack, Atlassian) DO load in headless `claude -p` runs** on this box, verified 2026-08-24. Cron jobs can use MCP.
 
+## Night Shift (built 2026-12-05)
+Unattended overnight work queue. Trello board **Jarvis Night Shift** (https://trello.com/b/PT7mg3fl): Queue -> Working -> Ready for Rob / Blocked -> Done.
+- `Jarvis/bin/night-shift.sh run` at 04:00: takes up to 3 cards from the top of Queue (won't start a new one after 06:00, 150 min cap per card), runs `claude -p` (Opus 5.5) in the vault with the card desc + comments, comments the result on the card and moves it.
+- `night-shift.sh report` at 08:00: sends the queued report to Telegram silently (no buzz). Morning briefing is NOTIF-OFF, so this is its own message.
+- Rework = comment on the card and drag it back to Queue; comments are passed into the next run.
+- Log: `~/.local/state/jarvis-night-shift.log`; in cron-health JOBS.
+- The older "Jarvis" board (b/IMUJxUvx) is a separate, mostly-empty task board that briefing.sh reads; nothing works it overnight.
+
 ## Cron inventory: read it off /ops, not from here (2026-09-24)
 
 Every scheduled job I run is rendered live at **https://cracky.co.uk/ops** (parents-only), with plain-English schedules, next run times and disabled jobs greyed out, alongside Claude usage and host vitals. `Jarvis/bin/tide-status.sh` (cron `3-53/10`) pushes the snapshot from this box to CT 112 every 10 minutes, and the page flags a stale snapshot, which doubles as a "Jarvis's cron is broken" alarm. Check that page before answering "what have you got running": a static list in this file would rot within a fortnight.

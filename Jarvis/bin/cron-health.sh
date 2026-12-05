@@ -30,6 +30,7 @@ movie recs|$STATE/jarvis-movie-recs.log|192
 idea scout|$STATE/jarvis-inspiration.log|192
 blog suggest|$STATE/jarvis-blog-suggest.log|192
 docker updates|$STATE/jarvis-docker-updates.log|192
+night shift|$STATE/jarvis-night-shift.log|26
 ev planner errors|$STATE/ev-planner/errors.log|0
 ev cost errors|$STATE/ev-cost/errors.log|0
 ev health errors|$STATE/ev-health/errors.log|0
