@@ -32,3 +32,10 @@ Cheap SG90-class servos are the usual failure: plastic gears, weak torque, jitte
 Cheap 9g servos would open a panel but not close it, and were inconsistent. Diagnosis: closing is the loaded stroke (fighting the hinge/friction/gravity, often driven past the physical stop), so a weak plastic servo stalls there; brownouts make it worse when several move at once; cheap pots/deadband explain the inconsistency.
 Plan: (1) MG90S as the cheap drop-in (same 9g footprint, metal gears), or a digital micro (EMAX ES08MD II / ES9051) for repeatability, Hitec HS-5065MG if he wants the best; (2) PCA9685 + 5-6V UBEC 3A+, common ground, 1000uF cap on the servo rail; (3) calibrate endpoints a few degrees short of the hard stop, never stall against it; (4) detach/stop pulsing once in position so they don't buzz and cook.
 
+
+## Spin-off idea: mini astromech voice assistant (5 Dec 2026)
+Rob's idea: build the mini astromech (plans come with the Baddeley R2 files) as an Echo-style house assistant that answers in beeps and boops.
+- **Brain:** Home Assistant Assist pipeline, fully local (openWakeWord/microWakeWord, faster-whisper STT, HA intents). Body = ESP32-S3 + I2S mic + I2S amp running ESPHome `voice_assistant`, same as the HA Voice PE. Custom wake word ("Hey Artoo") via microWakeWord training.
+- **The fun bit:** a custom Wyoming "droidspeak TTS" server: takes HA's text reply and generates procedural R2 beeps whose length/pitch contour follows the sentence (rising = question, happy chirp = done, low raspberry = failed). I can build this end to end.
+- **The catch:** beeps carry mood, not information. "Is the back door locked?" needs a real answer. Fix: dome LED/holo-projector colour + dome turn (nod/shake) for yes/no, and a "translate" fallback that speaks the answer in a plain voice (or pushes it to phone/DAKboard) when the reply contains facts.
+- **Mechanical:** dome rotation on a small geared N20 or stepper, NOT an SG90 (see servo lessons above).
