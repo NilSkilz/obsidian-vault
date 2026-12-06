@@ -16,6 +16,10 @@ A running record of what Rob has actually communicated to Aimee, day by day. Rob
 
 -->
 
+## 2026-12-06 (Sunday)
+- Told Aimee about a girl in **Bristol** he's been messaging, who may come to something in the new year. (Name not given to Jarvis yet.)
+- Told Aimee he'd sent **Abi** (met at Barebones) his number to arrange something for the next Barebones.
+
 ## 2026-09-13 (Sunday)
 - Rob and Aimee have settled the shape of the Mary date: a **hotel room in Exeter on Monday 28 September as a venue to play in**, daytime, home that night. **Aimee is happy with it.** Important nuance for the record: this is not an overnight, and it does not cut across the 7 Sep agreement or the written /us rule (which is about not sleeping in the same bed overnight). The 9 Sep row was about a twin room to sleep in, which is a different proposal.
 - Rob's framing: "Aimee's happy so it's just a logistics thing." Mary goes back to Oxford on Mon 5 Oct, so the 28th is the last clear window.

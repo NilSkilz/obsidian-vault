@@ -114,3 +114,7 @@ My steer to him (for continuity if this comes up again): not a hard no, but don'
 
 ## 27 Nov 2026: Abi (Barebones)
 Met at the last Barebones night. Interested in a scene, but busy with uni work and may not make the December Barebones (Aimee away that month; dates not on calendar yet). Rob's Dec Barebones shortlist: Abi first realistic option. Fen was his #1 but she closed the play side herself on 23 Oct (see [[Fen]]); steer given: don't ask her, and never ask on the night in person (public on-the-spot ask makes no hard to say).
+
+## 6 Dec 2026: updates
+- **Abi:** Rob has sent her his number to arrange something for the next Barebones. Aimee told the same day.
+- **Bristol girl (name TBC):** Rob has been messaging her; may come to something in the new year. Aimee told the same day.
