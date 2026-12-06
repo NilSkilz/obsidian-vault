@@ -36,13 +36,14 @@ ev planner errors|$STATE/ev-planner/errors.log|0
 ev cost errors|$STATE/ev-cost/errors.log|0
 ev health errors|$STATE/ev-health/errors.log|0
 voice keepalive|$STATE/voice-keepalive.log|1
+ai-ask (OpenAI judge, Claude fallback)|$STATE/jarvis-ai-ask.log|0
 "
 
 # Hard failure signatures. A job can log the word "error" (or "killed") in
 # normal prose, so these are deliberately shapes that only appear when
 # something actually broke, and the match is CASE SENSITIVE for the same
 # reason: a weekly idea-scout write-up containing "killed" is not an outage.
-SIGS='syntax error|command not found|Traceback \(most recent call last\)|No such file or directory|Permission denied|Killed process|Out of memory|unbound variable'
+SIGS='syntax error|command not found|Traceback \(most recent call last\)|No such file or directory|Permission denied|Killed process|Out of memory|unbound variable|BOTH PROVIDERS FAILED'
 
 PROBLEMS=""
 now=$(date +%s)

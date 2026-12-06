@@ -25,6 +25,45 @@ PROMPT='You are running as Jarvis'\''s heartbeat, an unattended check-in (not a 
 8. Do not message Rob directly from this run. Silence is fine unless something is actually broken or needs him.'
 
 cd "$VAULT"
+
+# --- Cheap gate (Tier 1, Ops/AI Offload Plan.md, 2026-12-06) -----------------
+# Most runs found Tasks "Now" empty, Trello To Do empty and infra fine, and
+# spent an agentic Sonnet run saying so. The deterministic checks now run in
+# shell first; Claude only wakes when there is something to do or look at:
+#   - first run of the day (updates.sh + the day's one "noticing" pass)
+#   - Tasks.md Now has items, or Recurring has grown past the pct/qm check
+#   - Trello To Do has cards
+#   - thin pool > 85%, /data >= 90%, or an onboot guest is not running
+# FORCE_HEARTBEAT=1 skips the gate.
+gate_reasons=()
+today="$(date +%F)"
+STAMP="$HOME/.local/state/jarvis-heartbeat-fullrun.stamp"
+[ "$(cat "$STAMP" 2>/dev/null)" = "$today" ] || gate_reasons+=("first run today")
+now_items="$(sed -n '/^## Now/,/^## /p' Ops/Tasks.md | grep -cE '^\s*[-*] ' || true)"
+[ "$now_items" -gt 0 ] && gate_reasons+=("Tasks Now: $now_items")
+rec_items="$(sed -n '/^## Recurring/,/^## /p' Ops/Tasks.md | grep -cE '^\s*[-*] ' || true)"
+[ "$rec_items" -gt 1 ] && gate_reasons+=("Recurring has $rec_items items")
+todo="$(Jarvis/bin/trello.sh cards "To Do" 2>/dev/null | tr -d '[:space:]')"
+[ -n "$todo" ] && [ "$todo" != "[]" ] && gate_reasons+=("Trello To Do not empty")
+infra="$(ssh -o ConnectTimeout=10 proxmox 'echo "pool $(lvs pve/data --noheadings -o data_percent | tr -d " ")"; for id in $(pct list | awk "NR>1{print \$1}"); do pct config $id | grep -q "^onboot: 1" && [ "$(pct status $id | cut -d" " -f2)" != running ] && echo "down ct $id"; done; for id in $(qm list | awk "NR>1{print \$1}"); do qm config $id | grep -q "^onboot: 1" && [ "$(qm status $id | cut -d" " -f2)" != running ] && echo "down vm $id"; done; true' 2>&1)" || gate_reasons+=("proxmox ssh failed")
+pool="$(printf '%s\n' "$infra" | awk '/^pool /{print int($2)}')"
+[ -z "$pool" ] && gate_reasons+=("pool unreadable")
+[ -n "$pool" ] && [ "$pool" -gt 85 ] && gate_reasons+=("thin pool ${pool}%")
+printf '%s\n' "$infra" | grep -q '^down ' && gate_reasons+=("$(printf '%s\n' "$infra" | grep '^down ' | tr '\n' ' ')")
+datap="$(df --output=pcent /data | tail -1 | tr -dc '0-9')"
+# /data alarm only re-wakes Claude when it moves a point, not every 2h on an unchanged %
+DSTAMP="$HOME/.local/state/jarvis-heartbeat-datapct"
+if [ "$datap" -ge 90 ] && [ "$(cat "$DSTAMP" 2>/dev/null)" != "$datap" ]; then gate_reasons+=("/data ${datap}%"); fi
+echo "$datap" > "$DSTAMP"
+
+if [ "${FORCE_HEARTBEAT:-0}" != "1" ] && [ ${#gate_reasons[@]} -eq 0 ]; then
+  echo "gate: nothing due, infra fine (pool ${pool}%, /data ${datap}%), Claude not woken"
+  echo "----- $(date -Iseconds) heartbeat end -----"
+  exit 0
+fi
+echo "gate: waking Claude: ${gate_reasons[*]:-forced}"
+echo "$today" > "$STAMP"
+
 "$CLAUDE_BIN" -p "$PROMPT" --model sonnet --dangerously-skip-permissions \
   >/tmp/jarvis-heartbeat-out.$$ 2>&1 || {
     echo "$(date -Iseconds) ERROR: claude invocation failed"

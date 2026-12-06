@@ -1,6 +1,15 @@
 # AI offload plan (other models taking load off Claude)
 
-Drafted 2026-12-06 at Rob's request. Status: **proposal, nothing built yet.**
+Drafted 2026-12-06 at Rob's request. Status: **Tier 1 LIVE (2026-12-06 evening). Tier 2 parked: Rob has no ChatGPT Plus. Muse: no free tier, see Parked.**
+
+## What actually shipped (Tier 1, 2026-12-06)
+
+- **`Jarvis/bin/ai-ask.py`**: prompt on stdin, answer on stdout. OpenAI Responses API first (default `gpt-5-mini`, reasoning low), Claude Sonnet fallback on ANY OpenAI error. Own spend ledger `~/.local/state/jarvis-ai-ask-spend.tsv`; soft cap **$2.50/month** (`AI_ASK_SOFT_CAP`), above it everything goes to Claude. `ai-ask.py --spend` prints the month. Log `~/.local/state/jarvis-ai-ask.log`, in cron-health (signature `BOTH PROVIDERS FAILED`).
+- **Budget context:** Rob set a HARD **$5/month** limit on the OpenAI account (2026-12-06). That limit is shared with TTS voice notes and image generation, hence the $2.50 soft cap for ai-ask.
+- **contract-hunt triage** now runs on `gpt-5.4-mini` via ai-ask. Shadow test on 5 roles: same apply/no-apply decisions as Sonnet on every one; scores a hybrid role 7 where Sonnet says 6 (threshold is 6, so no behaviour change). `gpt-5-mini` was rejected: it scored a 2-days-onsite role 9. Cost ~$0.001-0.003 per run, ~7 runs/day = well under $1/month. Prompt tweaks: every job must get a DIGEST line (the mini dropped rejects once); "full-time job he is not disclosing" reworded to "other commitments during the working day" before it left the box. Cover letters (`auto-apply.sh`) stay on Claude Opus, they go out under Rob's name.
+- **heartbeat** did NOT move to OpenAI (it's agentic: ssh, Trello, vault edits). Instead it got a shell gate: deterministic checks first (Tasks Now/Recurring, Trello To Do, thin pool, onboot guests down, /data >=90% and moved a point), and Claude only wakes on the first run of the day or when something trips. `FORCE_HEARTBEAT=1` bypasses. Cuts ~8 of 9 daily agentic Sonnet runs on quiet days, costs nothing.
+- **Left on Claude on purpose:** idea scout, movie picks, blog review, self-learn. Since 2026-12-06 they run in the quiet-hours dispatcher on use-it-or-lose-it overnight usage, so moving them saves nothing, and they need web/tool access a plain API call doesn't have. Email-check stays on Claude (Rob didn't opt it in; mail is personal).
+
 
 ## Where the Claude load actually goes
 
@@ -31,7 +40,9 @@ Drafted 2026-12-06 at Rob's request. Status: **proposal, nothing built yet.**
 
 ## Parked
 
-- **Meta Muse Code:** beta, behind Claude Code and Codex on benchmarks. The cheap "contributor" tier only exists because Meta trains on your code. Not for private repos. The only place worth a trial is the public AGPL Huer repo, and only if Tier 2 isn't enough.
+- **Codex (Tier 2):** Rob has no ChatGPT Plus (2026-12-06). Revisit only if builds keep hitting the Pro wall; Max 5x is the other route.
+
+- **Meta Muse Code (checked again 2026-12-06):** no free tier. Left beta 31 Aug 2026 with $5/$15/$50 monthly plans (the $5 one is ~10-50 requests per 5h). The only near-free route is the Contributor token rate, which trains on your code. Was: beta, behind Claude Code and Codex on benchmarks. The cheap "contributor" tier only exists because Meta trains on your code. Not for private repos. The only place worth a trial is the public AGPL Huer repo, and only if Tier 2 isn't enough.
 - **Gemini CLI:** the free personal-account access reportedly shut in June 2026 (moved to Antigravity CLI). The AI Studio Flash free tier still exists, which is an option for bulk summarising of public material. Not needed yet.
 - **Local models (Ollama):** no. The only GPU is the 1080 Ti, which is flaky (two Xid lockups) and busy with Plex/Tdarr, and this CT has 4 cores and 8 GB.
 
