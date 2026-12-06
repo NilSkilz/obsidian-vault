@@ -60,7 +60,7 @@ Your FINAL message must be ONLY the Telegram drop for Rob: the top 3-5 finds, on
 PROMPT_EOF
 
 cd "$VAULT"
-SUMMARY="$(timeout 840 "$CLAUDE_BIN" -p "$PROMPT" --model claude-opus-5 --dangerously-skip-permissions 2>/tmp/jarvis-inspiration-err.$$)" || {
+SUMMARY="$(timeout 840 "$CLAUDE_BIN" -p "$PROMPT" --model claude-sonnet-5-5 --dangerously-skip-permissions 2>/tmp/jarvis-inspiration-err.$$)" || {
   echo "$(date -Iseconds) ERROR: claude invocation failed"
   cat /tmp/jarvis-inspiration-err.$$ || true
   rm -f /tmp/jarvis-inspiration-err.$$

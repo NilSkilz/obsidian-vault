@@ -81,7 +81,7 @@ Your FINAL message must be ONLY the Telegram summary for Rob, and it reports NEW
 PROMPT_EOF
 
 cd "$VAULT"
-SUMMARY="$(timeout 840 "$CLAUDE_BIN" -p "$PROMPT" --model claude-opus-5 --dangerously-skip-permissions 2>/tmp/jarvis-blog-suggest-err.$$)" || {
+SUMMARY="$(timeout 840 "$CLAUDE_BIN" -p "$PROMPT" --model claude-sonnet-5-5 --dangerously-skip-permissions 2>/tmp/jarvis-blog-suggest-err.$$)" || {
   echo "$(date -Iseconds) ERROR: claude invocation failed"
   cat /tmp/jarvis-blog-suggest-err.$$ || true
   send_tg "📝 Weekly blog/SEO review failed to run (claude error). Log: ~/.local/state/jarvis-blog-suggest.log"
