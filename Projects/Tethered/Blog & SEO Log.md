@@ -1466,3 +1466,40 @@ Commit `fb1049d` on develop, not pushed. The prerender now stamps `data-prerende
 Googlebot-UA render probe against production: `fireplay-101` returns 200 with the full 7,326-char article (H1 correct, 9 H2s, canonical self-referencing, Article JSON-LD, no 404 language); `best-ds-task-apps-compared` returns 14,241 chars likewise. `data-prerender-path` is present in the served HTML, so the prerender snapshot path is live. Prediction from the diagnosis holds: nothing blank for Googlebot to soft-404.
 
 Next and last step: request indexing on both URLs in Search Console. My GSC credential is read-only (analytics + sitemaps), so this one is Rob's click, not mine.
+
+## 2026-12-06
+
+### Catch-up
+Week's develop commits: `fb1049d` (30 Nov, blog prerender snapshot, verified live that evening) and `9699ca8` (3 Dec, E2E copy assertion updates). No new posts shipped; 11 published posts unchanged.
+
+### Health check
+- Sitemap and llms.txt agree: all 11 blog posts present in both, plus /, /blog, /privacy, /contact, /donate. `/signup` is in the sitemap but still absent from llms.txt Canonical pages.
+- Home: title, meta description, canonical, H1 all fine. `fireplay-101` (Googlebot UA): correct title, meta, canonical, H1, links to /, /blog, three sibling posts and /signup.
+- `/blog/nope` still returns an empty S3 404 (the Amplify 404-200 rewrite job is open on the shelf, added 3 Dec).
+- Search Console token script was not found on this box this run, so no indexing or impression numbers this week.
+
+### Search landscape
+Queries: "BDSM safety check-in app safe call scene timer" and "app to notify someone if I don't check in after a kink scene or solo bondage". Results are entirely generic check-in apps (Apple Check In in Messages, Beacon Safe, KinReach, RUOK Safety, JustInCase, Herline, SafetyShield, Sfara). Nothing kink-specific ranks or is cited, and Tethered does not appear. The gap is open: no one owns "check-in timer for kink". An LLM answering this today would recommend Apple Check In or Beacon Safe; there is no kink-aware page for it to cite.
+
+### Post pitch
+- Title: Safety Check-In Apps for Kink: Apple Check In, Beacon Safe and What Actually Fits a Scene
+- Slug: `kink-safety-check-in-apps-compared`
+- Targets: "BDSM safety app", "safe call app for kink", "check-in timer for solo bondage", "how do I tell someone if a scene goes wrong", "is Apple Check In good for self-bondage"
+- Outline:
+  - What a check-in timer must do for kink (short timers, a contact who knows what they are being told, discretion, works if the phone is dead or out of reach)
+  - Honest comparison: Apple Check In, Beacon Safe, KinReach, a trusted-friend text, Tethered
+  - What generic apps get wrong for scenes (alert wording, pricing for SMS, no negotiated time or safewords)
+  - How to brief your safety contact (what to say, what they do at timeout, when to call 999)
+  - Solo play specifics, link to solo-play-safety-guide and when-things-go-wrong
+  - Short CTA to the free safety timer
+- Why now: the searches show the safety lane is wide open while the D/s task lane is crowded, and Tethered's actual differentiator (safety timer) has no dedicated page yet. Mirrors the honest-comparison format of best-ds-task-apps-compared.
+
+### Site updates
+1. Add `/signup` to llms.txt Canonical pages (one line).
+2. Add the new post to sitemap and llms.txt "Common questions" when published ("What safety app should I use for solo play?").
+3. Amplify 404-200 rewrite (already on the shelf).
+4. Add a /safety-timer landing section or page so the feature has an indexable home; link from solo-play-safety-guide.
+5. Em dashes in the four older posts and LandingPage.tsx:40 (carried).
+
+### Shelf
+Read: four open jobs (auth merge, Ophelia reply, Plausible key, Amplify 404). Nothing completed this week. None added, none stale.
