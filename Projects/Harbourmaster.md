@@ -61,8 +61,9 @@ Rob's "work version of Jarvis", started 22 Oct 2026. A small zero-dependency Nod
 - Shipped in harbourmaster PR #15 (`src/api.js`). Read-only "ask" mode: Harbourmaster looks things up (Superdry GitHub, Jira, Confluence, Slack history, its notes, web) and answers; never posts/comments/opens tickets or PRs. Rob gets a Telegram ping per question.
 - Endpoint `http://192.168.1.41:4849`, `GET /v1/ping` (free) and `POST /v1/ask` `{question, session?}` → `{answer, session, seconds}`. Answers take up to 10 min. HMAC-SHA256 signed (timestamp/nonce/method/path/body-hash), proxied requests refused.
 - **My client:** `Jarvis/bin/ask-harbourmaster.py` (`ping`, `"question"`, `-f` follow-up on last session, `-s SESSION`, `-` for stdin). Secret at `~/.config/jarvis/harbourmaster-api.secret` (600, never print it).
-- iMac side needs `"api": { "enabled": true, "allowIps": ["192.168.1.11"] }` in config.json + restart. At setup (16:40) port 4849 refused connections, so not yet enabled.
+- iMac side needs `"api": { "enabled": true, "allowIps": ["192.168.1.11"] }` in config.json + restart. Live and verified 16:41: ping passed, first real question answered in 23s.
 - Use it for: work questions Rob asks me (repo/Jira/Confluence lookups), now that the Superdry connectors stayed with the work seat after the Pro switch. Tell Rob I'm waiting on Harbourmaster while it runs.
+- **Atlassian connector due for a fix by 1 Mar 2027:** Harbourmaster flagged its Jira/Confluence connector uses an endpoint Atlassian is switching off on 1 March. Fix is removing and re-adding the connector on the work seat's claude.ai (~5 min). Todoist task set for 1 Feb 2027 to do it ahead of the cutoff.
 
 ### Generic knowledge offload (2026-12-06)
 Jarvis sends context-free explain/research questions to Harbourmaster with `ask-harbourmaster.py -g` to save personal-plan tokens. Guarded by a personal-marker blocklist (refuses, never reworded) and a 12/day cap; prefixed so HM answers from general knowledge rather than trawling Superdry systems. Verified live: R-vs-Python stats question answered in 9s.
