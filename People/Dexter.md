@@ -27,7 +27,7 @@
 - **Birthday:** 24 Dec (Christmas Eve - special planning needed)
 
 ## Sport
-- **Rugby:** Plays rugby, matches on Sundays. Sparked the [[Veo Camera DIY]] idea (04 Oct 2026)
+- **Rugby:** Plays for Bude, matches on Sundays, training Wednesday nights. Sparked the [[Veo Camera DIY]] idea (04 Oct 2026)
 
 ## Development Stage
 - **Age:** 15yo - teenage independence and responsibility
