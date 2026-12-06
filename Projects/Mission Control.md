@@ -81,3 +81,5 @@ Rob asked (13 Oct) for a pretty car/charging/cost/electricity dashboard as a sub
 - [[Home Assistant]] - Integration and sensors
 - [[Tethered]] - Sister project
 - [[Docker]] - Container orchestration
+### Dec 2026 - Droid page (/droid, parents only)
+Rob asked (6 Dec, from rugby) for the R2 vocaliser on cracky with HCR's buttons. `src/tide/TideDroid.jsx`: Happy/Mad/Sad/Scared LEDs (tap to level 3, combinable), Improv / Canon (HCR's rebuilt film lines, sorted by lit moods), Muse, Electrocute, Again, pitch + speed, Phone/Dome. Server: `/api/family/droid/{tts,canon,dome}` in `server/routes/family.js`, `requireParent`, proxies to droidspeak at `DROIDSPEAK_URL` (default `http://192.168.1.11:3090`) with a param whitelist. The clips are commercial HCR app audio, so this must stay parents-only. Detail in [[R2-D2 Build]].
