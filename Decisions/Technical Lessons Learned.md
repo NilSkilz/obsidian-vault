@@ -390,3 +390,15 @@ New-style `1drv.ms/f/c/...` share links reject api.onedrive.com and Graph anonym
 Telegram file send: `Jarvis/bin/jarvis-send-file.sh <file> [caption]` (50MB bot cap; box has no `zip`, use python shutil.make_archive).
 
 - **A "preserve setup" migration step can't preserve setup that's already gone (5 Dec 2026, R2 Echo Dot).** `firebreak unlock fireos5` wipes the Dot's userdata as part of rooting it. Running the follow-up `unlock fireos6` without `--factory-reset` tries to copy the existing Alexa/Wi-Fi setup across via a bridge build, which needs the Dot to reach Alexa within 5 minutes; with userdata already wiped there's no setup to copy, so it can only burn minutes and then fail. `--factory-reset` skips that dance and is faster. General shape: when a prior step already destroyed the state a migration option depends on, that option is pure cost, not a safe default.
+
+## A status line that recomputes a decision instead of reading it reports fiction (6 Dec 2026, usage.sh)
+
+Every evening brief from 16 Nov to 5 Dec told Rob *"Chat's on Fable 5.2 and will drop to Opus 5.5 by itself if Fable hits 80%"*, and on busy weeks *"I've switched chat over to Opus 5.5 in the meantime"*. All of it was invented. `Jarvis/bridge/run.sh` had pinned `JARVIS_MODEL=claude-opus-5-5` with `JARVIS_MODEL_AUTO=0` since 16 Nov, so he had been on Opus the whole time and no switch ever happened. On 4 Dec he asked in chat which model I was running, got the right answer, and that same night's brief contradicted it. Nobody noticed because both numbers *looked* plausible.
+
+**Cause:** `usage.sh brief` re-derived the model from the Fable usage percentage (`if fable >= 80: "switched to Opus"`) rather than reading the setting that actually governs it. Once the pin made that branch irrelevant, the line kept confidently describing a mechanism that was switched off.
+
+**Rule:** a status line must **read state, not re-run the logic that produces it**. If a reporter and the thing it reports both compute the same decision independently, they will drift, and the reporter is the one that will be believed. Where there's an override (a pin, a manual flag, a maintenance mode), the reporter has to check the override first or it will describe the automation that is no longer in charge.
+
+**Fixed:** `usage.sh` parses `^\s*export\s+JARVIS_MODEL(_AUTO)?=` out of `run.sh` (anchored to `export` so it doesn't match the comment above them documenting the restore values) and reports "Opus 5.5 (pinned, auto-switch off)". `usage.sh model` now returns the pin without an API call at all. Change the pin in `run.sh` and the brief follows.
+
+**Second-order:** this is the same failure as the dead heartbeat, one layer up. That was a job that ran and did nothing; this was a report that ran and said something false. Both survived because their output looked healthy. When auditing my own automations, check what a line *claims* against the config that governs it, not just that the line appears.

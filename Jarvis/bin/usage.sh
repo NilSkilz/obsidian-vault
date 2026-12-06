@@ -16,6 +16,7 @@ exec python3 - "$MODE" <<'PY'
 import datetime
 import json
 import pathlib
+import re
 import sys
 import urllib.request
 
@@ -25,6 +26,24 @@ URL = "https://api.anthropic.com/api/oauth/usage"
 DEFAULT_MODEL = "claude-fable-5-2"
 FALLBACK_MODEL = "claude-opus-5-5"
 FABLE_SWITCH_AT = 80   # % of the Fable weekly limit at which the bridge downshifts to Opus
+RUN_SH = pathlib.Path("/data/memory/Jarvis/bridge/run.sh")
+PRETTY = {"claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2",
+          "claude-sonnet-5-5": "Sonnet 5.5", "claude-opus-5": "Opus 5"}
+
+
+def pinned_model():
+    """The bridge wins. If run.sh pins the model (JARVIS_MODEL_AUTO=0) the
+    auto-switch never runs, so reporting it would be a lie (it was, nightly,
+    through Nov/Dec 2026). Returns the pinned model id, or None if auto is on."""
+    try:
+        txt = RUN_SH.read_text()
+    except Exception:
+        return None
+    auto = re.search(r'^\s*export\s+JARVIS_MODEL_AUTO=["\']?(\d)', txt, re.M)
+    if not auto or auto.group(1) != "0":
+        return None
+    m = re.search(r'^\s*export\s+JARVIS_MODEL=["\']?([A-Za-z0-9._-]+)', txt, re.M)
+    return m.group(1) if m else "pinned (model unknown)"
 
 
 def fetch():
@@ -76,6 +95,10 @@ def pct(e):
 if MODE == "model":
     # Never break the bridge: any failure here means "carry on with the default".
     try:
+        _pin = pinned_model()
+        if _pin and _pin != "pinned (model unknown)":
+            print(_pin)
+            sys.exit(0)
         u = parse(fetch())
         fable = (u["fable"] or {}).get("pct")
         if fable is not None and fable >= FABLE_SWITCH_AT:
@@ -95,9 +118,13 @@ if MODE == "json":
 u = parse(data)
 s, w, f = u["session"], u["weekly_all"], u["fable"]
 fable_pct = (f or {}).get("pct")
-model_note = (f"switched to Opus 5.5 (Fable at {pct(f)}, back under {FABLE_SWITCH_AT}% after reset)"
-              if fable_pct is not None and fable_pct >= FABLE_SWITCH_AT
-              else f"Fable 5.2 (auto-drops to Opus 5.5 at {FABLE_SWITCH_AT}% Fable weekly)")
+_pin = pinned_model()
+if _pin:
+    model_note = f"{PRETTY.get(_pin, _pin)} (pinned, auto-switch off)"
+elif fable_pct is not None and fable_pct >= FABLE_SWITCH_AT:
+    model_note = f"switched to Opus 5.5 (Fable at {pct(f)}, back under {FABLE_SWITCH_AT}% after reset)"
+else:
+    model_note = f"Fable 5.2 (auto-drops to Opus 5.5 at {FABLE_SWITCH_AT}% Fable weekly)"
 
 if MODE == "brief":
     print(f"session {pct(s)} (resets {when((s or {}).get('resets'))}), "

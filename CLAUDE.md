@@ -45,6 +45,7 @@ Read the relevant file at session start. Write durable new knowledge back to the
 | Home Assistant | `Context/Home Assistant.md` |
 | Infrastructure (current layout) | `Context/Infrastructure.md` |
 | The house itself (heating/oil, solar, flooring, front door) | `Context/House.md` |
+| Workshop kit (printers + build volumes, xTool M1, servo/serial gotchas) | `Context/Workshop Kit.md` |
 | Aimee (wife) | `People/Aimee.md` |
 | Dexter (son, 15) | `People/Dexter.md` |
 | Logan (son, 12) | `People/Logan.md` |
