@@ -63,3 +63,6 @@ Rob's "work version of Jarvis", started 22 Oct 2026. A small zero-dependency Nod
 - **My client:** `Jarvis/bin/ask-harbourmaster.py` (`ping`, `"question"`, `-f` follow-up on last session, `-s SESSION`, `-` for stdin). Secret at `~/.config/jarvis/harbourmaster-api.secret` (600, never print it).
 - iMac side needs `"api": { "enabled": true, "allowIps": ["192.168.1.11"] }` in config.json + restart. At setup (16:40) port 4849 refused connections, so not yet enabled.
 - Use it for: work questions Rob asks me (repo/Jira/Confluence lookups), now that the Superdry connectors stayed with the work seat after the Pro switch. Tell Rob I'm waiting on Harbourmaster while it runs.
+
+### Generic knowledge offload (2026-12-06)
+Jarvis sends context-free explain/research questions to Harbourmaster with `ask-harbourmaster.py -g` to save personal-plan tokens. Guarded by a personal-marker blocklist (refuses, never reworded) and a 12/day cap; prefixed so HM answers from general knowledge rather than trawling Superdry systems. Verified live: R-vs-Python stats question answered in 9s.

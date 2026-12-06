@@ -11,6 +11,14 @@ Usage:
   ask-harbourmaster.py -f "follow-up"       continue the last conversation
   ask-harbourmaster.py -s SESSION "q"       continue a specific conversation
   echo "long question" | ask-harbourmaster.py -
+  ask-harbourmaster.py -g "explain X"       GENERIC knowledge offload (see below)
+
+Generic mode (-g, agreed with Rob 2026-12-06): context-free "explain / research"
+questions (e.g. R vs Python for stats, how a library works) go to Harbourmaster
+to save personal-plan tokens. Guarded: a blocklist refuses anything personal
+(family, kink, money, health, home infra, names, emails, IPs, paths) and a
+daily cap stops it eating Harbourmaster's own allowance. Refused = answer it
+myself, never reword it to sneak past.
 
 Prints the answer on stdout; the session id goes to stderr (and is saved for -f).
 Answers can take up to 10 minutes. The secret is never printed.
@@ -21,6 +29,43 @@ BASE = os.environ.get("HM_BASE", "http://192.168.1.41:4849")
 SECRET_FILE = os.path.expanduser("~/.config/jarvis/harbourmaster-api.secret")
 STATE = os.path.expanduser("~/.local/state/jarvis/harbourmaster-session")
 MAX_Q = 8000
+CAP_FILE = os.path.expanduser("~/.local/state/jarvis/harbourmaster-generic-count")
+GENERIC_DAILY_CAP = 12
+
+import re
+PERSONAL = re.compile(r"""(?ix)
+  \b(rob|aimee|dexter|logan|tash|sean|raven|luke|mary|stokes|jarvis|tide|tethered|haven|
+  deviance|liaisons|cracky|kernow|crackington|saline|fuck-?io|scaffold\s*rig|boudoir|
+  r2-?d2|artoo|wife|husband|son|sons|kids?|daughter|partner|girlfriend|boyfriend|
+  enm|poly(amor\w*)?|kink\w*|bdsm|fet(life)?|shibari|rope|bondage|dom|sub|play\s*party|e-?stim|
+  sex\w*|orgasm\w*|nude\w*|
+  salary|payslip|mortgage|bank|starling|monzo|debt|deficit|contract\s*hunt|jobserve|cv|
+  antidepressant\w*|cpap|apnoea|therapy|mood|depress\w*|anxiety|
+  home\s*assistant|proxmox|unifi|octopus|mg4|plex|radarr|sonarr|
+  my\s+(house|home|family|health|doctor|gp|car|money|address))\b
+  | [\w.+-]+@[\w-]+\.[\w.]+          # email
+  | \b\d{1,3}(\.\d{1,3}){3}\b        # IP
+  | (/home/|/data/|~/)                  # local paths
+  | \b[A-Z]{1,2}\d{1,2}[A-Z]?\s*\d[A-Z]{2}\b   # UK postcode
+  | \b(\+44|07)\d{3}\s?\d{6}\b        # UK phone
+""")
+
+
+def generic_guard(q):
+    hit = PERSONAL.search(q)
+    if hit:
+        sys.exit(f"harbourmaster: REFUSED generic offload, personal marker {hit.group(0)!r}. Answer it locally.")
+    today = time.strftime("%Y-%m-%d")
+    try:
+        day, n = open(CAP_FILE).read().split()
+        n = int(n) if day == today else 0
+    except (FileNotFoundError, ValueError):
+        n = 0
+    if n >= GENERIC_DAILY_CAP:
+        sys.exit(f"harbourmaster: generic daily cap ({GENERIC_DAILY_CAP}) reached. Answer it locally.")
+    os.makedirs(os.path.dirname(CAP_FILE), exist_ok=True)
+    with open(CAP_FILE, "w") as f:
+        f.write(f"{today} {n + 1}")
 
 
 def call(method, path, payload=None, timeout=700):
@@ -54,6 +99,9 @@ def main():
     p.add_argument("question", help='question text, "-" for stdin, or "ping"')
     p.add_argument("-s", "--session", help="continue this session")
     p.add_argument("-f", "--follow", action="store_true", help="continue the last session")
+    p.add_argument("-g", "--generic", action="store_true",
+                   help="context-free explain/research offload (guarded + capped)")
+    p.add_argument("--check", action="store_true", help="with -g: run the guard only, don't send")
     p.add_argument("--json", action="store_true", help="print the raw JSON response")
     a = p.parse_args()
 
@@ -67,6 +115,15 @@ def main():
         sys.exit("harbourmaster: empty question")
     if len(q) > MAX_Q:
         sys.exit(f"harbourmaster: question is {len(q)} chars, limit {MAX_Q}")
+
+    if a.generic:
+        if a.check:
+            m = PERSONAL.search(q)
+            print(f"REFUSED: {m.group(0)!r}" if m else "OK")
+            return
+        generic_guard(q)
+        q = ("[Generic knowledge question, no work context needed. Answer from general "
+             "knowledge/the web; don't search Superdry systems unless it's clearly relevant.]\n\n" + q)
 
     session = a.session
     if a.follow and not session:
