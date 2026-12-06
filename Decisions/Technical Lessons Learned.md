@@ -142,6 +142,13 @@ Fix is a one-time guard on `removeChild`/`insertBefore` that no-ops when the nod
 **Date:** Feb 15, 2026  
 **Migration:** To [[Obsidian]] vault structure (Mar 2026)
 
+### Raw search layer under the vault (Dec 2026)
+**Decision (6 Dec 2026):** Keep the markdown vault as the primary memory (Rob reads it, Aimee shares it, privacy is just folder walls) rather than moving it to SQL. Add a second, raw layer underneath instead: one SQLite file with full-text search (FTS5) over the bridge chat log and full session transcripts, verbatim, queried via `jarvis-recall "query"`.
+**Why:** a study Rob showed me found that summarising memory as you write it loses detail, and a strong model does better searching the raw record than trusting its own tidied notes.
+**Consequence:** daily logs are a journal for Rob, not my memory — when I need "what did we decide about X", search the raw record first and stop trusting my own summary of it.
+**Privacy:** the index sits outside the vault, is never committed, and must go in Aimee's sandbox hide list (it holds everything said to me, private stuff included).
+**Status:** build queued for night shift via Trello card OAWB3oZL (approved by Rob 6 Dec).
+
 ## Infrastructure Monitoring
 
 ### Service Health Checks
