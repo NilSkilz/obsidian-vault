@@ -8,6 +8,10 @@
 #                           an agentic `claude -p` run in the vault, comments the
 #                           result on the card and moves it to "Ready for Rob"
 #                           (or "Blocked"). Reports are queued, NOT sent at 4am.
+#   night-shift.sh one      ONE card, no clock cutoff. Called by quiet-jobs.sh, which
+#                           decides when (quiet hours + usage headroom). Exits 3
+#                           if the queue is empty. This is the normal path since
+#                           6 Dec 2026; `run` is kept for manual use.
 #   night-shift.sh report   cron 08:00. Sends the queued report to Telegram
 #                           silently (no buzz), then clears it.
 #
@@ -67,13 +71,16 @@ Board: https://trello.com/b/PT7mg3fl"
   exit 0
 fi
 
+QUEUE_EMPTY=0
+if [ "$MODE" = "one" ]; then MAX_CARDS=1; STOP_STARTING_AT="2400"; fi
+
 done_count=0
 while [ "$done_count" -lt "$MAX_CARDS" ]; do
   if [ "$(date +%H%M)" -ge "$STOP_STARTING_AT" ]; then
     echo "past $STOP_STARTING_AT, not starting another card"; break
   fi
   card_json="$(curl -s "$API/lists/$L_QUEUE/cards?$A&fields=name,desc,shortUrl" | jq '.[0] // empty')"
-  if [ -z "$card_json" ]; then echo "queue empty"; break; fi
+  if [ -z "$card_json" ]; then echo "queue empty"; QUEUE_EMPTY=1; break; fi
 
   cid="$(jq -r .id <<<"$card_json")"
   cname="$(jq -r .name <<<"$card_json")"
@@ -85,7 +92,7 @@ while [ "$done_count" -lt "$MAX_CARDS" ]; do
   move_card "$cid" "$L_WORKING"
 
   read -r -d '' PROMPT <<PROMPT_EOF || true
-You are Jarvis, on the NIGHT SHIFT: an unattended 04:00 cron run working one card from Rob's "Jarvis Night Shift" Trello board. Rob is asleep. Nobody is waiting; take the time to do it properly and finish it end to end. Your persona, rules and project workflows are in CLAUDE.md and the vault (cwd). Read the relevant vault project file before starting.
+You are Jarvis, on the NIGHT SHIFT: an unattended overnight run working one card from Rob's "Jarvis Night Shift" Trello board. Rob is asleep. Nobody is waiting; take the time to do it properly and finish it end to end. Your persona, rules and project workflows are in CLAUDE.md and the vault (cwd). Read the relevant vault project file before starting.
 
 CARD: $cname
 URL: $curl_url
@@ -132,3 +139,5 @@ $body"
 done
 
 echo "----- $(date -Iseconds) night-shift end ($done_count card(s)) -----"
+[ "$MODE" = "one" ] && [ "$QUEUE_EMPTY" = "1" ] && exit 3
+exit 0

@@ -25,6 +25,9 @@ exec >>"$LOG" 2>&1
 echo "----- $(date -Iseconds) movie-recs start -----"
 
 send_tg() {
+  if [ -n "${JARVIS_OUTBOX_AT:-}" ]; then  # quiet-jobs.sh run: hold for the morning (tg-outbox.sh)
+    /data/memory/Jarvis/bin/tg-outbox.sh add "$JARVIS_OUTBOX_AT" movie-recs "$1"; return 0
+  fi
   set -a; source "$CONF"; set +a
   curl -s --max-time 15 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
     --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \

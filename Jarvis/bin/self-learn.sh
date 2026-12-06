@@ -32,6 +32,9 @@ source "$CONF"
 set +a
 
 send_tg() {
+  if [ -n "${JARVIS_OUTBOX_AT:-}" ]; then  # quiet-jobs.sh run: hold for the morning (tg-outbox.sh)
+    /data/memory/Jarvis/bin/tg-outbox.sh add "$JARVIS_OUTBOX_AT" self-learn "$1"; return 0
+  fi
   curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
     --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
     --data-urlencode "text=${1:0:4000}" >/dev/null || true
