@@ -646,6 +646,7 @@ SANDBOX_HIDE = [
     "/data/memory/Archive", "/data/memory/.git",
     # Rob's chat logs, session transcripts, prompt history, scratch, personal stuff
     "/home/jarvis/.local/state/jarvis-bridge",
+    "/home/jarvis/.local/state/jarvis-recall",   # raw verbatim recall index (Rob chat + sessions), Rob-only
     "/home/jarvis/tmp", "/home/jarvis/generated", "/home/jarvis/whatsapp-aimee",
     "/home/jarvis/.config/Bitwarden CLI",
 ]

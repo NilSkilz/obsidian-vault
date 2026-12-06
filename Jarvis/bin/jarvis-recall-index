@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Incremental indexer for jarvis-recall. `--rebuild` wipes and reindexes everything.
+Sources: Rob's bridge chat log + Claude session transcripts. Verbatim, local only."""
+import sys, os, re, json, glob, time, hashlib, datetime, argparse
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import jarvis_recall_lib as L
+
+CAP_TOOL = 4096      # per tool call / result
+CAP_TEXT = 6000      # chunk size for long prose
+MONTHS = {m: i + 1 for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
+HDR = re.compile(r"^\[([A-Za-z0-9._-]+)\] (Rob|Jarvis)(?: \[(?:\w{3} )?(\d{1,2}) (\w{3}) (\d{1,2}):(\d{2})\])?: ?(.*)$")
+
+
+def tail_hash(f, off):
+    f.seek(max(0, off - 256)); return hashlib.sha1(f.read(min(256, off))).hexdigest()
+
+
+def chunks(text, n=CAP_TEXT):
+    if len(text) <= n:
+        return [text]
+    return [text[i:i + n] for i in range(0, len(text), n)]
+
+
+def cap(text, n=CAP_TOOL):
+    return text if len(text) <= n else text[:n] + f"\n[...truncated {len(text) - n} chars]"
+
+
+def index_chat(db, path, rebuild):
+    path = str(path)
+    row = db.execute("SELECT byte_offset,line_no,tail_hash,last_ts FROM sources WHERE path=?", (path,)).fetchone()
+    size = os.path.getsize(path)
+    off, ln, last_ts = 0, 0, None
+    with open(path, "rb") as f:
+        if row and not rebuild:
+            off, ln, th, last_ts = row
+            if size < off or (off and tail_hash(f, off) != th):
+                db.execute("DELETE FROM docs WHERE path=?", (path,)); off, ln, last_ts = 0, 0, None
+            else:
+                db.execute("DELETE FROM docs WHERE path=? AND offset>=?", (path, off))
+        f.seek(off)
+        data = f.read()
+    if not data:
+        return 0
+    end = data.rfind(b"\n") + 1          # only whole lines
+    data = data[:end]
+    msgs, cur, pos = [], None, off
+    cur_ln = ln
+    for raw in data.split(b"\n")[:-1]:
+        cur_ln += 1
+        line = raw.decode("utf-8", "replace")
+        m = HDR.match(line)
+        if m:
+            if cur: msgs.append(cur)
+            topic, who, d, mon, hh, mm, rest = m.groups()
+            ts = None
+            if d and mon in MONTHS:
+                ts = f"2026-{MONTHS[mon]:02d}-{int(d):02d} {int(hh):02d}:{mm}"
+            cur = dict(topic=topic, role=who.lower(), ts=ts, line=cur_ln, offset=pos, text=[rest])
+        elif cur is not None:
+            cur["text"].append(line)
+        pos += len(raw) + 1
+    if cur: msgs.append(cur)
+    n = 0
+    for m in msgs:
+        approx = 0
+        if m["ts"]:
+            last_ts = m["ts"]
+        elif last_ts:
+            m["ts"], approx = last_ts, 1
+        body = "\n".join(m["text"]).rstrip()
+        if not body:
+            continue
+        for i, c in enumerate(chunks(body)):
+            db.execute("INSERT INTO docs(source,path,topic,role,ts,ts_approx,line,offset,text) VALUES('chat',?,?,?,?,?,?,?,?)",
+                       (path, m["topic"], m["role"], m["ts"], approx, m["line"], m["offset"], c))
+            n += 1
+    # resume at the start of the last message so a still-growing message is redone
+    resume = msgs[-1]["offset"] if msgs else off + end
+    resume_ln = msgs[-1]["line"] - 1 if msgs else cur_ln
+    with open(path, "rb") as f:
+        th = tail_hash(f, resume)
+    db.execute("INSERT OR REPLACE INTO sources VALUES(?,?,?,?,?,?,?)",
+               (path, os.path.getmtime(path), size, resume, resume_ln, th, last_ts))
+    return n
+
+
+def user_text(t):
+    """Bridge prompts wrap each message in a huge repeated persona/context block.
+    Keep the part that is actually new."""
+    if len(t) <= CAP_TEXT:
+        return [t]
+    i = t.rfind("new message:")
+    if i != -1:
+        return chunks(t[i:])
+    return [t[:1500] + "\n[...]\n" + t[-3500:]]
+
+
+def tr_text(c):
+    if isinstance(c, str):
+        return c
+    out = []
+    for b in c or []:
+        if isinstance(b, dict) and b.get("type") == "text":
+            out.append(b.get("text", ""))
+        elif isinstance(b, dict) and b.get("type") == "image":
+            out.append("[image omitted]")
+    return "\n".join(out)
+
+
+FAMILY_RE = re.compile(r"/home/jarvis/family/(?!<name>)[A-Za-z_]")  # concrete family workspace paths
+B64 = re.compile(r"[A-Za-z0-9+/=]{400,}")
+
+
+def clean(t):
+    return B64.sub("[base64 omitted]", t)
+
+
+def index_session(db, path, rebuild):
+    path = str(path)
+    project = os.path.basename(os.path.dirname(path))
+    sid = os.path.basename(path)[:-6]
+    row = db.execute("SELECT byte_offset,line_no,tail_hash FROM sources WHERE path=?", (path,)).fetchone()
+    size = os.path.getsize(path)
+    off, ln = 0, 0
+    with open(path, "rb") as f:
+        if row and not rebuild:
+            off, ln, th = row
+            if size == off:
+                return 0
+            if size < off or (off and tail_hash(f, off) != th):
+                db.execute("DELETE FROM docs WHERE path=?", (path,)); off, ln = 0, 0
+        f.seek(off)
+        data = f.read()
+    end = data.rfind(b"\n") + 1
+    data = data[:end]
+    pos, n = off, 0
+    for raw in data.split(b"\n")[:-1]:
+        ln += 1
+        lineoff = pos
+        pos += len(raw) + 1
+        if b'"type":"user"' not in raw and b'"type":"assistant"' not in raw:
+            continue
+        try:
+            d = json.loads(raw)
+        except Exception:
+            continue
+        if d.get("type") not in ("user", "assistant"):
+            continue
+        cwd = d.get("cwd") or ""
+        if L.is_excluded_path(cwd + "/"):
+            continue
+        ts = (d.get("timestamp") or "")[:16].replace("T", " ")
+        msg = d.get("message") or {}
+        content = msg.get("content")
+        parts = []   # (role, text)
+        if isinstance(content, str):
+            parts += [(d["type"], c) for c in user_text(content)] if d["type"] == "user" else [("assistant", content)]
+        else:
+            for b in content or []:
+                bt = b.get("type")
+                if bt == "text":
+                    t = b.get("text", "")
+                    parts += [("user", c) for c in user_text(t)] if d["type"] == "user" else [("assistant", c) for c in chunks(t)]
+                elif bt == "tool_use":
+                    inp = b.get("input")
+                    s = json.dumps(inp, ensure_ascii=False) if not isinstance(inp, str) else inp
+                    if isinstance(inp, dict) and set(inp) == {"command"}:
+                        s = inp["command"]
+                    parts.append(("tool_use", f"{b.get('name')}: " + cap(s)))
+                elif bt == "tool_result":
+                    parts.append(("tool_result", cap(tr_text(b.get("content")))))
+        for role, t in parts:
+            t = clean(t).strip()
+            if not t:
+                continue
+            # never index anything that touched Aimee's private pockets
+            if any(x in t for x in ("Private/Aimee", "conversation-aimee")) or FAMILY_RE.search(t):
+                continue
+            db.execute("INSERT INTO docs(source,path,session_id,project,role,ts,line,offset,text) VALUES('session',?,?,?,?,?,?,?,?)",
+                       (path, sid, project, role, ts, ln, lineoff, t))
+            n += 1
+    with open(path, "rb") as f:
+        th = tail_hash(f, pos) if pos else ""
+    db.execute("INSERT OR REPLACE INTO sources VALUES(?,?,?,?,?,?,?)",
+               (path, os.path.getmtime(path), size, pos, ln, th, None))
+    return n
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rebuild", action="store_true")
+    ap.add_argument("-q", "--quiet", action="store_true")
+    a = ap.parse_args()
+    t0 = time.time()
+    if a.rebuild and L.DB_PATH.exists():
+        for s in ("", "-wal", "-shm"):
+            try: os.unlink(str(L.DB_PATH) + s)
+            except FileNotFoundError: pass
+    db = L.connect(create=True)
+    total = 0
+    if L.CHAT_LOG.exists() and not L.is_excluded_path(L.CHAT_LOG):
+        total += index_chat(db, L.CHAT_LOG, a.rebuild); db.commit()
+    files = sorted(glob.glob(str(L.SESSION_GLOB_ROOT / "*" / "*.jsonl")))
+    for p in files:
+        if L.is_excluded_path(p):
+            continue
+        try:
+            total += index_session(db, p, a.rebuild)
+        except Exception as e:
+            print(f"index error {p}: {e}", file=sys.stderr)
+        db.commit()
+    if a.rebuild or total > 5000:
+        db.execute("INSERT INTO docs_fts(docs_fts) VALUES('optimize')")
+        db.commit()
+    nd = db.execute("SELECT COUNT(*) FROM docs").fetchone()[0]
+    sz = os.path.getsize(L.DB_PATH) / 1e6
+    print(f"{datetime.datetime.now():%F %T} indexed +{total} docs ({nd} total) in {time.time()-t0:.1f}s, db {sz:.0f}MB"
+          + (" [rebuild]" if a.rebuild else ""))
+
+
+if __name__ == "__main__":
+    main()

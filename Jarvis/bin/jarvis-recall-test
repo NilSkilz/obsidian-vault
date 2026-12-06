@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Privacy + sanity test for jarvis-recall. Exits non-zero on any failure."""
+import sys, os, re, sqlite3
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import jarvis_recall_lib as L
+fails = []
+db = sqlite3.connect(str(L.DB_PATH))
+paths = [r[0] for r in db.execute("SELECT DISTINCT path FROM docs UNION SELECT path FROM sources")]
+for p in paths:
+    if L.is_excluded_path(p):
+        fails.append(f"excluded path in db: {p}")
+    if re.search(r"conversation-[^/]+\.log", p):
+        fails.append(f"per-person chat log in db: {p}")
+    if p != str(L.CHAT_LOG) and not p.startswith(str(L.SESSION_GLOB_ROOT)):
+        fails.append(f"unexpected source root: {p}")
+fam = re.compile(r"/home/jarvis/family/(?!<name>)[A-Za-z_]")
+n = sum(1 for (t,) in db.execute("SELECT text FROM docs WHERE source='session'") if fam.search(t))
+if n: fails.append(f"{n} session docs reference a concrete family workspace path")
+for needle in ("Private/Aimee", "conversation-aimee", ".claude-projects"):
+    n = db.execute("SELECT COUNT(*) FROM docs WHERE path LIKE ? OR session_id LIKE ?", (f"%{needle}%",) * 2).fetchone()[0]
+    if n: fails.append(f"{n} docs reference {needle} in path")
+    n = db.execute("SELECT COUNT(*) FROM docs WHERE text LIKE ? AND source='session'", (f"%{needle}%",)).fetchone()[0] if needle != ".claude-projects" else 0
+    if n: fails.append(f"{n} session docs contain {needle} in text")
+# unit check of the exclusion function itself
+for bad in ("/home/jarvis/.local/state/jarvis-bridge/conversation-aimee.log", "/home/jarvis/.local/state/jarvis-bridge/conversation-dexter.log",
+            "/home/jarvis/family/aimee/x.jsonl", "/data/memory/Private/Aimee/x.md", "/home/jarvis/family/aimee/.claude-projects/a/b.jsonl"):
+    if not L.is_excluded_path(bad): fails.append(f"exclusion function missed {bad}")
+if L.is_excluded_path(str(L.CHAT_LOG)): fails.append("main chat log wrongly excluded")
+# file modes
+if oct(os.stat(L.DB_PATH).st_mode & 0o777) != "0o600": fails.append("db not chmod 600")
+if oct(os.stat(L.DB_DIR).st_mode & 0o777) != "0o700": fails.append("dir not chmod 700")
+# FTS integrity
+try: db.execute("INSERT INTO docs_fts(docs_fts) VALUES('integrity-check')")
+except Exception as e: fails.append(f"fts integrity: {e}")
+if fails:
+    print("FAIL"); [print(" -", f) for f in fails]; sys.exit(1)
+print(f"PASS: {len(paths)} source paths checked, none excluded, exclusion fn ok, modes 600/700, fts integrity ok")

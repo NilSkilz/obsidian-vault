@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""jarvis-recall "query" [--since D] [--until D] [--source chat|session] [--topic slug] [-n 20] [--context N]
+Verbatim full-text search (SQLite FTS5, bm25) over Rob's chat log + Claude session transcripts.
+Rob-only: the db is hidden from family sandboxes. Query syntax is FTS5 (quotes for phrases, OR, NEAR, prefix*);
+plain words are ANDed."""
+import sys, os, re, argparse
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import jarvis_recall_lib as L
+
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument("query")
+ap.add_argument("--since"); ap.add_argument("--until")
+ap.add_argument("--source", choices=["chat", "session"])
+ap.add_argument("--topic")
+ap.add_argument("--role")
+ap.add_argument("-n", type=int, default=20)
+ap.add_argument("--context", type=int, default=0, help="show N neighbouring messages either side of each hit")
+ap.add_argument("--recent", action="store_true", help="order newest first instead of bm25")
+a = ap.parse_args()
+
+if not L.DB_PATH.exists():
+    sys.exit("no index yet: run jarvis-recall-index")
+db = L.connect()
+
+def fts(q):
+    # Pass through if the user used FTS operators/quotes; else quote each token so punctuation can't break MATCH.
+    if re.search(r'["*]|\b(AND|OR|NOT|NEAR)\b|^\w+:', q):
+        return q
+    toks = re.findall(r"[\w'-]+", q)
+    return " ".join('"%s"' % t.replace('"', "") for t in toks)
+
+where, args = ["docs_fts MATCH ?"], [fts(a.query)]
+if a.since: where.append("d.ts >= ?"); args.append(a.since)
+if a.until: where.append("d.ts <= ?"); args.append(a.until + " 99")
+if a.source: where.append("d.source = ?"); args.append(a.source)
+if a.topic: where.append("d.topic = ?"); args.append(a.topic)
+if a.role: where.append("d.role = ?"); args.append(a.role)
+order = "d.ts DESC" if a.recent else "bm25(docs_fts)"
+sql = f"""SELECT d.id, d.source, d.path, d.session_id, d.topic, d.role, d.ts, d.ts_approx, d.line, d.offset,
+  snippet(docs_fts, 0, '[[', ']]', ' ... ', 40)
+  FROM docs_fts JOIN docs d ON d.id = docs_fts.rowid WHERE {' AND '.join(where)} ORDER BY {order} LIMIT ?"""
+try:
+    rows = db.execute(sql, args + [a.n]).fetchall()
+except Exception as e:
+    sys.exit(f"query error: {e}")
+if not rows:
+    print("no matches"); sys.exit(0)
+
+def short(p):
+    return p.replace(os.path.expanduser("~"), "~")
+
+for i, (id_, src, path, sid, topic, role, ts, apx, line, off, snip) in enumerate(rows, 1):
+    tag = f"{src}" + (f"/{topic}" if topic else "") + f" {role}"
+    print(f"#{i} {('~' if apx else '') + (ts or 'undated')} | {tag}")
+    print("   " + snip.replace("\n", " "))
+    print(f"   -> {short(path)}:{line} (byte {off})" + (f" session {sid}" if sid else ""))
+    if a.context:
+        nb = db.execute("""SELECT role, ts, substr(text,1,300) FROM docs WHERE path=? AND offset BETWEEN
+            (SELECT COALESCE(MIN(offset),0) FROM (SELECT DISTINCT offset FROM docs WHERE path=? AND offset<=? ORDER BY offset DESC LIMIT ?))
+            AND (SELECT COALESCE(MAX(offset),0) FROM (SELECT DISTINCT offset FROM docs WHERE path=? AND offset>=? ORDER BY offset LIMIT ?))
+            ORDER BY offset, id""", (path, path, off, a.context + 1, path, off, a.context + 1)).fetchall()
+        for r, t, x in nb:
+            print(f"      | {r}: {x.replace(chr(10), ' ')}")
+    print()
