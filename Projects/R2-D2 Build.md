@@ -1,8 +1,8 @@
 # R2-D2 Build (life-size, 3D printed)
 
-**Status (2 Dec 2026): parked until after Christmas** (or after the Lego Falcon rebuild). Dome is mostly printed and stored in the loft. See [[3D Print Queue]].
+**Status (6 Dec 2026): ACTIVE, not dormant.** Re-subscribed to Mr Baddeley's Patreon, files recovered, current build target is MK4 EarlyBird (old STLs are legacy). Servo/electronics stall is resolved (see Servo lessons below). Artoo is live on the dome with wake word + droidspeak voice. See [[3D Print Queue]].
 
-Dormant project. Rob backed **Michael Baddeley (Mr Baddeley)** on Patreon for his printable full-size R2-D2 / astromech files. Stalled on the electronics: hobby servos for the dome/body hatches never worked reliably.
+Rob backed **Michael Baddeley (Mr Baddeley)** on Patreon for his printable full-size R2-D2 / astromech files.
 
 ## Where the files are (checked 2026-12-02)
 - **Patreon pledge:** 23 Jun 2021, made from the **rob@cracky.co.uk** Patreon account (welcome email forwarded to iCloud: "Here's your confirmation for Michael Baddeley"). Files were in Mike's OneDrive "Patreon Share" (main archive / Early bird / Exclusive). The 2021 share link now returns 403 (dead).
