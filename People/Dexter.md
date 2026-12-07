@@ -26,6 +26,9 @@
 ## Important Dates
 - **Birthday:** 24 Dec (Christmas Eve - special planning needed)
 
+## Wants / gift ideas
+- **E-bike (7 Dec 2026, Xmas/16th).** Both boys want one; Rob says too expensive. Route floated: pool his Christmas + birthday (£200 + £200) + Nan's £50 = ~£450. New floor is ~£550 (Halfords Assist), so realistic options are a good used e-bike (Marketplace, check battery health/charger/cycles) or a legal 250W conversion kit on a bike he already has (Swytch, eBay hub kits ~£175-210 but check 250W/15.5mph labelling). He's legally old enough (14+ rule).
+
 ## Sport
 - **Rugby:** Plays for Bude, matches on Sundays, training Wednesday nights. Sparked the [[Veo Camera DIY]] idea (04 Oct 2026)
 
