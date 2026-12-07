@@ -28,6 +28,7 @@
 
 ## Wants / gift ideas
 - **E-bike (7 Dec 2026, Xmas/16th).** Both boys want one; Rob says too expensive. Route floated: pool his Christmas + birthday (£200 + £200) + Nan's £50 = ~£450. New floor is ~£550 (Halfords Assist), so realistic options are a good used e-bike (Marketplace, check battery health/charger/cycles) or a legal 250W conversion kit on a bike he already has (Swytch, eBay hub kits ~£175-210 but check 250W/15.5mph labelling). He's legally old enough (14+ rule).
+- **Smaller ideas (7 Dec 2026, trend scan).** Grown-up-feeling gifts for the 16th: first proper aftershave (JPG Le Male Elixir is the teen-boy favourite, testers first), Casio watch, decent wireless earbuds/headphones, Instax Mini camera, waterproof JBL speaker, Nike crew socks/hoodie. Rugby-adjacent: massage gun / foam roller kit. If the e-bike happens, bike lights + lock + helmet are the natural 'things to unwrap'.
 
 ## Sport
 - **Rugby:** Plays for Bude, matches on Sundays, training Wednesday nights. Sparked the [[Veo Camera DIY]] idea (04 Oct 2026)
