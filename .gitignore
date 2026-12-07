@@ -4,3 +4,4 @@ __pycache__/
 
 # Arduino build output (14MB elf + 142k-line map, no business being in the vault)
 Projects/Saline Pump/firmware/*/build/
+.scratch/
