@@ -54,7 +54,8 @@ datap="$(df --output=pcent /data | tail -1 | tr -dc '0-9')"
 # /data alarm only re-wakes Claude when it moves a point, not every 2h on an unchanged %
 DSTAMP="$HOME/.local/state/jarvis-heartbeat-datapct"
 if [ "$datap" -ge 90 ] && [ "$(cat "$DSTAMP" 2>/dev/null)" != "$datap" ]; then gate_reasons+=("/data ${datap}%"); fi
-echo "$datap" > "$DSTAMP"
+# Stamps are only written once a run succeeds, so a failed Claude call retries.
+[ "$datap" -lt 90 ] && echo "$datap" > "$DSTAMP"
 
 if [ "${FORCE_HEARTBEAT:-0}" != "1" ] && [ ${#gate_reasons[@]} -eq 0 ]; then
   echo "gate: nothing due, infra fine (pool ${pool}%, /data ${datap}%), Claude not woken"
@@ -62,7 +63,6 @@ if [ "${FORCE_HEARTBEAT:-0}" != "1" ] && [ ${#gate_reasons[@]} -eq 0 ]; then
   exit 0
 fi
 echo "gate: waking Claude: ${gate_reasons[*]:-forced}"
-echo "$today" > "$STAMP"
 
 "$CLAUDE_BIN" -p "$PROMPT" --model sonnet --dangerously-skip-permissions \
   >/tmp/jarvis-heartbeat-out.$$ 2>&1 || {
@@ -73,5 +73,7 @@ echo "$today" > "$STAMP"
   }
 cat /tmp/jarvis-heartbeat-out.$$
 rm -f /tmp/jarvis-heartbeat-out.$$
+echo "$today" > "$STAMP"
+echo "$datap" > "$DSTAMP"
 
 echo "----- $(date -Iseconds) heartbeat end -----"
