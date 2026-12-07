@@ -112,6 +112,10 @@ Rob flagged cost (motor + sensor) as the main blocker. Findings:
 - **Motor is the real spend.** Options in cost order: bench-only NEMA17 salvage (£0, proves firmware, not usable on a person), NEMA23 + DM542 + 36V PSU (~£60-80, StrokeEngine accel ramps fix most of the 2021 stall causes), 57AIM30 closed-loop (£90-130, OSSM standard, 1500 RPM RS485 variant). Second-hand eBay steppers/drivers worth a look.
 - **Re-phased:** plug + sensor first (~£5 sensor + plug), since the detection algorithm is the interesting part and needs no motor. Motor purchase deferred until the plug pipeline works.
 
+## Motor decision: servo, final (7 Dec 2026)
+
+Rob asked for the pros/cons straight out; verdict is **servo**, confirmed. £88.12 + £20.74 UK shipping (in stock, 1-3 days dispatch, 4-8 days transit) + ~£25 36V PSU, ~£135 all in. Reasoning beyond stall-immunity: it's quiet, and on an edging machine most of the runtime is slow teasing strokes, exactly where a stepper's whine and resonance would be audible and break the atmosphere. Also matches the OSSM default so StrokeEngine settings are copy-paste. The StepperOnline closed-loop kit (£53.73) stays the bench/spare option if he wants to prove the rail cheaply first, not the final build.
+
 ## Edge Lab simulator (18 Nov 2026)
 
 Sensor ordered (XGZP6847A 0-40 kPa from AliExpress). While it ships: **Edge Lab**, a browser simulator of the plug + detector + machine controller. Private artifact: https://claude.ai/artifact/FLJ6D6bxz3GjakV4w4xt8N, source `Projects/Fuck-io Edge Lab.html`. Simulated body (arousal build, clenches, point of no return, 8-12 contractions ~0.8s apart, fidgets, thrust bleed into the plug), realistic sensor + ESP32 ADC path, nogasm-style detector (fast EMA, slow baseline frozen up to 3s during clenches, score accumulates excess over sensitivity, exponential decay), edge / release-after-N / manual modes. Headless check at defaults: ~80-90% true arousal at most edges, about 1 slip per 10 min once the body runs hot, so there's real tuning to do. The detector pseudocode in the page is the port target for firmware.
