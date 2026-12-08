@@ -85,3 +85,13 @@ Gadgets:
 - Magnetic parts tray, ~£5
 - Rechargeable head torch, ~£15-25
 Pick: flux pen + braid + heat shrink + strippers, under £40, all used weekly.
+
+## B&Q add-ons for the xTool M1 laser/blade (7 Dec 2026)
+Main present is the xTool M1 10W (laser + drag blade, ply and leather). Things B&Q actually sells that go with it:
+- Fire safety: 2kg CO2 extinguisher (~£30-40) and/or fire blanket (~£10). Diode lasers can flare up on ply. Top pick, it's the one thing he won't buy himself.
+- Ventilation: 100mm flexible ducting + window/wall vent kit or inline extractor fan, so the exhaust hose goes outside.
+- Wide low-tack masking tape (50mm+): stops scorch marks on engraved ply. Used every job.
+- Finishing: Danish oil or clear furniture wax, sanding sponges / 240 grit.
+- Thin ply / MDF: only 3-4mm is worth it for a 10W diode. Most B&Q sheets are too thick; check for thin panels or use the cut service. Craft-pack 3mm birch/poplar from Hobbycraft or Amazon is better.
+- Small quick clamps, PVA/wood glue, steel rule, metal storage drawers for offcuts.
+- Not B&Q: leather, honeycomb bed, air assist (Amazon / xTool).
