@@ -38,3 +38,13 @@ The dividing line under **s.5 Firearms Act 1968** is what a thing is *designed o
 Practical takeaway Rob landed on: the original device did two jobs in one box, **theatre** (arc and crackle) and **bite** (pulse into skin). The legal kit splits them, violet wand for the arc, e-stim for the bite, with the design interest in the controller, the contact size and the burst rhythm.
 
 **Safety, regardless of legality:** below the waist only, never across the chest, nothing that crosses the heart, and never on someone suspended by the wrists. See [[reference_estim_kit]] and [[reference_scorpion_device]].
+
+## Sharing intimate images: s66B-66D Sexual Offences Act 2003 (checked against legislation.gov.uk, 8 Dec 2026)
+
+- **Offence (s66B, since 31 Jan 2024):** sharing a photo/film of someone "in an intimate state" without their consent (or a reasonable belief in consent). Consent is judged at the time of sharing.
+- **"Intimate state" (s66D(5)-(7)):** shows them doing something sexual (as a reasonable person would see it), OR exposed genitals, buttocks or breasts (all or part). "Exposed" includes: covered only by underwear, visible through wet/sheer clothing, or covered by a hand, object, rope, blur or digital edit when the covered area is no bigger than underwear would cover.
+- **Not intimate (s66D(8)):** anything "of a kind ordinarily seen in public" (e.g. a beach-bikini level shot). A clothed rope tie in a non-sexual pose is probably outside it; the "sexual act/thing" limb makes clothed but obviously sexual scenes a judgement call.
+- **Exemption, previously public (s66C(3)):** no offence if the image was already publicly shared and the person consented to THAT earlier share (or you reasonably believe so). So resharing a post that went public with consent is likely covered even after they withdraw consent. Private-only or newly published images are not covered.
+- **Exemption, public place (s66C(1)):** taken somewhere the public can go, with no reasonable expectation of privacy, and the person was there in that state voluntarily (e.g. public fetish street events, Pride).
+- Amendments pending from a 2026 Act (Sch. 13) touch 66C(1)-(2) and 66D; the wording wasn't readable yet, so re-check before relying on this.
+- Practical: a model release is solid for non-intimate shots. For intimate ones, record consent to public posting in the release (it supports the 66C(3) defence), and keep dated proof of when each image was first published.
