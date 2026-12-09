@@ -33,6 +33,7 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 - **Common ground:** PSU V-, buck GND and ESP32 GND tie together, or STEP/DIR have no reference.
 - Don't power the ESP32 from USB and the buck at once. For flashing on the bench, unplug the 5V feed or use OTA.
 - No second supply needed. A separate one only buys isolation, and an optocoupled driver input already gives that.
+- **Sealed brick vs JoyNano makes no difference to this layout.** The brick just swaps in at "PSU". Brick-specific bits: its 48V comes out on a plug (often 4-pin DIN), so buy the matching panel socket or cut it off and land the wires on a terminal block where the 48V splits; keep the inline fuse anyway (the brick protects itself, the fuse protects your wiring); and the bulk cap matters more with a brick, since bricks are the ones that trip out on braking back-EMF.
 
 ## 3. Controller and safety
 
