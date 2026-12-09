@@ -67,6 +67,15 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 | 🛒 | Silicone tube, **2 to 3mm bore** (sensor barb) | AliExpress | ~£2 | Get 1m |
 | ❓🛒 | Barbed tee + reducer to match the plug's own hose | AliExpress | ~£2 | Measure the plug's tube once you have it. It's often 4mm or more |
 | 🛒 | **Inflatable plug with a squeeze bulb and release valve** | UK shop (not Ali, for body safety) | £15 to £35 | Must have the bulb: it's both the pump and the manual deflate |
+| 🛒 | **Panel-mount female Luer lock bulkhead** (barbed rear) + male Luer-to-barb connectors x3 | AliExpress | ~£3 | Added 9 Dec. The air line unplugs at the box like every other cable, and plug + tube come away whole for washing. Luer twists and locks, so a yank doesn't pop it mid-session |
+| 🛒 | **PU (polyurethane) tube, 4mm OD / 2.5mm ID, 3m**, for the box-to-plug run | AliExpress | ~£2 | Added 9 Dec. Silicone is soft and balloons a little, which over 3m soaks up the clench spikes the algorithm is looking for. Stiff PU carries them. Keep silicone only for the short bits at the plug and the sensor barb |
+| ❓🛒 | **ADS1115 16-bit ADC breakout** (I2C, on headers) | AliExpress | ~£2 | Added 9 Dec, cheap insurance. The ESP32's own ADC is noisy and non-linear, and this one shares a box with a 48V stepper driver. Give it a header on the carrier PCB; firmware can read either. Power it from 3.3V and keep the 2:1 divider |
+
+**Sensor notes (9 Dec):**
+- Everything else is already in the list: sensor, divider, tube, tee, plug. The plug side needs no extra electronics, by design. Only air goes to the wearer.
+- **Layout:** sensor and its analog trace on the far side of the PCB from the driver and the buck, with their own ground return to the star point. Sensor board mounts inside the box next to the bulkhead so its tube is a few cm.
+- **Firmware, no parts:** tare (zero) the sensor at boot with the plug uninflated, since it's a gauge sensor and room pressure drifts. Treat a reading that falls to zero mid-session as "tube came off", and that's a stop, not "no arousal".
+- **The firmware can't deflate.** Inflation and deflation are the bulb in the wearer's hand. The pressure ceiling only alarms and stops the motor. If you ever want the E-stop to dump the plug too, that's a normally-open solenoid valve on the tee (v2, not in the basket).
 
 ## 5. Mounting and toy end
 
@@ -80,7 +89,7 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 
 - **Spent:** £76 (motor kit)
 - **Still to buy:** about £60 with the JoyNano route, about £90 to £120 with a sealed brick.
-- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, ferrules, resistors, limit switches, pots, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £42 (terminal breakout dropped, the carrier PCB replaces it). JLC bare boards ~£5 to £10 on top, later.
+- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, Luer bulkhead, PU tube, ADS1115, ferrules, resistors, limit switches, pots, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £52 (terminal breakout dropped, the carrier PCB replaces it). JLC bare boards ~£5 to £10 on top, later.
 - **Main components are now complete** (checked 9 Dec): motor/driver, PSU, ESP32, sensor, plug, rail, mounting. Everything left is small Ali bits or prints.
 
 ## Before you hit buy
