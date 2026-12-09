@@ -44,8 +44,8 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 | ✅ | ESP32 DevKit (WROOM-32) | Have | £0 | Sensor must sit on an ADC1 pin (GPIO 34) |
 | 🛒 | **E-stop mushroom button, latching, NC** | AliExpress | ~£3 | Non-negotiable. Wire it to the driver's ENABLE input, not the ESP32 |
 | ❓🛒 | Level shifter for STEP/DIR/ENA (74HCT245 or a 4-channel module) | AliExpress | ~£1 | The HBS57's inputs are opto-isolated and usually want 5V signals. The ESP32 puts out 3.3V, which may or may not trigger them reliably. Cheap insurance, so buy it |
-| 🛒 | **Second limit switch** (microswitch) at the body end of the rail | AliExpress | ~£1 for a pack | The salvage rail has one endstop, for homing. This one is the hard stop if the firmware ever gets the depth wrong. Goes to an ESP32 input |
-| ~~🛒~~ | ~~2 x 10k pots + knobs (max speed, max depth)~~ | n/a | £0 | Dropped 9 Dec: limits are software. Setup = run the carriage to full extension, position the person so that's comfortable, save it as max depth (plus a max speed). Firmware clamps every remote command to the saved limits, and limits can only be changed in a setup mode that's locked out while a session is running, so the remote still can't raise them. The body-end limit switch stays as the hardware backstop |
+| ~~🛒~~ | ~~Second limit switch at the body end of the rail~~ | n/a | £0 | Dropped 9 Dec (Rob): the rail's mechanical end IS the depth hard stop. Setup positions the person so full rail extension is comfortable, so nothing (firmware bug, skipped tooth) can go deeper than that. The existing endstop at the motor end handles homing and stops the carriage hitting the motor. Rule that follows: max depth is always set at full extension, never a shallower saved stop, or the rail end stops protecting it |
+| ~~🛒~~ | ~~2 x 10k pots + knobs (max speed, max depth)~~ | n/a | £0 | Dropped 9 Dec: limits are software. Setup = run the carriage to full extension, position the person so that's comfortable, save it as max depth (plus a max speed). Firmware clamps every remote command to the saved limits, and limits can only be changed in a setup mode that's locked out while a session is running, so the remote still can't raise them. The rail's own mechanical end is the hardware backstop (body-end switch also dropped) |
 | ~~🛒~~ | ~~ESP32 DevKit screw-terminal breakout board~~ | n/a | £0 | Dropped 9 Dec: the socketed carrier PCB does this job. Only buy it if you want a v1 bench rig before the board lands |
 | 🛒 | Cable glands (PG7/PG9) | AliExpress | ~£2 for a pack | Strain relief where the 3m motor and encoder leads enter the box |
 | 🔧 | Driver ALM (alarm) output → ESP32 input | Wire + a pull-up | £0 | So the firmware knows when the driver faults (position error) and stops cleanly instead of carrying on blind |
@@ -89,7 +89,7 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 
 - **Spent:** £76 (motor kit)
 - **Still to buy:** about £60 with the JoyNano route, about £90 to £120 with a sealed brick.
-- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, Luer bulkhead, PU tube, ADS1115, ferrules, resistors, limit switches, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £50 (pots dropped 9 Dec, terminal breakout dropped, the carrier PCB replaces it). JLC bare boards ~£5 to £10 on top, later.
+- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, Luer bulkhead, PU tube, ADS1115, ferrules, resistors, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £50 (pots dropped 9 Dec, terminal breakout dropped, the carrier PCB replaces it). JLC bare boards ~£5 to £10 on top, later.
 - **Main components are now complete** (checked 9 Dec): motor/driver, PSU, ESP32, sensor, plug, rail, mounting. Everything left is small Ali bits or prints.
 
 ## Before you hit buy
