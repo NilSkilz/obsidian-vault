@@ -50,11 +50,12 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 | 🛒 | Cable glands (PG7/PG9) | AliExpress | ~£2 for a pack | Strain relief where the 3m motor and encoder leads enter the box |
 | — | Driver ALM (alarm) output → ESP32 input | Wire + a pull-up | £0 | So the firmware knows when the driver faults (position error) and stops cleanly instead of carrying on blind |
 | 🖨️ | Enclosure body (printed) + 3mm black acrylic front/rear panels (M1 cut + engraved) | Print + acrylic sheet | ~£5 to £8 | See enclosure section below. Panel holes for power in, motor plug, encoder DB9, E-stop, pots, LEDs |
-| 🛒 | Status LEDs: WS2812B (SMD, ~10 pack) + green 0805 LEDs + light pipes (3mm, ~10 pack) | AliExpress | ~£3 | 1 hardwired power LED + 3 WS2812B under light pipes |
+| 🛒 | Status LEDs: **PL9823-F5** (5mm through-hole addressable RGB, WS2812-compatible, ~10 pack) + green 5mm LEDs + 5mm light pipes or panel bezels | AliExpress | ~£3 | 1 hardwired power LED + 3 PL9823 on one data pin. All through-hole |
 | 🛒 | Pluggable terminal blocks, 2-part (3.81 or 5.08mm, assorted 2/3/4-pin) + JST-XH kit | AliExpress | ~£5 | All off-board connections unplug from the carrier PCB |
 | ❓🛒 | Female headers 2.54mm (strip) | AliExpress / drawer | ~£1 | Check the drawer first |
 | ❓🛒 | Illuminated E-stop (ring LED) instead of the plain one | AliExpress | +~£2 | Optional, shows "armed" |
-| 🛒 | Carrier PCB from JLC (5 boards, SMD passives assembled) | JLCPCB | ~£10 to £20 + post | After v1 is proven on modules |
+| 🛒 | Carrier PCB from JLC (5 bare boards, no assembly, Rob hand-solders) | JLCPCB | ~£5 to £10 + post | After v1 is proven on modules. All through-hole, so no assembly service needed |
+| 🛒 | Through-hole passives: 1/4W metal-film resistor kit, ceramic disc 0.1µF caps, 1N5819 Schottky (DO-41) | AliExpress / drawer | ~£3 | Check the drawer first |
 | 🛒 | Ferrules + crimper, hookup wire | AliExpress | ~£8 | Skip whatever's already in the drawer |
 
 ## 4. Plug (sensing)
@@ -62,7 +63,7 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 | Status | Part | Source | Cost | Notes |
 |---|---|---|---|---|
 | 🛒 | **XGZP6847A 0 to 40kPa analog breakout, x2** | AliExpress 1005006297405668 | ~£3.60 | Checked 9 Dec. Run it off 5V. One unit is 99p on the new-shopper deal, the spare is ~£2.60 |
-| 🛒 | Resistors for the 2:1 divider (10k x2) + 0.1µF cap | AliExpress, or the drawer | ~£1 | Brings the sensor's 4.5V max down to under 2.3V for GPIO 34 |
+| 🛒 | Resistors for the 2:1 divider (10k x2, 1/4W axial) + 0.1µF ceramic disc cap | AliExpress, or the drawer | ~£1 | Brings the sensor's 4.5V max down to under 2.3V for GPIO 34 |
 | 🛒 | Silicone tube, **2 to 3mm bore** (sensor barb) | AliExpress | ~£2 | Get 1m |
 | ❓🛒 | Barbed tee + reducer to match the plug's own hose | AliExpress | ~£2 | Measure the plug's tube once you have it. It's often 4mm or more |
 | 🛒 | **Inflatable plug with a squeeze bulb and release valve** | UK shop (not Ali, for body safety) | £15 to £35 | Must have the bulb: it's both the pump and the manual deflate |
@@ -79,7 +80,7 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 
 - **Spent:** £76 (motor kit)
 - **Still to buy:** about £60 with the JoyNano route, about £90 to £120 with a sealed brick.
-- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, ferrules, resistors, limit switches, pots, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £42 (terminal breakout dropped, the carrier PCB replaces it). JLC board ~£10 to £20 on top, later.
+- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, ferrules, resistors, limit switches, pots, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £42 (terminal breakout dropped, the carrier PCB replaces it). JLC bare boards ~£5 to £10 on top, later.
 - **Main components are now complete** (checked 9 Dec): motor/driver, PSU, ESP32, sensor, plug, rail, mounting. Everything left is small Ali bits or prints.
 
 ## Before you hit buy
@@ -93,15 +94,15 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 Rob's usual method: female headers on the board, modules plug in (or sit on wires to sockets). So this is a **carrier board**, not an all-on-board design. That's a better fit than the WROOM-direct idea I floated first:
 - **ESP32 DevKit plugs into female headers.** USB-UART and auto-reset come free, and he pulls it to flash, which also kills the "USB and buck both feeding 5V" problem. Still put a Schottky diode on the board's 5V into the DevKit's 5V pin, so flashing in place can't backfeed. **Buy the DevKit before laying out**: DevKit row spacing varies (25.4mm vs 28mm, 30 vs 38 pin). Measure the real one.
 - **Buck module and level shifter also on headers.** Swappable, and the 48V buck layout problem disappears. So the Ali basket keeps the buck module and level shifter after all.
-- **On-board SMD:** sensor divider resistors + filter cap, ALM pull-up, LED resistors, the Schottky, decoupling caps. Everything else is a header or connector.
-- **"SMD only" softens to "SMD passives, through-hole headers and connectors."** Female headers are THT. That's normal and JLC assembles both; or hand-solder the headers.
+- **NO surface mount (Rob, 9 Dec: "surface mount only" meant the opposite).** Everything through-hole, all hand-soldered: 1/4W axial resistors (divider, ALM pull-up, LED resistors), ceramic disc decoupling caps, a 1N5819 Schottky (DO-41), 5mm LEDs. Bare boards from JLC, no assembly service.
+- **Level shifter can be a 74HCT245 DIP-20 in a turned-pin socket** instead of a module: through-hole, socketed, swappable, matches the rest of the board.
 - **Off-board connections on pluggable terminal blocks** (Phoenix-style 3.81 or 5.08mm, the green two-part ones), not fixed screw terminals. Pro look, and the whole board unplugs in seconds. JST-XH is fine for the low-current signal stuff (limit switches, pots, sensor).
 
 ### Status LEDs
 - **Power: one green LED hardwired to the 5V rail**, not driven by the ESP32. If firmware hangs it still tells the truth.
-- **Status: 3 WS2812B (SMD 5050 or 2020) on one ESP32 pin.** Any colour, any pattern, one GPIO. Suggested states: armed/enabled, running (pulses with speed), fault (red, from driver ALM or pressure limit), Wi-Fi/remote connected.
-- WS2812B wants 5V data: run its data line through a spare level shifter channel (the 74HCT245 has 8, we use 3).
-- Mount them **on the PCB under light pipes** to the front panel, so no LED wiring to the lid.
+- **Status: 3 PL9823-F5 (5mm through-hole, WS2812-compatible) on one ESP32 pin.** Note PL9823 is RGB order not GRB, set that in the LED library. Any colour, any pattern, one GPIO. Suggested states: armed/enabled, running (pulses with speed), fault (red, from driver ALM or pressure limit), Wi-Fi/remote connected.
+- PL9823 wants 5V data: run its data line through a spare level shifter channel (the 74HCT245 has 8, we use 3).
+- Mount them **on the PCB**, either under 5mm light pipes or legs left long and bent 90° so the domes poke through the front panel. No LED wiring to the lid.
 - Nice touch: an **illuminated E-stop** (the mushroom with a built-in ring LED) wired to show "armed". ~£5 on Ali.
 
 ### Enclosure (needs to look professional)
