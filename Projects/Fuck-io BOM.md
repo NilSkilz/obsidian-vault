@@ -49,7 +49,12 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 | 🛒 | ESP32 DevKit screw-terminal breakout board | AliExpress | ~£3 | Wires screw in instead of Dupont leads shaking loose mid-session. Check it matches the DevKit's pin width (30 vs 38 pin) |
 | 🛒 | Cable glands (PG7/PG9) | AliExpress | ~£2 for a pack | Strain relief where the 3m motor and encoder leads enter the box |
 | — | Driver ALM (alarm) output → ESP32 input | Wire + a pull-up | £0 | So the firmware knows when the driver faults (position error) and stops cleanly instead of carrying on blind |
-| 🛒 | Enclosure for driver + ESP32 + buck | AliExpress or print | ~£5 to £10 | Panel holes for the motor plug, encoder DB9, E-stop and power in |
+| 🖨️ | Enclosure body (printed) + 3mm black acrylic front/rear panels (M1 cut + engraved) | Print + acrylic sheet | ~£5 to £8 | See enclosure section below. Panel holes for power in, motor plug, encoder DB9, E-stop, pots, LEDs |
+| 🛒 | Status LEDs: WS2812B (SMD, ~10 pack) + green 0805 LEDs + light pipes (3mm, ~10 pack) | AliExpress | ~£3 | 1 hardwired power LED + 3 WS2812B under light pipes |
+| 🛒 | Pluggable terminal blocks, 2-part (3.81 or 5.08mm, assorted 2/3/4-pin) + JST-XH kit | AliExpress | ~£5 | All off-board connections unplug from the carrier PCB |
+| ❓🛒 | Female headers 2.54mm (strip) | AliExpress / drawer | ~£1 | Check the drawer first |
+| ❓🛒 | Illuminated E-stop (ring LED) instead of the plain one | AliExpress | +~£2 | Optional, shows "armed" |
+| 🛒 | Carrier PCB from JLC (5 boards, SMD passives assembled) | JLCPCB | ~£10 to £20 + post | After v1 is proven on modules |
 | 🛒 | Ferrules + crimper, hookup wire | AliExpress | ~£8 | Skip whatever's already in the drawer |
 
 ## 4. Plug (sensing)
@@ -74,7 +79,7 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 
 - **Spent:** £76 (motor kit)
 - **Still to buy:** about £60 with the JoyNano route, about £90 to £120 with a sealed brick.
-- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, ferrules, resistors, limit switches, pots, terminal breakout, glands. Roughly £33.
+- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, ferrules, resistors, limit switches, pots, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £42 (terminal breakout dropped, the carrier PCB replaces it). JLC board ~£10 to £20 on top, later.
 - **Main components are now complete** (checked 9 Dec): motor/driver, PSU, ESP32, sensor, plug, rail, mounting. Everything left is small Ali bits or prints.
 
 ## Before you hit buy
@@ -83,10 +88,26 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 2. Make the PSU call: a sealed brick or a boxed JoyNano.
 3. Check the drawer for ferrules, resistors, caps and wire so you don't buy them twice.
 
-## Custom PCB (Rob, 9 Dec): SMD-only controller board, in consideration
+## Custom PCB (Rob, 9 Dec): socketed carrier board, decided
 
-If it goes ahead, these rows come OFF the Ali basket because they move onto the board: buck module (becomes an on-board 60V+ buck IC), level shifter module (74HCT245 or similar SMD), divider resistors + cap, ESP32 screw-terminal breakout. Decide before placing the Ali order.
-- ESP32: solder a WROOM-32E module directly (SMD castellated) rather than socketing the DevKit; keeps the known StrokeEngine target. Needs a USB-UART + auto-reset circuit or a header for flashing, plus the "USB and buck don't both feed 5V" rule designed in (diode or jumper).
-- Not everything can be SMD: power/motor/encoder connectors, E-stop, pots and the limit switches live off-board on cables. Either accept a few through-hole connectors (JLC assembles THT too) or use SMD-footprint terminal blocks.
-- Sensor: check whether the XGZP6847A comes in a board-mount package with a port that suits a tube; if not, keep the breakout on a 3-pin header.
-- My steer: wire v1 on modules in the box to prove the circuit, then spin the PCB from a known-good schematic. Saves a respin.
+Rob's usual method: female headers on the board, modules plug in (or sit on wires to sockets). So this is a **carrier board**, not an all-on-board design. That's a better fit than the WROOM-direct idea I floated first:
+- **ESP32 DevKit plugs into female headers.** USB-UART and auto-reset come free, and he pulls it to flash, which also kills the "USB and buck both feeding 5V" problem. Still put a Schottky diode on the board's 5V into the DevKit's 5V pin, so flashing in place can't backfeed. **Buy the DevKit before laying out**: DevKit row spacing varies (25.4mm vs 28mm, 30 vs 38 pin). Measure the real one.
+- **Buck module and level shifter also on headers.** Swappable, and the 48V buck layout problem disappears. So the Ali basket keeps the buck module and level shifter after all.
+- **On-board SMD:** sensor divider resistors + filter cap, ALM pull-up, LED resistors, the Schottky, decoupling caps. Everything else is a header or connector.
+- **"SMD only" softens to "SMD passives, through-hole headers and connectors."** Female headers are THT. That's normal and JLC assembles both; or hand-solder the headers.
+- **Off-board connections on pluggable terminal blocks** (Phoenix-style 3.81 or 5.08mm, the green two-part ones), not fixed screw terminals. Pro look, and the whole board unplugs in seconds. JST-XH is fine for the low-current signal stuff (limit switches, pots, sensor).
+
+### Status LEDs
+- **Power: one green LED hardwired to the 5V rail**, not driven by the ESP32. If firmware hangs it still tells the truth.
+- **Status: 3 WS2812B (SMD 5050 or 2020) on one ESP32 pin.** Any colour, any pattern, one GPIO. Suggested states: armed/enabled, running (pulses with speed), fault (red, from driver ALM or pressure limit), Wi-Fi/remote connected.
+- WS2812B wants 5V data: run its data line through a spare level shifter channel (the 74HCT245 has 8, we use 3).
+- Mount them **on the PCB under light pipes** to the front panel, so no LED wiring to the lid.
+- Nice touch: an **illuminated E-stop** (the mushroom with a built-in ring LED) wired to show "armed". ~£5 on Ali.
+
+### Enclosure (needs to look professional)
+- **My pick: printed body + laser-cut panels.** Body printed on the Ender (220x220 bed, so plan for that; driver is ~118x75x34mm, plenty of room) with bosses and heat-set inserts. Front and rear panels as **3mm black acrylic, cut and engraved on the M1**: labels for every socket, knob and LED. Engraved panels are what make it look bought rather than built.
+- Alternative: **aluminium extrusion box** (Hammond 1455-style, cheap Ali clones) with the M1 engraving black-anodised aluminium end panels. More premium feel, less freedom on size.
+- **Design the PCB and enclosure together:** KiCad exports STEP, import into Fusion, so the light pipes, terminal blocks and the DevKit's USB port line up with panel cut-outs first time.
+- **Driver heat:** the HBS57 runs warm. Vent slots above and below it; consider bolting it to the aluminium panel if going the extrusion route.
+- Pro details: panel-mount sockets everywhere (no cables through holes), cable glands for the 3m leads, rubber feet, recessed screws, one consistent font.
+- Still: wire v1 on modules in the box first, then lay out the board from the proven wiring.
