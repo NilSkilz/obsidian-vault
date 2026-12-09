@@ -82,3 +82,11 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 1. Measure the motor shaft (for the pulley bore) and the rail's belt pitch. Both can wait for the motor to arrive on 14 to 15 Dec, or order a pulley in both bores for an extra £2.
 2. Make the PSU call: a sealed brick or a boxed JoyNano.
 3. Check the drawer for ferrules, resistors, caps and wire so you don't buy them twice.
+
+## Custom PCB (Rob, 9 Dec): SMD-only controller board, in consideration
+
+If it goes ahead, these rows come OFF the Ali basket because they move onto the board: buck module (becomes an on-board 60V+ buck IC), level shifter module (74HCT245 or similar SMD), divider resistors + cap, ESP32 screw-terminal breakout. Decide before placing the Ali order.
+- ESP32: solder a WROOM-32E module directly (SMD castellated) rather than socketing the DevKit; keeps the known StrokeEngine target. Needs a USB-UART + auto-reset circuit or a header for flashing, plus the "USB and buck don't both feed 5V" rule designed in (diode or jumper).
+- Not everything can be SMD: power/motor/encoder connectors, E-stop, pots and the limit switches live off-board on cables. Either accept a few through-hole connectors (JLC assembles THT too) or use SMD-footprint terminal blocks.
+- Sensor: check whether the XGZP6847A comes in a board-mount package with a port that suits a tube; if not, keep the breakout on a 3-pin header.
+- My steer: wire v1 on modules in the box to prove the circuit, then spin the PCB from a known-good schematic. Saves a respin.
