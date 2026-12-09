@@ -29,3 +29,8 @@ Format per entry:
 **Problem:** docker-updates.sh flagged CT 111 as pinned one release behind.
 **Option:** check the release notes for migrations, bump the tag in `/opt/plausible-ce/compose.yml`, then compose pull and up.
 **Risk:** a migration could break analytics, so not doing it from a heartbeat.
+
+## 2026-12-09: Proxmox host reboot pending (kernel update)
+**Problem:** updates.sh upgraded the host kernel; a reboot is needed to load it.
+**Option:** Rob picks a quiet moment, reboots the host (remember the dead CMOS battery means pressing F1 if it stops at boot), then check all CTs/VMs come back.
+**Risk:** every service, including me, goes down for a few minutes; HAOS needs to come back cleanly.
