@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Claude plan usage watcher (Rob 9 Dec 2026).
 
-Every 5 min (cron):
+Every minute (cron). No model involved: it reads the OAuth usage endpoint
+(free, no tokens) and talks to HA directly.
   1. Telegram Rob once per reset window when the 5-hour session or the weekly
      bar crosses 80%, 90% and 99%. Each threshold fires once per window
      (keyed by resets_at), so no repeats.
@@ -20,6 +21,8 @@ HOME = os.path.expanduser("~")
 STATE_DIR = f"{HOME}/.local/state/usage-watch"
 STATE = f"{STATE_DIR}/fired.json"
 RING_OFF = f"{STATE_DIR}/ring-off"
+RING_STATE = f"{STATE_DIR}/ring.json"
+RING_REASSERT = 600  # repaint even if unchanged every 10 min (someone may have fiddled)
 LOG = f"{HOME}/.local/state/jarvis-usage-watch.log"
 USAGE = "/data/memory/Jarvis/bin/usage.sh"
 CONVO_LOG = "/data/memory/Jarvis/bin/tg-convo-log.sh"
@@ -71,6 +74,15 @@ def gauge_rgb(pct):
     return [round(r * 255), round(g * 255), round(b * 255)]
 
 
+def window_key(key, iso):
+    """resets_at jitters either side of the minute (21:59:59 vs 22:00:00),
+    which made one window look like three and re-fired the 90% ping on
+    9 Dec. Round to the nearest 10 minutes so the key is stable."""
+    dt = datetime.fromisoformat(iso)
+    stamp = round(dt.timestamp() / 600) * 600
+    return f"{key}@{stamp}"
+
+
 def human_reset(iso):
     dt = datetime.fromisoformat(iso).astimezone()
     if dt.date() == datetime.now().date():
@@ -80,7 +92,11 @@ def human_reset(iso):
 
 def main():
     os.makedirs(STATE_DIR, exist_ok=True)
-    raw = subprocess.run([USAGE, "json"], capture_output=True, text=True, timeout=30).stdout
+    try:
+        raw = subprocess.run([USAGE, "json"], capture_output=True, text=True, timeout=30).stdout
+    except subprocess.TimeoutExpired:
+        log("usage.sh timed out")
+        return 1
     try:
         u = json.loads(raw)
     except Exception:
@@ -95,7 +111,7 @@ def main():
         if pct is None or not reset:
             continue
         pcts[key] = pct
-        window = f"{key}@{reset[:16]}"  # resets_at jitters in the seconds
+        window = window_key(key, reset)
         done = set(fired.get(window, []))
         due = [t for t in THRESHOLDS if pct >= t and t not in done]
         if due:
@@ -111,7 +127,8 @@ def main():
             except Exception as e:
                 log(f"telegram failed: {e}")
     # keep only live windows
-    live = {f"{k}@{(u.get(k) or {}).get('resets_at', '')[:16]}" for k in BUCKETS}
+    live = {window_key(k, (u.get(k) or {})["resets_at"]) for k in BUCKETS
+            if (u.get(k) or {}).get("resets_at")}
     fired = {k: v for k, v in fired.items() if k in live}
     json.dump(fired, open(STATE, "w"))
 
@@ -122,12 +139,19 @@ def main():
             body.update({"rgb_color": [255, 0, 0], "effect": "Crimson Heartbeat"})
         else:
             body.update({"rgb_color": gauge_rgb(top), "effect": "None"})
-        try:
-            ha("/api/services/light/turn_on", body)
-            log(f"ring {top:.0f}% -> {body.get('rgb_color')} {body.get('effect')} "
-                f"(5h {pcts.get('five_hour')}, wk {pcts.get('seven_day')})")
-        except Exception as e:
-            log(f"ring update failed: {e}")
+        last = json.load(open(RING_STATE)) if os.path.exists(RING_STATE) else {}
+        sig = [body.get("rgb_color"), body.get("effect")]
+        if sig != last.get("sig") or time.time() - last.get("at", 0) > RING_REASSERT:
+            try:
+                ha("/api/services/light/turn_on", body)
+                json.dump({"sig": sig, "at": time.time()}, open(RING_STATE, "w"))
+                if sig != last.get("sig"):
+                    log(f"ring {top:.0f}% -> {sig[0]} {sig[1]} "
+                        f"(5h {pcts.get('five_hour')}, wk {pcts.get('seven_day')})")
+            except Exception as e:
+                log(f"ring update failed: {e}")
+    if datetime.now().minute == 0:  # hourly heartbeat so cron-health sees a fresh log
+        log(f"alive (5h {pcts.get('five_hour')}, wk {pcts.get('seven_day')})")
     return 0
 
 
