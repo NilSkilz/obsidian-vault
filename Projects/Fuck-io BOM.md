@@ -48,7 +48,7 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 | 🛒 | **2 x 10k pots + knobs** on the enclosure: max speed, max depth | AliExpress | ~£2 | The safety rule says the person on the machine sets the limits and the remote can't raise them. Physical knobs make that literally true: firmware clamps every remote command to these |
 | ~~🛒~~ | ~~ESP32 DevKit screw-terminal breakout board~~ | n/a | £0 | Dropped 9 Dec: the socketed carrier PCB does this job. Only buy it if you want a v1 bench rig before the board lands |
 | 🛒 | Cable glands (PG7/PG9) | AliExpress | ~£2 for a pack | Strain relief where the 3m motor and encoder leads enter the box |
-| — | Driver ALM (alarm) output → ESP32 input | Wire + a pull-up | £0 | So the firmware knows when the driver faults (position error) and stops cleanly instead of carrying on blind |
+| 🔧 | Driver ALM (alarm) output → ESP32 input | Wire + a pull-up | £0 | So the firmware knows when the driver faults (position error) and stops cleanly instead of carrying on blind |
 | 🖨️ | Enclosure body (printed) + 3mm black acrylic front/rear panels (M1 cut + engraved) | Print + acrylic sheet | ~£5 to £8 | See enclosure section below. Panel holes for power in, motor plug, encoder DB9, E-stop, pots, LEDs |
 | 🛒 | Status LEDs: **PL9823-F5** (5mm through-hole addressable RGB, WS2812-compatible, ~10 pack) + green 5mm LEDs + 5mm light pipes or panel bezels | AliExpress | ~£3 | 1 hardwired power LED + 3 PL9823 on one data pin. All through-hole |
 | 🛒 | Pluggable terminal blocks, 2-part (3.81 or 5.08mm, assorted 2/3/4-pin) + JST-XH kit | AliExpress | ~£5 | All off-board connections unplug from the carrier PCB |
