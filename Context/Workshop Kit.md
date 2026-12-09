@@ -17,6 +17,8 @@ Check here **before** recommending a build, a material, or a part size.
   - **Never laser ABS** (styrene and cyanide-family fumes). Same list.
   - **A 10W diode cannot cut clear or white acrylic.** The beam passes through or reflects. Black or dark opaque acrylic up to ~2-3mm is fine.
   - **The blade cuts cold, so it has no fume problem at all.** PVC, ABS, PET and styrene are all fine on the blade. Thin sheet (0.3-0.5mm) cuts cleanly; full 0.76mm credit-card stock probably doesn't, and would need scoring over several passes.
+  - **Panel finishes that read as bought:** engraved black acrylic (marks frosted white, paint-fill for colour), anodised aluminium sheet (the laser strips the dye to bright metal, very pro for front panels), two-colour laser laminate (check it's acrylic not ABS). Bare steel/glass need a marking spray or masking trick.
+  - **Blade jobs:** vinyl stickers and decals, heat-transfer vinyl, stencils, card. Covers everything the laser must never touch.
   - **Good laser materials:** 0.8-1mm birch ply (engrave the glyphs in), 1mm greyboard/mount board for prototyping, veg-tan leather. **Never vinyl/PVC.**
 - Project ideas already parked against it: personalised leather collars and cuffs, an engraved paddle, branded tags for the rope shop, card boxes for [[Deviance Game]] and [[Liaisons]], signage for [[Twisted Boudoir Website]], and ply flaps for [[Split-Flap Display]].
 
