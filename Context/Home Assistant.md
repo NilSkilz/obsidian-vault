@@ -257,6 +257,7 @@ Rob has a spare(ish) **Echo Dot v2 and v3** and asked about hacking them into HA
 - House Echos in service: living_room_echo, kitchen_dot, bedroom_dot, dexter_s_dot, logan_s_dot (announcements use Living Room then Kitchen). Don't flash one of those without Rob saying which.
 
 ## Dome voice satellite + "Artoo" pipeline (6 Dec 2026, night shift)
+- **Fallback agent = Jarvis (9 Dec 2026).** Artoo pipeline: local intents first, then custom integration `jarvis_relay` (`conversation.jarvis_relay_01m9e9nm64tave3njf8ate21tj`) which relays the text to the Telegram bridge (:8766/dome) and returns an instant mood line for the `dome` beep voice; the real reply goes to Rob's Telegram. Detail in [[R2-D2 Build]]. Revert: `~/tools/ha-jarvis-relay/set_pipeline.py conversation.home_assistant`.
 
 The flashed Echo Dot 2nd gen (EchoLocal 0.0.17, board "biscuit", .153) is HA device **dome** (`assist_satellite.living_room_dome_assist_satellite`). Until 6 Dec HA's only Assist pipeline had **no STT and no TTS**, so the dome could wake but never understand or answer.
 - **Wyoming entries added 6 Dec:** "droidspeak" (`tts.droidspeak`, 192.168.1.11:10290) and "faster-whisper" (`stt.faster_whisper`, 192.168.1.11:10300). Both servers run on CT 110 (see Infrastructure). HA's own `core_whisper` add-on can't start on this VM's CPU type (no x86-64-v2): stopped and set to boot manual 6 Dec.

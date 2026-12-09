@@ -1127,11 +1127,16 @@ def process(chat, text, image_path=None, file_path=None, person=None):
     keep typing alive, then send the final summary."""
     person = person or person_for(chat) or {"name": "Rob", "role": "rob"}
     who = person["name"]
+    # Dome jobs carry a long instruction prefix for the model; the log, topic
+    # classifier and progress lines see a short "(via the R2 dome)" tag instead.
+    said = text
+    if text.startswith(DOME_PREFIX):
+        said = "(via the R2 dome) " + text[len(DOME_PREFIX):]
     if person.get("role") == "rob":
         # Topic-threaded working memory: classify the message, sweep the parked
         # topic if this is a switch, and build the three-layer context.
         prev = last_topic(person)
-        topic = classify_topic(text, person)
+        topic = classify_topic(said, person)
         if prev and topic != prev:
             log(f"topic switch: {prev} -> {topic}")
             promote_topic(person, prev)
@@ -1141,7 +1146,7 @@ def process(chat, text, image_path=None, file_path=None, person=None):
         buffer = recent_buffer(person)
     with CURRENT_LOCK:
         CURRENT["topic"] = topic
-    append_convo(f"{who}: {text}", person, topic=topic)
+    append_convo(f"{who}: {said}", person, topic=topic)
     done = threading.Event()
     ack = {"sent": False, "text": None}
     ack_lock = threading.Lock()
@@ -1388,10 +1393,116 @@ def reply_context(msg):
     return f'[Replying to {whose}: "{q}"]'
 
 
+# --- R2 dome relay (2026-12-09, Rob asked) -----------------------------------
+# The dome's "Artoo" HA pipeline tries HA's own intents first; anything they
+# can't handle goes to the `jarvis_relay` HA conversation agent, which POSTs
+# the transcript here and needs an answer in well under a second. We return a
+# one-line mood reply at once (the dome's `dome` TTS voice beeps it in that
+# mood) and queue the real work as a normal Rob job, so it lands in the
+# conversation log, topic threads and vault like a Telegram message, and the
+# reply goes to Rob's Telegram. The dome never speaks content.
+DOME_PORT = int(os.environ.get("JARVIS_DOME_PORT", "8766"))
+DOME_TOKEN_FILE = HOME / ".config/jarvis/dome-relay.token"
+DOME_PREFIX = (
+    "[Spoken to the R2 dome in the living room (\"Hey Artoo\"), transcribed by "
+    "Whisper, so it may be misheard. Home Assistant's own intents didn't match it, "
+    "so it came to you. The speaker is NOT verified: it's probably Rob, but could "
+    "be Aimee, the kids or a guest. The dome has already beeped an instant ack and "
+    "can't voice your reply; your reply goes to Rob's Telegram. Do the reasonable, "
+    "low-risk version of what was asked (HA, Todoist, reminders, calendar, notes). "
+    "Never do anything outward-facing (emails, posts, messages to other people), "
+    "destructive, financial or privacy-sensitive on a dome request alone: tell Rob "
+    "what was heard and let him confirm on Telegram. If it's clearly a mishear or "
+    "background chatter, say so in one line and do nothing.]\n"
+)
+ANGRY_IN = re.compile(r"\b(fuck\w*|shit\w*|bloody|damn|stupid|useless|idiot|rubbish|annoy\w*|broken|ugh|hate)\b", re.I)
+SCARED_IN = re.compile(r"\b(help|emergency|fire|smoke|leak\w*|flood\w*|intruder|scared)\b", re.I)
+SAD_IN = re.compile(r"\b(sad|tired|knackered|exhausted|bad day|miss\w*|sorry|lonely|ill|sick|poorly|hurts?)\b", re.I)
+
+
+def dome_mood_reply(text):
+    """Instant, no-model mood for the dome's beep reply. The words are chosen
+    to trip droidspeak's own mood detector (sampled.js/engine.js)."""
+    if SCARED_IN.search(text):
+        return "scared", "Help is coming, passing it on."
+    if ANGRY_IN.search(text):
+        return "angry", "Ugh. Passing it on."
+    if SAD_IN.search(text):
+        return "sad", "Sorry. Passing it on."
+    return "happy", "Okay, on it!"
+
+
+def dome_enqueue(text):
+    text = (text or "").strip()
+    if not text or not ROB_CHAT:
+        return False
+    send(ROB_CHAT, f"\N{ROBOT FACE} Dome heard: “{text}”")
+    JOBS.put((int(ROB_CHAT), DOME_PREFIX + text, None, None, None, None))
+    log(f"<< dome: {text}")
+    return True
+
+
+def dome_server():
+    import http.server
+    try:
+        token = DOME_TOKEN_FILE.read_text().strip()
+    except Exception:
+        log("dome relay: no token file, listener off")
+        return
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def _reply(self, code, obj):
+            body = json.dumps(obj).encode()
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            if self.path == "/health":
+                return self._reply(200, {"ok": True, "busy": BUSY.is_set(), "queued": JOBS.qsize()})
+            self._reply(404, {"ok": False})
+
+        def do_POST(self):
+            if self.path != "/dome":
+                return self._reply(404, {"ok": False})
+            if self.headers.get("Authorization", "") != f"Bearer {token}":
+                return self._reply(401, {"ok": False})
+            try:
+                n = min(int(self.headers.get("Content-Length") or 0), 8192)
+                data = json.loads(self.rfile.read(n) or b"{}")
+            except Exception:
+                return self._reply(400, {"ok": False})
+            text = str(data.get("text") or "")[:1000]
+            mood, speech = dome_mood_reply(text)
+            ok = False
+            try:
+                ok = dome_enqueue(text)
+            except Exception as e:
+                log(f"dome relay error: {e}")
+            if not ok:
+                mood, speech = "sad", "Sorry, I couldn't pass that on."
+            self._reply(200, {"ok": ok, "mood": mood, "speech": speech,
+                              "queued_behind": max(0, JOBS.qsize() - 1) + (1 if BUSY.is_set() else 0)})
+
+    try:
+        srv = http.server.ThreadingHTTPServer(("0.0.0.0", DOME_PORT), H)
+    except OSError as e:
+        log(f"dome relay: can't bind :{DOME_PORT}: {e}")
+        return
+    log(f"dome relay listening on :{DOME_PORT}")
+    srv.serve_forever()
+
+
 def main():
     offset = int(OFFSET_FILE.read_text()) if OFFSET_FILE.exists() else 0
     log(f"bridge started (agentic; model={MODEL}, people={sorted(p['name'] for p in PEOPLE.values())})")
     threading.Thread(target=worker_loop, daemon=True).start()
+    threading.Thread(target=dome_server, daemon=True).start()
     while True:
         resp = api("getUpdates", {"offset": offset + 1, "timeout": 50}, timeout=65)
         if not resp or not resp.get("ok"):
