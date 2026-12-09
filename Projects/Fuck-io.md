@@ -8,6 +8,8 @@
 2. **Order the motor.** iHSV57-class closed-loop integrated servo + 36V PSU, £90-130 (see Motor recommendation below). Independent of the rail measurement, and it's the long-lead item, so order early. On the Wishlist.
 3. **While parts ship:** design the mounting saddle for the 33.7mm scaffold tube (or dig out spare key-clamp fittings), and get StrokeEngine compiling on a bare ESP32 on the bench, no motor needed to start reading the code.
 
+**Full parts list: [[Fuck-io BOM]]** (started 9 Dec 2026, the one place to track what is bought vs still needed).
+
 The plug (headless Edge-o-Matic, see [[Fuck-io Edge-o-Matic Build]]) is Phase 2; don't buy plug parts until the machine moves under its own power.
 
 ## Decisions (9 Sept 2026, Rob via Telegram)

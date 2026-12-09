@@ -1,0 +1,68 @@
+# Fuck-io BOM
+
+Started 9 Dec 2026. The one list for the whole build: machine, controller, plug. Rob is holding the AliExpress order until this is complete, so everything lands in one parcel. Part of [[Fuck-io]]; plug detail in [[Fuck-io Edge-o-Matic Build]].
+
+**Status key:** ✅ ordered/have · 🛒 to buy · ❓ check first · 🖨️ print
+
+Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them before you buy.
+
+## 1. Motion
+
+| Status | Part | Source | Cost | Notes |
+|---|---|---|---|---|
+| ✅ | HBS57 driver + 57HBS36 3.6Nm closed-loop stepper, 3m motor and encoder leads | Amazon [B0HGRDYRM4](https://www.amazon.co.uk/dp/B0HGRDYRM4) | £76 | Ordered 9 Dec, due 14 to 15 Dec |
+| ✅ | ~50cm belt-driven linear stage (rail, carriage, belt, idler, endstop) | Have (2021 salvage) | £0 | Still needs the wiggle test and a belt pitch check |
+| ❓🛒 | Motor pulley, **20T GT2, bore to match the motor shaft** | AliExpress | ~£2 | Measure the 57HBS36 shaft when it arrives (usually 8mm, sometimes 6.35mm). Only GT2 if the rail's belt is GT2 (2mm tooth-to-tooth) |
+| 🖨️ | NEMA23 motor mount plate for the rail | Ender | £0 | Only if the rail's existing mount is NEMA17-sized |
+| ❓ | MGN12H 500mm rail + carriage | Wishlist, ON HOLD | ~£20 | Only if the salvaged carriage fails the wiggle test |
+
+## 2. Power
+
+| Status | Part | Source | Cost | Notes |
+|---|---|---|---|---|
+| 🛒 | **48V PSU.** Pick: a sealed 48V 5A brick. Fallback: JoyNano 48V 10A | Brick: RS/Farnell. JoyNano: Amazon [B075ZTWZQJ](https://www.amazon.co.uk/dp/B075ZTWZQJ) | £50 to £80 / £29.99 | Decision still open (see the PSU section in [[Fuck-io]]). If you go JoyNano, add the three rows below it |
+| 🛒 | (JoyNano only) Fused IEC C14 inlet with switch | AliExpress | ~£2 | Covers the bare mains terminals |
+| 🛒 | (JoyNano only) Project box big enough for the PSU | AliExpress | ~£5 | Or print one |
+| 🛒 | Bulk cap, 1000µF **63V or higher**, across the driver's power input | AliExpress | ~£2 for a pack | Soaks up back-EMF when the motor brakes hard |
+| 🛒 | **Buck converter 48V to 5V**, rated for **60V input or more** (XL7015 or LM2596**HV** module) | AliExpress | ~£2 | Powers the ESP32 and the sensor from the one PSU. A plain LM2596 tops out at 40V and will pop on 48V |
+| 🛒 | Inline fuse holder + 5A fuse, DC side | AliExpress | ~£2 | |
+
+## 3. Controller and safety
+
+| Status | Part | Source | Cost | Notes |
+|---|---|---|---|---|
+| ✅ | ESP32 DevKit (WROOM-32) | Have | £0 | Sensor must sit on an ADC1 pin (GPIO 34) |
+| 🛒 | **E-stop mushroom button, latching, NC** | AliExpress | ~£3 | Non-negotiable. Wire it to the driver's ENABLE input, not the ESP32 |
+| ❓🛒 | Level shifter for STEP/DIR/ENA (74HCT245 or a 4-channel module) | AliExpress | ~£1 | The HBS57's inputs are opto-isolated and usually want 5V signals. The ESP32 puts out 3.3V, which may or may not trigger them reliably. Cheap insurance, so buy it |
+| 🛒 | Enclosure for driver + ESP32 + buck | AliExpress or print | ~£5 to £10 | Panel holes for the motor plug, encoder DB9, E-stop and power in |
+| 🛒 | Ferrules + crimper, hookup wire | AliExpress | ~£8 | Skip whatever's already in the drawer |
+
+## 4. Plug (sensing)
+
+| Status | Part | Source | Cost | Notes |
+|---|---|---|---|---|
+| 🛒 | **XGZP6847A 0 to 40kPa analog breakout, x2** | AliExpress 1005006297405668 | ~£3.60 | Checked 9 Dec. Run it off 5V. One unit is 99p on the new-shopper deal, the spare is ~£2.60 |
+| 🛒 | Resistors for the 2:1 divider (10k x2) + 0.1µF cap | AliExpress, or the drawer | ~£1 | Brings the sensor's 4.5V max down to under 2.3V for GPIO 34 |
+| 🛒 | Silicone tube, **2 to 3mm bore** (sensor barb) | AliExpress | ~£2 | Get 1m |
+| ❓🛒 | Barbed tee + reducer to match the plug's own hose | AliExpress | ~£2 | Measure the plug's tube once you have it. It's often 4mm or more |
+| 🛒 | **Inflatable plug with a squeeze bulb and release valve** | UK shop (not Ali, for body safety) | £15 to £35 | Must have the bulb: it's both the pump and the manual deflate |
+
+## 5. Mounting and toy end
+
+| Status | Part | Source | Cost | Notes |
+|---|---|---|---|---|
+| ❓ | Key-clamp fittings to fix the machine to the [[Scaffold Rig]] | Spares, or buy | ~£5 to £10 each | Or a printed saddle for 33.7mm tube |
+| 🛒 | Vac-U-Lock adapter + rod | UK shop | £10 to £15 | Standard toy mount |
+| 🖨️ | Carriage-to-rod adapter | Ender | £0 | Design once the rail's carriage is measured |
+
+## Running total
+
+- **Spent:** £76 (motor kit)
+- **Still to buy:** about £60 with the JoyNano route, about £90 to £120 with a sealed brick.
+- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, ferrules, resistors. Roughly £25.
+
+## Before you hit buy
+
+1. Measure the motor shaft (for the pulley bore) and the rail's belt pitch. Both can wait for the motor to arrive on 14 to 15 Dec, or order a pulley in both bores for an extra £2.
+2. Make the PSU call: a sealed brick or a boxed JoyNano.
+3. Check the drawer for ferrules, resistors, caps and wire so you don't buy them twice.
