@@ -272,5 +272,9 @@ The flashed Echo Dot 2nd gen (EchoLocal 0.0.17, board "biscuit", .153) is HA dev
 - Gives a **Homeslice** sidebar panel (the editor: create a house, draw rooms, can trace a floor-plan image as an underlay) and a Homeslice dashboard card (no extra resource needed; options in the repo's `docs/card.md`).
 - Outbound calls are optional only: Poly Haven (CC0 textures/models) and Sketchfab (needs the user's own token).
 - Upgrade = download the newer release `homeslice.zip`, unpack over the folder, `ha core restart`.
-- Status: installed and empty. Next step is a floor plan (estate agent / planning drawing, or room sizes) to build the house.
+- **House built 9 Dec 2026** from Rob's estate-agent plan (`~/tools/homeslice/floorplan-estate-agent.png`). Generator `~/tools/homeslice/build_house.py [px_per_m] ['{"room_id":"area_id"}']` > home.json, then POST `/api/homeslice/validate` and PUT `/api/homeslice/houses/home` (HA_URL/HA_TOKEN from ha.env). Walls pixel-measured off the plan; **scale is a guess (80 px/m from door + stair widths, house ~6.6m wide)** because the plan has no dimensions. One real tape measurement = rerun with the corrected px/m.
+- Layout: ground = dining (rear, open to living), living, hall + stair foot, kitchen (open to hall), study/bed 5 with downstairs shower, utility = the garage (juts forward at the front). First = bed 1 (full depth over the garage), bed 2, bed 4, bed 3, landing, shower room.
+- Linked areas: living_room, hallway, kitchen, garage (utility), bedroom (bed 1, assumed), bathroom (upstairs shower room). Not yet linked (need Rob): which rooms are Snug, Play Room, Kids Room, Dexter's/Logan's.
+- Created HA floor **First Floor** (`first_floor`) and put areas on floors: ground = living_room, kitchen, hallway, snug, garage; first = bedroom, bathroom, kids_room. play_room has no floor yet.
+- Screenshot helper `~/tools/homeslice/shot.js <path> <out.png>` (puppeteer-core in /tmp/hsshot, injects hassTokens).
 
