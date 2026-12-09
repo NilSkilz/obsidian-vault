@@ -266,6 +266,9 @@ def tg_download(file_id, suffix=None):
 
 WAKEWORD_INBOX = pathlib.Path("/home/jarvis/projects/artoo-wakeword/real_voice/inbox")
 WAKEWORD_RE = re.compile(r"\b(r ?2|r-2|r ?two|artoo|art ?too|r ?5|r-5|arfive)\b", re.I)
+# Whisper mangles "Hey Artoo" said casually ("Hey, I'll shoot", "Hey, I to here",
+# 9 Dec 2026), so 3+ "hey"s in one note also counts as a wake-word batch.
+HEY_RE = re.compile(r"\bhey\b", re.I)
 
 
 def keep_wakeword_audio(path, text):
@@ -273,7 +276,8 @@ def keep_wakeword_audio(path, text):
     70s of real "Hey Artoo" samples (9 Dec 2026). If a transcript is mostly
     wake-word reps (3+ hits), keep the audio for training before the unlink."""
     try:
-        if len(WAKEWORD_RE.findall(text or "")) < 3:
+        t = text or ""
+        if len(WAKEWORD_RE.findall(t)) < 3 and len(HEY_RE.findall(t)) < 3:
             return
         WAKEWORD_INBOX.mkdir(parents=True, exist_ok=True)
         dst = WAKEWORD_INBOX / (time.strftime("%Y%m%d-%H%M%S") + os.path.splitext(path)[1])
@@ -286,6 +290,7 @@ def keep_wakeword_audio(path, text):
 def transcribe_voice(voice):
     """Download a voice/audio/video note and transcribe it locally. Returns the
     transcript text, or "" if anything fails or it's inaudible."""
+    log(f"voice file_id: {voice['file_id']}")  # full id, so a binned note can be re-downloaded
     path = tg_download(voice["file_id"])
     if not path:
         return ""
