@@ -264,6 +264,25 @@ def tg_download(file_id, suffix=None):
         return None
 
 
+WAKEWORD_INBOX = pathlib.Path("/home/jarvis/projects/artoo-wakeword/real_voice/inbox")
+WAKEWORD_RE = re.compile(r"\b(r ?2|r-2|r ?two|artoo|art ?too|r ?5|r-5|arfive)\b", re.I)
+
+
+def keep_wakeword_audio(path, text):
+    """Voice notes get deleted after transcription, which binned Rob's first
+    70s of real "Hey Artoo" samples (9 Dec 2026). If a transcript is mostly
+    wake-word reps (3+ hits), keep the audio for training before the unlink."""
+    try:
+        if len(WAKEWORD_RE.findall(text or "")) < 3:
+            return
+        WAKEWORD_INBOX.mkdir(parents=True, exist_ok=True)
+        dst = WAKEWORD_INBOX / (time.strftime("%Y%m%d-%H%M%S") + os.path.splitext(path)[1])
+        shutil.copy2(path, dst)
+        log(f"wakeword audio kept: {dst}")
+    except Exception as e:
+        log(f"wakeword keep error: {e}")
+
+
 def transcribe_voice(voice):
     """Download a voice/audio/video note and transcribe it locally. Returns the
     transcript text, or "" if anything fails or it's inaudible."""
@@ -278,7 +297,9 @@ def transcribe_voice(voice):
         if proc.returncode != 0:
             log(f"transcribe rc={proc.returncode} err={(proc.stderr or '')[-300:]}")
             return ""
-        return proc.stdout.strip()
+        text = proc.stdout.strip()
+        keep_wakeword_audio(path, text)
+        return text
     except subprocess.TimeoutExpired:
         log("transcribe timeout")
         return ""
