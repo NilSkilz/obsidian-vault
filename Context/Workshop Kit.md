@@ -21,6 +21,7 @@ Check here **before** recommending a build, a material, or a part size.
   - **Blade jobs:** vinyl stickers and decals, heat-transfer vinyl, stencils, card. Covers everything the laser must never touch.
   - **Good laser materials:** 0.8-1mm birch ply (engrave the glyphs in), 1mm greyboard/mount board for prototyping, veg-tan leather. **Never vinyl/PVC.**
 - Project ideas already parked against it: personalised leather collars and cuffs, an engraved paddle, branded tags for the rope shop, card boxes for [[Deviance Game]] and [[Liaisons]], signage for [[Twisted Boudoir Website]], and ply flaps for [[Split-Flap Display]].
+- **Design file sources (laser's Thingiverse-equivalents):** Atomm (xTool's own project library, settings pre-done for the M1), boxes.py / festi.info and MakerCase for finger-jointed box generators (SVG, dimensions in), 3axis.co for free DXF/SVG, Creative Fabrica / Design Bundles / Etsy for paid SVG decal/stencil packs. Most files assume 3mm ply and CO2 kerf, so check thickness and test-fit a joint before cutting on the 10W diode.
 
 ## Electronics
 
