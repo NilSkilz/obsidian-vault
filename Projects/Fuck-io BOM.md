@@ -45,11 +45,11 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 | 🛒 | **E-stop mushroom button, latching, NC** | AliExpress | ~£3 | Non-negotiable. Wire it to the driver's ENABLE input, not the ESP32 |
 | ❓🛒 | Level shifter for STEP/DIR/ENA (74HCT245 or a 4-channel module) | AliExpress | ~£1 | The HBS57's inputs are opto-isolated and usually want 5V signals. The ESP32 puts out 3.3V, which may or may not trigger them reliably. Cheap insurance, so buy it |
 | 🛒 | **Second limit switch** (microswitch) at the body end of the rail | AliExpress | ~£1 for a pack | The salvage rail has one endstop, for homing. This one is the hard stop if the firmware ever gets the depth wrong. Goes to an ESP32 input |
-| 🛒 | **2 x 10k pots + knobs** on the enclosure: max speed, max depth | AliExpress | ~£2 | The safety rule says the person on the machine sets the limits and the remote can't raise them. Physical knobs make that literally true: firmware clamps every remote command to these |
+| ~~🛒~~ | ~~2 x 10k pots + knobs (max speed, max depth)~~ | n/a | £0 | Dropped 9 Dec: limits are software. Setup = run the carriage to full extension, position the person so that's comfortable, save it as max depth (plus a max speed). Firmware clamps every remote command to the saved limits, and limits can only be changed in a setup mode that's locked out while a session is running, so the remote still can't raise them. The body-end limit switch stays as the hardware backstop |
 | ~~🛒~~ | ~~ESP32 DevKit screw-terminal breakout board~~ | n/a | £0 | Dropped 9 Dec: the socketed carrier PCB does this job. Only buy it if you want a v1 bench rig before the board lands |
 | 🛒 | Cable glands (PG7/PG9) | AliExpress | ~£2 for a pack | Strain relief where the 3m motor and encoder leads enter the box |
 | 🔧 | Driver ALM (alarm) output → ESP32 input | Wire + a pull-up | £0 | So the firmware knows when the driver faults (position error) and stops cleanly instead of carrying on blind |
-| 🖨️ | Enclosure body (printed) + 3mm black acrylic front/rear panels (M1 cut + engraved) | Print + acrylic sheet | ~£5 to £8 | See enclosure section below. Panel holes for power in, motor plug, encoder DB9, E-stop, pots, LEDs |
+| 🖨️ | Enclosure body (printed) + 3mm black acrylic front/rear panels (M1 cut + engraved) | Print + acrylic sheet | ~£5 to £8 | See enclosure section below. Panel holes for power in, motor plug, encoder DB9, E-stop, LEDs |
 | 🛒 | Status LEDs: **PL9823-F5** (5mm through-hole addressable RGB, WS2812-compatible, ~10 pack) + green 5mm LEDs + 5mm light pipes or panel bezels | AliExpress | ~£3 | 1 hardwired power LED + 3 PL9823 on one data pin. All through-hole |
 | 🛒 | Pluggable terminal blocks, 2-part (3.81 or 5.08mm, assorted 2/3/4-pin) + JST-XH kit | AliExpress | ~£5 | All off-board connections unplug from the carrier PCB |
 | ❓🛒 | Female headers 2.54mm (strip) | AliExpress / drawer | ~£1 | Check the drawer first |
@@ -89,7 +89,7 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 
 - **Spent:** £76 (motor kit)
 - **Still to buy:** about £60 with the JoyNano route, about £90 to £120 with a sealed brick.
-- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, Luer bulkhead, PU tube, ADS1115, ferrules, resistors, limit switches, pots, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £52 (terminal breakout dropped, the carrier PCB replaces it). JLC bare boards ~£5 to £10 on top, later.
+- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, Luer bulkhead, PU tube, ADS1115, ferrules, resistors, limit switches, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £50 (pots dropped 9 Dec, terminal breakout dropped, the carrier PCB replaces it). JLC bare boards ~£5 to £10 on top, later.
 - **Main components are now complete** (checked 9 Dec): motor/driver, PSU, ESP32, sensor, plug, rail, mounting. Everything left is small Ali bits or prints.
 
 ## Before you hit buy
@@ -105,7 +105,7 @@ Rob's usual method: female headers on the board, modules plug in (or sit on wire
 - **Buck module and level shifter also on headers.** Swappable, and the 48V buck layout problem disappears. So the Ali basket keeps the buck module and level shifter after all.
 - **NO surface mount (Rob, 9 Dec: "surface mount only" meant the opposite).** Everything through-hole, all hand-soldered: 1/4W axial resistors (divider, ALM pull-up, LED resistors), ceramic disc decoupling caps, a 1N5819 Schottky (DO-41), 5mm LEDs. Bare boards from JLC, no assembly service.
 - **Level shifter can be a 74HCT245 DIP-20 in a turned-pin socket** instead of a module: through-hole, socketed, swappable, matches the rest of the board.
-- **Off-board connections on pluggable terminal blocks** (Phoenix-style 3.81 or 5.08mm, the green two-part ones), not fixed screw terminals. Pro look, and the whole board unplugs in seconds. JST-XH is fine for the low-current signal stuff (limit switches, pots, sensor).
+- **Off-board connections on pluggable terminal blocks** (Phoenix-style 3.81 or 5.08mm, the green two-part ones), not fixed screw terminals. Pro look, and the whole board unplugs in seconds. JST-XH is fine for the low-current signal stuff (limit switches, sensor).
 
 ### Status LEDs
 - **Power: one green LED hardwired to the 5V rail**, not driven by the ESP32. If firmware hangs it still tells the truth.
@@ -115,7 +115,7 @@ Rob's usual method: female headers on the board, modules plug in (or sit on wire
 - Nice touch: an **illuminated E-stop** (the mushroom with a built-in ring LED) wired to show "armed". ~£5 on Ali.
 
 ### Enclosure (needs to look professional)
-- **My pick: printed body + laser-cut panels.** Body printed on the Ender (220x220 bed, so plan for that; driver is ~118x75x34mm, plenty of room) with bosses and heat-set inserts. Front and rear panels as **3mm black acrylic, cut and engraved on the M1**: labels for every socket, knob and LED. Engraved panels are what make it look bought rather than built.
+- **My pick: printed body + laser-cut panels.** Body printed on the Ender (220x220 bed, so plan for that; driver is ~118x75x34mm, plenty of room) with bosses and heat-set inserts. Front and rear panels as **3mm black acrylic, cut and engraved on the M1**: labels for every socket and LED. Engraved panels are what make it look bought rather than built.
 - Alternative: **aluminium extrusion box** (Hammond 1455-style, cheap Ali clones) with the M1 engraving black-anodised aluminium end panels. More premium feel, less freedom on size.
 - **Design the PCB and enclosure together:** KiCad exports STEP, import into Fusion, so the light pipes, terminal blocks and the DevKit's USB port line up with panel cut-outs first time.
 - **Driver heat:** the HBS57 runs warm. Vent slots above and below it; consider bolting it to the aluminium panel if going the extrusion route.
