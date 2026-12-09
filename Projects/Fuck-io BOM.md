@@ -26,6 +26,8 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 | 🛒 | Bulk cap, 1000µF **63V or higher**, across the driver's power input | AliExpress | ~£2 for a pack | Soaks up back-EMF when the motor brakes hard |
 | 🛒 | **Buck converter 48V to 5V**, rated for **60V input or more** (XL7015 or LM2596**HV** module) | AliExpress | ~£2 | Powers the ESP32 and the sensor from the one PSU. A plain LM2596 tops out at 40V and will pop on 48V |
 | 🛒 | Inline fuse holder + 5A fuse, DC side | AliExpress | ~£2 | |
+| ❓🛒 | **Panel DC power socket** on the enclosure, so the brick unplugs | Match the brick's plug | ~£3 | Decided 9 Dec. If the brick has a 4-pin DIN plug, buy the matching DIN panel socket (no cutting). Otherwise cut the plug and fit a GX16-2 or XT60 panel pair. **Not a 5.5mm barrel jack:** most are rated 3 to 5A, too marginal at 48V. Plug the DC in first, then switch on at the wall: hot-plugging 48V into the 1000µF cap sparks the contacts |
+| ❓ | IEC kettle lead (C13) for the brick | Drawer | £0 | Industrial bricks often ship without one |
 
 **How the power flows (decided 9 Dec):** one 48V supply, two branches. Nothing heavy goes through the ESP32 board.
 - PSU 48V → fuse → **driver V+/V-** (bulk cap right at the driver terminals). Motor power never touches the ESP32.
@@ -42,6 +44,11 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 | ✅ | ESP32 DevKit (WROOM-32) | Have | £0 | Sensor must sit on an ADC1 pin (GPIO 34) |
 | 🛒 | **E-stop mushroom button, latching, NC** | AliExpress | ~£3 | Non-negotiable. Wire it to the driver's ENABLE input, not the ESP32 |
 | ❓🛒 | Level shifter for STEP/DIR/ENA (74HCT245 or a 4-channel module) | AliExpress | ~£1 | The HBS57's inputs are opto-isolated and usually want 5V signals. The ESP32 puts out 3.3V, which may or may not trigger them reliably. Cheap insurance, so buy it |
+| 🛒 | **Second limit switch** (microswitch) at the body end of the rail | AliExpress | ~£1 for a pack | The salvage rail has one endstop, for homing. This one is the hard stop if the firmware ever gets the depth wrong. Goes to an ESP32 input |
+| 🛒 | **2 x 10k pots + knobs** on the enclosure: max speed, max depth | AliExpress | ~£2 | The safety rule says the person on the machine sets the limits and the remote can't raise them. Physical knobs make that literally true: firmware clamps every remote command to these |
+| 🛒 | ESP32 DevKit screw-terminal breakout board | AliExpress | ~£3 | Wires screw in instead of Dupont leads shaking loose mid-session. Check it matches the DevKit's pin width (30 vs 38 pin) |
+| 🛒 | Cable glands (PG7/PG9) | AliExpress | ~£2 for a pack | Strain relief where the 3m motor and encoder leads enter the box |
+| — | Driver ALM (alarm) output → ESP32 input | Wire + a pull-up | £0 | So the firmware knows when the driver faults (position error) and stops cleanly instead of carrying on blind |
 | 🛒 | Enclosure for driver + ESP32 + buck | AliExpress or print | ~£5 to £10 | Panel holes for the motor plug, encoder DB9, E-stop and power in |
 | 🛒 | Ferrules + crimper, hookup wire | AliExpress | ~£8 | Skip whatever's already in the drawer |
 
@@ -67,7 +74,8 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 
 - **Spent:** £76 (motor kit)
 - **Still to buy:** about £60 with the JoyNano route, about £90 to £120 with a sealed brick.
-- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, ferrules, resistors. Roughly £25.
+- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, ferrules, resistors, limit switches, pots, terminal breakout, glands. Roughly £33.
+- **Main components are now complete** (checked 9 Dec): motor/driver, PSU, ESP32, sensor, plug, rail, mounting. Everything left is small Ali bits or prints.
 
 ## Before you hit buy
 
