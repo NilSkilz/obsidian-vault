@@ -156,3 +156,7 @@ Rob asked whether anyone does an open source, flashable vibe with your own patte
 - Candidates (UK distributors, not Amazon): RS PRO 270-7386 (4-pin DIN out, mains lead separate; RS page 403'd, price unverified), XP Power APM240PS48, SL Power ME240A4851F01.
 - Watch: hard decels push back-EMF into the supply, a brick may trip OVP. Fit a 63V+ 1000uF cap at the driver input, or a regen clamp if it trips.
 - If keeping the JoyNano: box it with a fused IEC inlet and cover the terminals.
+
+## Sensor listing checked (9 Dec 2026)
+
+Rob's pick: AliExpress 1005006297405668 (EGBO Store), XGZP6847A 0-40 kPa on a small round breakout with barbed hose port, 0.5-4.5V analog output, ~£0.99 first unit (new-shopper price, max 1) then ~£2.60. Matches the planned XGZP6847A040KPG spec. Notes: power at 5V (0.5-4.5V output) and keep the 2:1 divider into GPIO 34; 0-40 kPa gauge is the planned range; port takes ~2-3mm ID silicone tube; buy 2 for a spare. Motor (HBS57 stepper kit) ordered 9 Dec.
