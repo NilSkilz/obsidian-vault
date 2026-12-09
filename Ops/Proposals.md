@@ -15,13 +15,13 @@ Format per entry:
 **Risk:** what could go wrong / why I didn't just do it
 ```
 
-## Proxmox host reboot pending, kernel update (first raised 2026-11-29, still open 2026-12-07)
+## Proxmox host reboot pending, kernel update (first raised 2026-11-29, still open 2026-12-08)
 **Problem:** host kernel updates are applied but not loaded; `/var/run/reboot-required` is set.
 **Option:** Rob picks a quiet window with someone able to reach the console, then reboot. Everything, me included, is down for a few minutes.
 **Risk:** the CMOS battery is dead. I have only seen it stop at F1 after a power cut, but I can't promise a soft reboot won't. Not doing it unattended.
 
-## Backup disk (/data) at 91% (2026-12-07)
-**Problem:** 42G free. `/data/memory/.scratch` is 55G of wake-word training data. The "Hey Artoo" v3 train finished 6 Dec 16:49, so nothing is using it now.
+## Backup disk (/data) at 90% (first raised 2026-12-07)
+**Problem:** 43G free on 8 Dec (92% before an early container trim). Weekly backup sets are about 52G, four kept. `/data/memory/.scratch` is 55G of wake-word training data. The "Hey Artoo" v3 train finished 6 Dec 16:49, so nothing is using it now.
 **Option:** delete `.scratch/negative_datasets`, `features`, `features_ha` and `uvcache` (about 50G), and put future training scratch outside the vault.
 **Risk:** irreversible, and another retrain would mean downloading and regenerating it all. Needs Rob's OK. (Excluding VM 130 from backups, suggested earlier, would save only a few MB, so I've dropped it.)
 
