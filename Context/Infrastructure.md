@@ -328,6 +328,7 @@ Rob asked for an hourly inbox watch ("let me know if there's anything interestin
   2. **Interesting-mail ping:** `mail-tool.py new` prints INBOX messages since the last run (UID checkpoint at `~/.local/state/jarvis-mail-check.uid`; first run just sets it). If there's new mail, a one-shot `claude -p` (sonnet) judges it; marketing/newsletters/automation never ping, personal mail, family/school, security alerts, money problems and time-sensitive stuff do. Ping goes to Telegram prefixed 📬. Silence is the default.
 - Log: `~/.local/state/jarvis-email-check.log`. `DRYRUN=1` prints the would-be Telegram message instead of sending.
 - Initial sweep on 2026-08-21 binned **521** emails (519 AliExpress back to 2020, 2 the Kink Forge).
+- **Judge tightened 2026-12-08** (Rob flagged junk piling up): explicit always-bin list added (social notifications, feedback surveys, "new feature" announcement mail, AI-training gig spam, JobServe application acks) so these stop defaulting to "unsure, keep". CV-Library and cord job alerts now route to the contract hunt pipeline (reads for roles, then bins), the same way LinkedIn/Indeed alerts already do — see `Projects/Contract Hunt.md`. Real people, receipts, deliveries, bills, school, recruiters on an actual role, and anything needing action still never get touched. 13-item backlog cleared same day.
 
 ## Work-Slack check (built 2026-08-24)
 
