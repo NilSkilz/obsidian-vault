@@ -27,6 +27,13 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 | 🛒 | **Buck converter 48V to 5V**, rated for **60V input or more** (XL7015 or LM2596**HV** module) | AliExpress | ~£2 | Powers the ESP32 and the sensor from the one PSU. A plain LM2596 tops out at 40V and will pop on 48V |
 | 🛒 | Inline fuse holder + 5A fuse, DC side | AliExpress | ~£2 | |
 
+**How the power flows (decided 9 Dec):** one 48V supply, two branches. Nothing heavy goes through the ESP32 board.
+- PSU 48V → fuse → **driver V+/V-** (bulk cap right at the driver terminals). Motor power never touches the ESP32.
+- Same 48V → **buck → 5V** → ESP32 5V/VIN pin + pressure sensor + level shifter's 5V side.
+- **Common ground:** PSU V-, buck GND and ESP32 GND tie together, or STEP/DIR have no reference.
+- Don't power the ESP32 from USB and the buck at once. For flashing on the bench, unplug the 5V feed or use OTA.
+- No second supply needed. A separate one only buys isolation, and an optocoupled driver input already gives that.
+
 ## 3. Controller and safety
 
 | Status | Part | Source | Cost | Notes |
