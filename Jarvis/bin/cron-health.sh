@@ -38,6 +38,7 @@ ev cost errors|$STATE/ev-cost/errors.log|0
 ev health errors|$STATE/ev-health/errors.log|0
 voice keepalive|$STATE/voice-keepalive.log|1
 ai-ask (OpenAI judge, Claude fallback)|$STATE/jarvis-ai-ask.log|0
+usage watcher|$STATE/jarvis-usage-watch.log|1
 "
 
 # Hard failure signatures. A job can log the word "error" (or "killed") in
