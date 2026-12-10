@@ -66,6 +66,7 @@ Read the relevant file at session start. Write durable new knowledge back to the
 | Fuck-io (stepper machine + orgasm-detect plug + remote, idea) | `Projects/Fuck-io.md` |
 | Scaffold Rig (key-clamp play furniture + toy mounts) | `Projects/Scaffold Rig.md` |
 | Sand Table (kinetic sand art, Aimee's request) | `Projects/Sand Table.md` |
+| Woodland (Swan Meadow, near Holsworthy: caravan, cabin/dome ideas, planning) | `Projects/Woodland.md` |
 | R2-D2 Build (Mr Baddeley Patreon, dormant) | `Projects/R2-D2 Build.md` |
 | UK law on kink images and practice | `Context/Kink Safety - UK Law.md` |
 | Technical lessons | `Decisions/Technical Lessons Learned.md` |
