@@ -7,6 +7,30 @@ Just over 2.5 acres near Holsworthy, part woodland, part meadow. Bought via wood
 - Barely used. An old caravan is on site, now missing a window. Access is tough.
 - Rob wants to use it more. Ideas floated: a log cabin, a geodesic dome (panels built at home, carried in), or a static caravan if delivery could be planned. Brief: **cheap and DIY.**
 - Still in "keep floating" mode, no idea picked yet.
+- **10 Dec, Rob's steer:** the plots either side (same woodlands.co.uk subdivision) already have statics and shepherd huts, and the council turns a blind eye; a cabin could be framed as storage. What he actually wants: **a small log cabin for occasional overnights.** Really likes the dome too; his worry is cutting the angles (thought he'd need a decent jig).
+
+## Risk read on the blind-eye route (10 Dec)
+
+- Enforcement in practice is complaint-driven, so neighbours who have statics themselves are the lowest-risk neighbours there are. The danger is a new owner, a walker, or a fall-out, not the council patrolling.
+- Since April 2024 the immunity period in England is 10 years for all breaches (it used to be 4 for building works). So it has to stay quiet for a decade before it's safe.
+- "Storage" holds up best if it looks like storage: no fixed bed, no plumbed kitchen, tools and kit inside, a sleeping mat and camp bed that come out on the night. Beds and a log burner make it a dwelling to anyone who looks.
+- Deeds still unchecked: a covenant is a separate problem from planning (another owner or woodlands.co.uk can enforce it, not the council).
+
+## Dome: the angles are optional (10 Dec)
+
+- **Hub-and-strut** domes have no angled cuts at all. Every strut is a square cut to one of 2-3 lengths; the geometry lives in the hubs. The jig is a stop block on a mitre saw.
+- Only **panel domes** (solid triangular panels bolted edge to edge) need compound bevels on every edge. That's the "pain to cut" version, skip it.
+- Hub options: flattened-and-drilled steel/EMT conduit ends bolted together (cheapest, classic), steel plate hubs, or printed/laser-cut hubs for a scale model first. The xTool M1 can't cut structural-thickness ply (see `Context/Workshop Kit.md`), but it can cut templates and a 1:5 model.
+- Strut lengths (hub-centre to hub-centre, shorten by the hub offset):
+
+| Radius | 2V (65 struts: 30 A, 35 B) | 3V 5/8 (3 lengths) |
+|---|---|---|
+| 2.0m (4m across, ~12.5m² floor) | A 1.093m, B 1.236m | 0.697 / 0.807 / 0.825m |
+| 2.5m (5m across, ~19.6m²) | A 1.366m, B 1.545m | 0.872 / 1.009 / 1.031m |
+| 3.0m (6m across, ~28m²) | A 1.640m, B 1.854m | 1.046 / 1.211 / 1.237m |
+
+- 2V at 4-5m is the sweet spot: two lengths, everything fits in a car, carries in by hand down the track. Skin is canvas/tarp, or ply/polycarb triangles screwed *onto* the frame (overlapping, so no bevels needed).
+- A dome also plays better with the storage line than a cabin: it can come down.
 
 ## The real constraint: planning, not money
 
@@ -33,4 +57,5 @@ Just over 2.5 acres near Holsworthy, part woodland, part meadow. Bought via wood
 
 - Check the title deeds for covenants.
 - Confirm the council and any local woodland policy; a pre-app enquiry if a cabin is ever serious.
+- Decide cabin vs dome vs both (dome first is cheaper and teaches the site, e.g. access, ground, damp).
 - Find out what's actually usable on the caravan (tyres, hitch, axle) to pick the removal route.
