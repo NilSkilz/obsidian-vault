@@ -33,7 +33,7 @@ Just over 2.5 acres near Holsworthy, part woodland, part meadow. Bought via wood
   - 4m: 22 sticks (B+B+A per stick), 20mm, ~£170 with 2 spares
   - 5m: 33 sticks (2 per stick), 20mm, ~£250 with spares (25mm ~£365)
   - 6m: 35 sticks, go 25mm for stiffness, ~£385 with spares
-  - Plus ~26 hub bolts (M10) and delivery. 3.75m sticks won't fit a car, so deliver home and cut there. Steel is heavy: a 5m frame is roughly 150kg, carried in as struts.
+  - Plus ~26 hub bolts (M10) and delivery. 3.75m sticks won't fit a car, so deliver home and cut there. Steel is heavy: a 5m frame is roughly 120kg (about 100m of tube), carried in as struts.
 - 2V at 4-5m is the sweet spot: two lengths, everything fits in a car, carries in by hand down the track. Skin is canvas/tarp, or ply/polycarb triangles screwed *onto* the frame (overlapping, so no bevels needed).
 - A dome also plays better with the storage line than a cabin: it can come down.
 
