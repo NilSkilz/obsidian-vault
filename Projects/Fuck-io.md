@@ -162,3 +162,12 @@ Rob asked whether anyone does an open source, flashable vibe with your own patte
 ## Sensor listing checked (9 Dec 2026)
 
 Rob's pick: AliExpress 1005006297405668 (EGBO Store), XGZP6847A 0-40 kPa on a small round breakout with barbed hose port, 0.5-4.5V analog output, ~£0.99 first unit (new-shopper price, max 1) then ~£2.60. Matches the planned XGZP6847A040KPG spec. Notes: power at 5V (0.5-4.5V output) and keep the 2:1 divider into GPIO 34; 0-40 kPa gauge is the planned range; port takes ~2-3mm ID silicone tube; buy 2 for a spare. Motor (HBS57 stepper kit) ordered 9 Dec.
+
+## Wand add-on (10 Dec 2026)
+
+Rob wants a wand vibe in the setup so edging works for vulvas too, positioned hands-free. Verdict: **drive it over BLE, don't rewire.**
+- **Lovense Domi 2** (wand) speaks the documented Lovense BLE text protocol (`Vibrate:0-20;`, see the 29 Nov spin-off notes). The machine ESP32 can be the BLE central itself (NimBLE), so no phone or Intiface in the loop. Price not checked.
+- Why not rewire: opening a wand kills the seal/waterproofing, and plug-in wands are mains universal motors (no). The 29 Nov "brain transplant" stays the fallback if he wants a cheap shell with our own board.
+- **Failure mode to design for:** if BLE drops, the toy likely keeps running at its last level (unverified), which blows the edge. Firmware: watchdog on connection, re-send level often, show link state in the web UI. Not a safety issue in the same way the stroker is, but the operator needs to see it.
+- **Mounting:** clamp to the [[Scaffold Rig]] via a key-clamp + Loc-Line/magic-arm with a printed wand cradle.
+- Note: nogasm's original use case WAS a vibrator, so vibe + plug detection is the proven path; detection still needs the plug regardless.
