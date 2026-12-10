@@ -357,6 +357,13 @@ Rob's ask: run the Claude-heavy background jobs while he's asleep, using spare p
 - `quiet-jobs.py status` = dry run of the current decision. Logs: `~/.local/state/jarvis-quiet-jobs.log` (in cron-health JOBS), `jarvis-tg-outbox.log`, per-job state in `~/.local/state/quiet-jobs/`. Old crontab saved at `~/.local/state/crontab.bak-20261206-quietjobs`; old lines left commented `#MOVED-TO-QUIET-JOBS`.
 - Not moved, on purpose: evening brief (time-bound), email/contract/GlitchTip checks (daytime, time-sensitive), docker updates (no Claude).
 
+## Claude account mode: personal vs Superdry seat (built 2026-12-10)
+
+Rob normally runs on his own personal Claude Pro plan. `Jarvis/bin/claude-account-mode.sh work|personal|status` flips the active login between that and the Superdry work seat in one command (first used 10 Dec to cover a personal 5-hour window sitting at 95%, with a one-shot self-deleting cron to switch back at a set time).
+- **Auto-failover since 10 Dec:** the usage watcher (same per-minute poll as the quiet-jobs budget check) now switches to the Superdry seat itself the moment either personal bar (5-hour or weekly) hits 100%, and switches back on its own once that window resets. Telegram gets one message each way, not a stream. It only reverses switches it made itself, so a manual switch (like the 10 Dec 17:00 cron) is left alone. Kill switch: `touch ~/.local/state/usage-watch/failover-off`.
+- If the weekly personal limit maxes out, it stays on the work seat for days, not hours, until that resets.
+- The Superdry work login expires roughly every 29 days (next around 28 Dec 2026); after that, switches fail and say so until Rob signs in again on that seat.
+
 ## Jarvis recall: raw searchable memory (built 2026-12-06 night shift)
 
 A verbatim full-text layer under the vault, so I can quote what was actually said instead of trusting my own summaries. The vault stays the human-readable, Aimee-shared layer; this sits beside it and replaces nothing.
