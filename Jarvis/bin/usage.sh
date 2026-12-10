@@ -18,6 +18,7 @@ import json
 import pathlib
 import re
 import sys
+import time
 import urllib.request
 
 MODE = sys.argv[1]
@@ -46,14 +47,56 @@ def pinned_model():
     return m.group(1) if m else "pinned (model unknown)"
 
 
+CACHE = pathlib.Path.home() / ".local/state/usage-cache.json"
+CACHE_TTL = 150      # the endpoint 429s at ~1 call/min (10 Dec 2026); every caller shares this
+CACHE_STALE_OK = 1800  # on 429/network error, a reading up to 30 min old beats nothing
+BACKOFF = pathlib.Path.home() / ".local/state/usage-backoff"
+BACKOFF_SECS = 300
+
+
+def _cached(max_age):
+    try:
+        c = json.loads(CACHE.read_text())
+        if time.time() - c["at"] <= max_age:
+            return c["data"]
+    except Exception:
+        pass
+    return None
+
+
 def fetch():
-    tok = json.loads(CRED.read_text())["claudeAiOauth"]["accessToken"]
-    req = urllib.request.Request(URL, headers={
-        "Authorization": f"Bearer {tok}",
-        "anthropic-beta": "oauth-2025-04-20",
-    })
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return json.loads(r.read())
+    hit = _cached(CACHE_TTL)
+    if hit is not None:
+        return hit
+    try:
+        if time.time() < float(BACKOFF.read_text()):
+            raise RuntimeError("usage endpoint in 429 backoff")
+    except (OSError, ValueError):
+        pass
+    except RuntimeError:
+        stale = _cached(CACHE_STALE_OK)
+        if stale is not None:
+            return stale
+        raise
+    try:
+        tok = json.loads(CRED.read_text())["claudeAiOauth"]["accessToken"]
+        req = urllib.request.Request(URL, headers={
+            "Authorization": f"Bearer {tok}",
+            "anthropic-beta": "oauth-2025-04-20",
+        })
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = json.loads(r.read())
+    except Exception as e:
+        if getattr(e, "code", None) == 429:  # Retry-After is always 0, so pick our own
+            BACKOFF.write_text(str(time.time() + BACKOFF_SECS))
+        stale = _cached(CACHE_STALE_OK)
+        if stale is not None:
+            return stale
+        raise
+    tmp = CACHE.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"at": time.time(), "data": data}))
+    tmp.replace(CACHE)
+    return data
 
 
 def parse(data):

@@ -7,8 +7,8 @@ Every minute (cron). No model involved: it reads the OAuth usage endpoint
      bar crosses 80%, 90% and 99%. Each threshold fires once per window
      (keyed by resets_at), so no repeats.
   2. Paint the R2 dome Dot's LED ring as a usage gauge: colour runs green ->
-     amber -> red on the HIGHER of the two bars (i.e. "how close am I to any
-     wall"). 99%+ = Crimson Heartbeat effect. HA only exposes the ring as one
+     amber -> red on the CURRENT 5-HOUR SESSION only (Rob 10 Dec: weekly
+     stays in the Telegram pings, not the ring). 99%+ = Crimson Heartbeat. HA only exposes the ring as one
      RGB light (no per-LED control), so it's a colour gauge, not a bar.
 
 Disable the ring part: touch ~/.local/state/usage-watch/ring-off
@@ -132,8 +132,8 @@ def main():
     fired = {k: v for k, v in fired.items() if k in live}
     json.dump(fired, open(STATE, "w"))
 
-    if pcts and not os.path.exists(RING_OFF):
-        top = max(pcts.values())
+    if "five_hour" in pcts and not os.path.exists(RING_OFF):
+        top = pcts["five_hour"]
         body = {"entity_id": RING, "brightness": BRIGHTNESS}
         if top >= 99:
             body.update({"rgb_color": [255, 0, 0], "effect": "Crimson Heartbeat"})
@@ -146,7 +146,7 @@ def main():
                 ha("/api/services/light/turn_on", body)
                 json.dump({"sig": sig, "at": time.time()}, open(RING_STATE, "w"))
                 if sig != last.get("sig"):
-                    log(f"ring {top:.0f}% -> {sig[0]} {sig[1]} "
+                    log(f"ring session {top:.0f}% -> {sig[0]} {sig[1]} "
                         f"(5h {pcts.get('five_hour')}, wk {pcts.get('seven_day')})")
             except Exception as e:
                 log(f"ring update failed: {e}")
