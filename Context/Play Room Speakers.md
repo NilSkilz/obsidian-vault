@@ -46,3 +46,13 @@ To change the server again: `sudo sed -i 's|-h .*|-h NEW.IP|' /etc/systemd/syste
 
 - 2026-08-22: found the Pis, worked out they were pointing at the dead NUC, stood up the host-side DNAT forwarder as a stopgap, enabled Snapcast in Music Assistant.
 - 2026-08-25: Rob remembered the password, key installed, snapclient repointed at `.4`, forwarder retired.
+
+## Guest casting: AirPlay + Spotify Connect (set up 2026-12-10, for Dexter's party on 11 Dec)
+
+- **Sync group `Party Speakers`** (`syncgroup_pb9mya7p`, sync_group provider, static members: both Pis, dynamic off). Plays in sync on both.
+- **AirPlay Receiver** plugin (MA 2.7+, "early stage") and **Spotify Connect** plugin (backend `go_librespot`, quality very_high) both attached to that group with publish name template `player`, so phones see a target called **"Party Speakers"**. Confirmed advertised over mDNS (`_raop._tcp` + `_spotify-connect._tcp`) on 2026-12-10. Spotify "Soloist" backend avoided: it needs a Premium dev API key.
+- Guests must be on the house Wi-Fi (`PidgeonsNest` is the only SSID, no guest network; a guest SSID with isolation would hide the targets).
+- No Bluetooth: MA has no BT input, and a BT sink on one Pi would play only there, unsynced.
+- MA also has a **Party** plugin (guest request-queue web page with QR, rate-limited) installed but guest access off; option if wanted.
+- **MA API from this box:** MA 2.10 requires auth on `:8095/ws`; go via HA ingress instead: `~/tools/ma/ingress_probe.py '[["command",{args}]]' <maxchars>` (needs `T`=HA token; opens an ingress session over HA websocket `supervisor/api`, then talks to MA's ws through `/api/hassio_ingress/<entry>/ws`). Provider adds need `config/providers/setup` + `config/flows/submit`, not `config/providers/save`.
+- **2026-12-10: main Pi (.219) was off the network** (no UniFi client, unavailable in MA). Group still works on the ambient Pi alone; main needs a power cycle.
