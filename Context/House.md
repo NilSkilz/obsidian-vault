@@ -95,3 +95,11 @@ The front door had a **Yale Connect 6 L1 motorised smart lock**: fully motorised
   - **Option A, ~13.5 kWh (Powerwall 3 / GivEnergy AIO class):** £7.5-10.5k installed (web ranges Nov 2026, installer-sourced, get quotes). Covers all of spring/autumn, about half a winter day. ~4,000 kWh/yr shifted ≈ **£950-1,050/yr, payback ~8-10 yrs.**
   - **Option B, ~25-27 kWh (two stacked / big rack system):** ~£11-16k installed (no firm source, extrapolated). Covers a full winter day. ~6,400 kWh/yr ≈ **£1,500-1,650/yr, payback ~8-10 yrs**, extra capacity sits half-idle in summer so it barely beats A on payback.
   - **Caveats:** warranties ~10 yrs (≈ payback, so it's break-even-ish over the warranty, profit only if it lives longer); the honest baseline is HP on Cosy without a battery, which cuts the HP-side saving; on finance at ~10% APR interest eats ~£500-800/yr and the case collapses, so it's a cash-only buy; 0% VAT on batteries runs to Mar 2027 per installer sites. Rerun with real quotes and the post-install HP consumption from HA before signing anything.
+
+## Downstairs layout + interiors (from Rob's photo walk, 10 Dec 2026)
+- Full per-room photo notes for the house render: `/home/jarvis/generated/house/photos/NOTES.md` (photos alongside).
+- **Living room** is windowless: a straight run from the hall door to a wide square arch into the **Snug** (dining room, garden French doors). Black stove-effect electric fire in a white tongue-and-groove alcove (old chimney breast) beside the arch.
+- **"Study" on the estate-agent plan = Rob and Aimee's downstairs bedroom/office.** White door from the Snug (by the piano) goes into it.
+- **Downstairs shower room:** no window, odd triangular footprint, off the downstairs bedroom.
+- **Shelving:** living room + bedroom shelves are 2x6 pine on black brackets, stained by Rob with dark oak beeswax. The garage shelves are scaffold board.
+- **Dogs:** two. A big black labrador and a cavapoo (cavalier x poodle, black and white, curly).
