@@ -278,4 +278,5 @@ The flashed Echo Dot 2nd gen (EchoLocal 0.0.17, board "biscuit", .153) is HA dev
 - Created HA floor **First Floor** (`first_floor`) and put areas on floors: ground = living_room, kitchen, hallway, snug, garage; first = bedroom, bathroom, kids_room. play_room has no floor yet.
 - **AI isometric renders (9 Dec 2026):** OpenAI `/v1/images/edits` with `gpt-image-2.6-sunburst`, cropped plan floor as input image, `~/generated/house/{ground,first}-render.png`. Faithful to layout, furniture is invented. Next step for a live HA version: one render per light state, switched by a picture-elements card.
 - Screenshot helper `~/tools/homeslice/shot.js <path> <out.png>` (puppeteer-core in /tmp/hsshot, injects hassTokens).
+- **Real room photos for renders (from 10 Dec 2026):** Rob is sending room-by-room shots; stored `~/generated/house/photos/<room>-<n>.jpg` with per-room notes in `NOTES.md` there. Garage = the utility on the plan (Rob confirmed by labelling it).
 
