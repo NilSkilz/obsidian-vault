@@ -34,6 +34,7 @@ Just over 2.5 acres near Holsworthy, part woodland, part meadow. Bought via wood
   - 5m: 33 sticks (2 per stick), 20mm, ~£250 with spares (25mm ~£365)
   - 6m: 35 sticks, go 25mm for stiffness, ~£385 with spares
   - Plus ~26 hub bolts (M10) and delivery. 3.75m sticks won't fit a car, so deliver home and cut there. Steel is heavy: a 5m frame is roughly 120kg (about 100m of tube), carried in as struts.
+- **Timber alternative (10 Dec):** the costing above is steel, not wood. For timber struts: 47x50mm (2x2) treated for a 4m dome with a canvas skin; 47x75mm (3x2) for 5m or if cladding with ply; 47x100mm at 6m. Square cuts still hold if the hubs are steel (strap or bent plate screwed to each strut end, bolted to a hub); ply-disc sandwich hubs need angled strut ends, so avoid. Total length: ~76m of strut at 4m, ~95m at 5m. Weight per metre of 2x2 is about the same as 20mm conduit; 3x2 is ~50% heavier. Wood needs treating/painting and lives on the site worse than galv steel. Not priced yet.
 - 2V at 4-5m is the sweet spot: two lengths, everything fits in a car, carries in by hand down the track. Skin is canvas/tarp, or ply/polycarb triangles screwed *onto* the frame (overlapping, so no bevels needed).
 - A dome also plays better with the storage line than a cabin: it can come down.
 
