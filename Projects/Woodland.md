@@ -29,6 +29,11 @@ Just over 2.5 acres near Holsworthy, part woodland, part meadow. Bought via wood
 | 2.5m (5m across, ~19.6m²) | A 1.366m, B 1.545m | 0.872 / 1.009 / 1.031m |
 | 3.0m (6m across, ~28m²) | A 1.640m, B 1.854m | 1.046 / 1.211 / 1.237m |
 
+- **Steel conduit costing (10 Dec 2026):** UK equivalent of US EMT is Class 4 galvanised conduit in 3.75m lengths. Cheapest found: Direct Channel, 20mm £7.12 / 25mm £10.37 inc VAT per length (https://directchannel.uk.com/product/20mm-galv-conduit-tube-x-3-75m-class-4-bs-en-61386/). Cut length = strut + ~50mm for the flattened, drilled ends. Packing the 2V struts into 3.75m sticks:
+  - 4m: 22 sticks (B+B+A per stick), 20mm, ~£170 with 2 spares
+  - 5m: 33 sticks (2 per stick), 20mm, ~£250 with spares (25mm ~£365)
+  - 6m: 35 sticks, go 25mm for stiffness, ~£385 with spares
+  - Plus ~26 hub bolts (M10) and delivery. 3.75m sticks won't fit a car, so deliver home and cut there. Steel is heavy: a 5m frame is roughly 150kg, carried in as struts.
 - 2V at 4-5m is the sweet spot: two lengths, everything fits in a car, carries in by hand down the track. Skin is canvas/tarp, or ply/polycarb triangles screwed *onto* the frame (overlapping, so no bevels needed).
 - A dome also plays better with the storage line than a cabin: it can come down.
 
