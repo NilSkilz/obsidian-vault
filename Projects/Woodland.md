@@ -68,3 +68,13 @@ Just over 2.5 acres near Holsworthy, part woodland, part meadow. Bought via wood
 - Confirm the council and any local woodland policy; a pre-app enquiry if a cabin is ever serious.
 - Decide cabin vs dome vs both (dome first is cheaper and teaches the site, e.g. access, ground, damp).
 - Find out what's actually usable on the caravan (tyres, hitch, axle) to pick the removal route.
+
+## Rob's 2022 dome plan + table-saw method (10 Dec, Rob wants to cut the angles)
+
+- **Source:** Rob's own Google Drive folder "Dome" (Jan 2022, https://drive.google.com/drive/folders/1U25Lta0HBsmazpgwWK4lF7F_iVnKXtgC), sheet "Materials and Costs". Only the costing sheet was visible when found on 2 Dec; no model/instructions file seen (Drive connector not available in every session, so not re-checked).
+- **What it is:** a **3V geodesic panel dome**, ~6.07m across (sphere radius ~3.03m), built as framed triangles in **3x2**. 30 "pentagon" triangles (sides 1057/1057, base 1224) + 73 "hexagon" triangles (sides 1251/1251, base 1224) = 103 panels. Lengths match 3V chord factors exactly (A 0.3486, B 0.4036, C 0.4124). 2022 timber quote ~£504 delivered from Griggs Agri (3.6m/4.8m lengths); will have moved since.
+- **Angles (computed 10 Dec from the 3V geometry):**
+  - Edge bevel (rip, blade tilted) so neighbouring panels sit flat: 1057 edges 7.2 deg, 1251 edges 6.8 deg, 1224 edges 5.7 or 7.2 deg depending on neighbour. **One tilt of 7 deg for everything** leaves at most ~1mm gap across a 47mm edge. Rip the bevel on full lengths before crosscutting.
+  - Corner angles in each triangle: pentagon apex (1057/1057) 70.7 deg, pentagon base corners 54.6 deg; hexagon apex (1251/1251) 58.6 deg, base corners 60.7 deg. Mitred corners = each end cut at half that, i.e. 35.4 / 27.3 / 29.3 / 30.4 deg off the edge (mitre gauge 54.6 / 62.7 / 60.7 / 59.6 deg from square). Several are past a normal mitre gauge's 60 deg stop, so use **a crosscut sled with screwed-on angled fences** (one per angle, 4 total, plus a stop block per length).
+  - Board lies flat for the end cuts, so no compound cuts: bevel the edge once, then plain mitres.
+- **Before batch cutting:** build one pentagon triangle and one hexagon triangle, offer them up edge to edge, check the bevel and that stated lengths are outer-edge vertex to vertex.
