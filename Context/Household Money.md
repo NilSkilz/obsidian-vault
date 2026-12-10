@@ -18,6 +18,12 @@ How the Stokes household money actually flows, per Rob 25 Sep 2026. The live num
 - Rob saves £100 of his (the £100/mo Wealthify DD) and spends the remainder, historically overspending into the Monzo overdraft.
 - Rob's hobby spend (crafting materials, electronics, project parts) comes out of personal money; lots of small amounts. From Sep 2026 rope sales (2 orders in hand) start offsetting it.
 
+## HSBC field mortgage rate switch (10 Dec 2026)
+
+- The smaller of the two HSBC mortgages (£181.54/mo DD, ~£35k balance) is on a separate field loan, due a rate-switch call 10 Dec 2026 at 19:00 (booking ref 4289483, no-advice). HSBC's no-fee options: 2yr 5.13%, 3yr 5.16%, 5yr 5.09%; fee versions (£999) all lose money on a loan this small.
+- My recommendation going in: **5yr Fee Saver at 5.09%, fixed to 31 Jan 2032** (no fee) — cheaper than the 2yr and rate forecasts for 2028-29 are too split to bank on the 2yr paying off. Only reason to prefer the 2yr (5.13%, no fee) is wanting the early-repayment-charge window to end sooner (Jan 2029) in case the field gets sold or the loan cleared early.
+- Outcome of the call itself not yet confirmed back to me.
+
 ## Car repayment to Rob's mum (from Nov 2026)
 
 - Rob's mum (Anne Stokes) fronted the money for the MG4 (YG73 NUO, £14,218, bought 9 Oct 2026). Rob repays her **£300/mo by standing order**, roughly 47 payments (about 4 years) if it's interest-free. The plan is the 1st of the month from the Starling Joint, starting Nov 2026 (per Rob, 24 Oct 2026; the SO itself still needs setting up).
