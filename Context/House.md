@@ -102,4 +102,5 @@ The front door had a **Yale Connect 6 L1 motorised smart lock**: fully motorised
 - **"Study" on the estate-agent plan = Rob and Aimee's downstairs bedroom/office.** White door from the Snug (by the piano) goes into it.
 - **Downstairs shower room:** no window, odd triangular footprint, off the downstairs bedroom.
 - **Shelving:** living room + bedroom shelves are 2x6 pine on black brackets, stained by Rob with dark oak beeswax. The garage shelves are scaffold board.
+- **Kitchen:** cream shaker units with pine frames and wooden knobs, dark wood-effect laminate worktop, cream tile splashback, black glass hob + stainless hood, white sink with black swan-neck tap under a pine-framed window (white wooden blind), built-in black double oven, white Bush dishwasher. Floor is grey wood-effect vinyl, different from the oak laminate in the living room/snug.
 - **Dogs:** two. A big black labrador and a cavapoo (cavalier x poodle, black and white, curly).
