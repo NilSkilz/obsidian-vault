@@ -48,10 +48,15 @@ check_ha() {
   echo "$core"   | jq -r '.data | "ha-core: \(.version) -> \(.version_latest) (update: \(.update_available))"'
   echo "$os"     | jq -r '.data | "ha-os: \(.version) -> \(.version_latest) (update: \(.update_available))"'
   echo "$addons" | jq -r '.data.addons[] | select(.update_available) | "ha-addon: \(.slug) \(.version) -> \(.version_latest)"'
+  # Device firmware (Matter bulbs/plugs, ESPHome, ...), added 2026-12-11
+  "$(dirname "$0")/ha-firmware-updates.py" check 2>&1 || echo "NEEDS-ROB: ha-firmware check failed"
 }
 
 apply_ha() {
   local addons slug
+  # Device firmware first (fire and forget, HA finishes the OTA; skips any
+  # device drawing real power so a reboot never cuts the dryer mid-cycle).
+  "$(dirname "$0")/ha-firmware-updates.py" apply 2>&1 || echo "NEEDS-ROB: ha-firmware apply failed"
   addons=$(ha_json "addons" | jq -r '.data.addons[] | select(.update_available) | .slug')
   for slug in $addons; do
     if [ "$slug" = "core_ssh" ]; then

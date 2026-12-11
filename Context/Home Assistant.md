@@ -89,6 +89,8 @@ The core **Alexa Devices** integration (`alexa_devices`, config entry `01KXS4B99
 - An iPhone Air that shows up occasionally on evenings is a visitor's, deliberately not tracked.
 - **First ID attempt (29 Oct, inconclusive):** Rob said Dexter was home with him; at that moment both iPhone 14 (reconnected 13:48, same second as Rob's own phone/MacBook swapped AP, so physically near Rob) and iPhone 13 Mini (on Wi-Fi since 4am) were present, so no safe call could be made from traffic alone. Jarvis's fallback: get Dexter to toggle Wi-Fi off/on and watch which tracker drops and rejoins. Resolved same afternoon: Rob turned his own Wi-Fi off, leaving the iPhone 14 as the only phone on, so Dexter = iPhone 14.
 
+- **`device_tracker.see` is deprecated, breaks in HA 2027.5 (repair raised 11 Dec 2026, not yet migrated).** The suggested replacement is a template `device_tracker` with `in_zones`, but read the 2026.12.2 source first: a template tracker is a `TrackerEntity` (tracking_type POSITION, source_type GPS), so `person` treats it as GPS and picks whichever GPS tracker updated last. For Dexter/Aimee/Logan (one tracker each) that's a clean swap. For Rob it isn't: today his router-type `rob_phone_wifi` "home" overrides `device_tracker.iphone`; as a template it would just compete on last_updated with the companion app's GPS and lose. Proper fix is a CONNECTION-type tracker (UniFi Network integration's ScannerEntity, with detection time ~600s) or a template tracker for the kids + Aimee and a rethink for Rob. Do it before May 2027, and verify the lights-off + cooker guard don't misfire across the swap.
+
 ## Project Integration
 ### Mission Control
 - **Sensors:** `sensor.mission_control_api`, `binary_sensor.mission_control_online`
@@ -281,3 +283,8 @@ The flashed Echo Dot 2nd gen (EchoLocal 0.0.17, board "biscuit", .153) is HA dev
 - Screenshot helper `~/tools/homeslice/shot.js <path> <out.png>` (puppeteer-core in /tmp/hsshot, injects hassTokens).
 - **Real room photos for renders (from 10 Dec 2026):** Rob is sending room-by-room shots; stored `~/generated/house/photos/<room>-<n>.jpg` with per-room notes in `NOTES.md` there. Garage = the utility on the plan (Rob confirmed by labelling it).
 
+
+## Device firmware + repairs (11 Dec 2026)
+- **Firmware is now in the daily update job.** `Jarvis/bin/ha-firmware-updates.py` (check/apply) is called from `updates.sh` check_ha/apply_ha. It installs every `update.*` that's on, except Supervisor-owned (`platform: hassio`, core/OS/add-ons stay with updates.sh). Fire and forget: Matter OTA over Thread takes ages and HA finishes it. Guard: skips a device for the day if any `*_power` sensor on it reads > 10 W (tumble dryer plug). `SKIP` set in the script for anything that should never auto-update.
+- **Dome (ESPHome entry `01M947K8DKXR9K650BK0N38KRT`)**: "Allow the device to perform Home Assistant actions" switched on 11 Dec (repair `service_calls_not_allowed`), firmware 0.0.18 installed same morning.
+- **Nest thermostat (`climate.living_room_living_room`, entry title "Home") needs Rob:** repair `legacy_pubsub_topic`, Google retired the Google-hosted Pub/Sub topic on 30 Nov 2026. Fix = Settings > Devices & services > Nest > ... > Reconfigure, which creates a topic in his own Google Cloud project and walks through the Device Access Console. Needs his Google login. As of 11 Dec 09:40 the temperature sensor was still updating, so not urgent, but realtime updates can stop without warning.
