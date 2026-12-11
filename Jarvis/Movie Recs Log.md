@@ -171,3 +171,18 @@ Rob: he's seen all three in-Plex picks despite Plex marking them unwatched. **Le
 Extra round offered (all confirmed absent from library, none in prior drops): Spaceballs (1987), Paul (2011), Attack the Block (2011), Looper (2012), Sicario (2015), In Bruges (2008), The Menu (2022), Oldboy (2003), Coherence (2013), Talk to Me (2022).
 
 Rob 17:07: "all the twisty ones sound good". Looper, Oldboy (2003), The Menu, Coherence added to Radarr (HD-1080p, search on). Taste signal: twisty/mind-bending lane is landing, lean on it in future drops.
+
+## 2026-12-11
+
+Taste read: last week's Radarr picks are landing. Galaxy Quest watched 6 Dec, Knives Out shows viewCount 1 (lastViewedAt Jan 2025, so seen before). Looper, Oldboy, The Menu, Coherence all arrived 4 Dec, none played yet. Don't Worry Darling 4 Dec (reality-is-fake twist). Hobbit binge: An Unexpected Journey 8 Dec, Desolation of Smaug 10 Dec 02:02, Battle of the Five Armies at ~72 min. Planet of the Apes (2001) 9 Dec. Rivals binge on TV 3-5 Dec. Library 809 titles, 241 watched. Weighted towards not-in-library per the 4 Dec caveat.
+
+In Plex (verified viewCount/viewOffset null, pitched as "if you somehow haven't"):
+- Predestination (2014) - Spierig brothers time-loop twister, the natural chaser for the Looper/Coherence haul. After hours.
+- Rise of the Planet of the Apes (2011) - off the back of the Burton Apes on Tuesday; Dawn (9.1/8.8), War and Kingdom all sit behind it. Family sofa, PG-13.
+
+Not in Plex (offered for Radarr, all confirmed absent):
+- Stardust (2007) - Vaughn/Gaiman fairy-tale adventure, the Hobbit-binge follow-on that is funny rather than earnest. Family sofa.
+- Gone Girl (2014) - Fincher, the twist-thriller lane, banked since 27 Nov.
+- The Invisible Guest (2016) - Spanish locked-room twister (Contratiempo), Fracture/Primal Fear energy. Subtitled, after hours.
+
+Notes: D&D: Honor Among Thieves is in the library and watched (May 2023), so not a pick. LOTR Two Towers / Return of the King show unwatched with Fellowship watched; almost certainly seen, skipped per the undercount lesson. Still banked: Triangle (2009, absent, Coherence lane), Nightcrawler, Memento, Tenet, The Game (1997), Cube, Guardians Vol. 2/3, Labyrinth.
