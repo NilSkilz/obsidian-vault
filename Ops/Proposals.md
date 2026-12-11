@@ -15,12 +15,13 @@ Format per entry:
 **Risk:** what could go wrong / why I didn't just do it
 ```
 
-## Proxmox host reboot pending, kernel update (first raised 2026-11-29, still open 2026-12-08)
-**Problem:** host kernel updates are applied but not loaded; `/var/run/reboot-required` is set.
+## Proxmox host reboot pending, kernel update (first raised 2026-11-29, still open 2026-12-11)
+**Problem:** host kernel updates are applied but not loaded; `/var/run/reboot-required` is set. As of 11 Dec the host still runs 7.0.14-29 while -32 and -33 are installed, so it is now three kernel bumps behind (merged the duplicate 09 Dec entry into this one).
 **Option:** Rob picks a quiet window with someone able to reach the console, then reboot. Everything, me included, is down for a few minutes.
 **Risk:** the CMOS battery is dead. I have only seen it stop at F1 after a power cut, but I can't promise a soft reboot won't. Not doing it unattended.
 
 ## Backup disk (/data) at 90% (first raised 2026-12-07)
+**Update 11 Dec:** `features`/`features_ha`/`uvcache` are gone; `.scratch` is now 31G (25G of it `negative_datasets`), /data at 87%. Remaining ask is just `negative_datasets`.
 **Problem:** 43G free on 8 Dec (92% before an early container trim). Weekly backup sets are about 52G, four kept. `/data/memory/.scratch` is 55G of wake-word training data. The "Hey Artoo" v3 train finished 6 Dec 16:49, so nothing is using it now.
 **Option:** delete `.scratch/negative_datasets`, `features`, `features_ha` and `uvcache` (about 50G), and put future training scratch outside the vault.
 **Risk:** irreversible, and another retrain would mean downloading and regenerating it all. Needs Rob's OK. (Excluding VM 130 from backups, suggested earlier, would save only a few MB, so I've dropped it.)
@@ -29,8 +30,3 @@ Format per entry:
 **Problem:** docker-updates.sh flagged CT 111 as pinned one release behind.
 **Option:** check the release notes for migrations, bump the tag in `/opt/plausible-ce/compose.yml`, then compose pull and up.
 **Risk:** a migration could break analytics, so not doing it from a heartbeat.
-
-## 2026-12-09: Proxmox host reboot pending (kernel update)
-**Problem:** updates.sh upgraded the host kernel; a reboot is needed to load it.
-**Option:** Rob picks a quiet moment, reboots the host (remember the dead CMOS battery means pressing F1 if it stops at boot), then check all CTs/VMs come back.
-**Risk:** every service, including me, goes down for a few minutes; HAOS needs to come back cleanly.
