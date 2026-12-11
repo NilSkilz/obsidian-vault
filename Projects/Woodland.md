@@ -62,6 +62,34 @@ Just over 2.5 acres near Holsworthy, part woodland, part meadow. Bought via wood
 - If wheels, tyres and hitch still work: tow it out and hand it to a caravan scrapper (several do touring + static, collection on quote; free collection is not guaranteed for caravans).
 - If it can't come out whole: break it up in place. Aluminium skin and the steel chassis have scrap value, timber frame burns, plastics/fibreglass/upholstery go to the tip. Old units can occasionally contain asbestos boards, so look before cutting.
 
+## Ideas for actually using it (11 Dec, Rob: "glad we have it but it's not doing anything")
+
+Rob's framing: about an acre of meadow + an acre of woodland, visited rarely; summer play is good but neighbours make privacy unreliable. Bees were his idea. The filter: either it **runs without us** or it **gives a reason to go**.
+
+**Runs without us**
+- **Bees: host, don't keep.** Own hives need checks every 7-10 days in swarm season (May-Jul), which an occasional visitor can't do. Offer the meadow to a local beekeeper (Holsworthy/Bude beekeeping association); they manage, we get jars.
+- **Mushroom logs:** shiitake/oyster dowels in fresh-cut hardwood (fell in winter, inoculate Feb-Apr), stack in shade, fruit for years with no care. Wood is on site already.
+- **Orchard/nut trees in the meadow:** bare-root planting season is Nov-Mar, i.e. now. Heritage apples, cobnuts. Needs guards (deer/rabbit), then mostly leave alone.
+- **Willow screen on the neighbour sides:** living willow grows ~2m a year from cuttings pushed into the ground in winter. Fixes the privacy problem in 2-3 seasons and doubles as coppice for weaving/hurdles.
+- **Meadow: let someone else manage it.** A farmer's hay cut or a few conservation-grazing sheep keeps it a meadow for free; yellow rattle seeding pushes it toward wildflowers.
+- **4G trail cam(s):** wildlife, a security eye on the caravan, and (the real win) tells us whether neighbours are about before we drive over. Point at our own land only.
+- Bat/owl boxes, a wildlife pond.
+
+**Reasons to go**
+- **Wood-fired sauna** (trailer-mounted keeps it a movable chattel, cleaner on the planning line) or a wood-fired hot tub. Turns a cold-month visit into an event.
+- **Charcoal burn:** ring kiln or retort, a day's craft and a year of BBQ charcoal/biochar.
+- **Green woodworking:** pole lathe, shave horse, spoon carving. Fits Rob's make-something itch.
+- **Aimee's forest school:** she's run one; the site is basically made for it. Her call.
+- **Kids:** camping/bushcraft weekends, den building, an airsoft day with mates.
+- **Dark-sky nights**, astrophotography.
+- **Rope/photo:** a screened clearing deep in the trees + one inspected sound oak as the suspension point; the willow screen is what makes it dependable.
+
+**Earning (with a catch)**
+- Camping pitches on Hipcamp/Pitchup under the 60-day tent rule (notify council, provide a loo). Covers costs, but it invites strangers and online listings, which is exactly the complaint risk the quiet-cabin plan depends on avoiding. Probably pick one or the other.
+- Seasoned firewood from thinning (felling licence needed above 5m3 a quarter).
+
+**Jarvis's pick:** this winter, plant the willow screen + a few fruit trees and put up a 4G trail cam; next spring, mushroom logs and ask a beekeeper. The sauna is the big "reason to go" build once the dome question settles.
+
 ## Follow-ups
 
 - Check the title deeds for covenants.
