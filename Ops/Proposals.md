@@ -30,3 +30,9 @@ Format per entry:
 **Problem:** docker-updates.sh flagged CT 111 as pinned one release behind.
 **Option:** check the release notes for migrations, bump the tag in `/opt/plausible-ce/compose.yml`, then compose pull and up.
 **Risk:** a migration could break analytics, so not doing it from a heartbeat.
+
+## 2026-12-12: Proxmox host reboot pending (kernel update)
+- Problem: heartbeat updates applied a host kernel update; reboot needed. Not done unattended.
+- Option: Rob picks a quiet moment (reboot takes everything down, and dead CMOS battery means he must press F1, see host F1 note).
+- Risk: I stay dark until F1 is pressed.
+- Also: /data at 89% (206G, 228 dumps in /mnt/data1/backups/dump), close to the 90% line. Worth pruning old dumps.
