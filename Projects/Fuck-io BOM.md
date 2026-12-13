@@ -16,7 +16,7 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 |---|---|---|---|---|
 | ✅ | HBS57 driver + 57HBS36 3.6Nm closed-loop stepper, 3m motor and encoder leads | Amazon [B0HGRDYRM4](https://www.amazon.co.uk/dp/B0HGRDYRM4) | £76 | Ordered 9 Dec, due 14 to 15 Dec |
 | ✅ | ~50cm belt-driven linear stage (rail, carriage, belt, idler, endstop) | Have (2021 salvage) | £0 | Still needs the wiggle test and a belt pitch check |
-| ❓🛒 | Motor pulley, **20T GT2, bore to match the motor shaft** | [Ali: POWGE 20T GT2](https://www.aliexpress.com/item/32995102911.html) (pick 20T, bore, 6mm belt) | ~£1 | Measure the 57HBS36 shaft when it arrives (usually 8mm, sometimes 6.35mm). Only GT2 if the rail's belt is GT2 (2mm tooth-to-tooth) |
+| ✅ | Motor pulley, 20T GT2 | Rob already has one that fits the motor shaft (13 Dec) | £0 | Only check: the rail's belt is GT2 (2mm tooth-to-tooth) |
 | 🖨️ | NEMA23 motor mount plate for the rail | Ender | £0 | Only if the rail's existing mount is NEMA17-sized |
 | ❓ | MGN12H 500mm rail + carriage | Wishlist, ON HOLD | ~£20 | Only if the salvaged carriage fails the wiggle test |
 
@@ -93,12 +93,12 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 
 - **Spent:** £76 (motor kit)
 - **Still to buy:** about £60 with the JoyNano route, about £90 to £120 with a sealed brick.
-- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, Luer bulkhead, PU tube, ADS1115, ferrules, resistors, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £55 with links checked (Luer bulkhead is £9 not £3; pots dropped 9 Dec, terminal breakout dropped, the carrier PCB replaces it). JLC bare boards ~£5 to £10 on top, later.
+- **AliExpress basket so far:** buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, Luer bulkhead, PU tube, ADS1115, ferrules, resistors, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £55 with links checked (Luer bulkhead is £9 not £3; pots dropped 9 Dec, terminal breakout dropped, the carrier PCB replaces it). JLC bare boards ~£5 to £10 on top, later.
 - **Main components are now complete** (checked 9 Dec): motor/driver, PSU, ESP32 (HW-394 30-pin in hand, confirmed by photo 13 Dec), sensor, plug, rail, mounting. Everything left is small Ali bits or prints.
 
 ## Before you hit buy
 
-1. Measure the motor shaft (for the pulley bore) and the rail's belt pitch. Both can wait for the motor to arrive on 14 to 15 Dec, or order a pulley in both bores for an extra £2.
+1. ~~Motor shaft~~ not needed, Rob has a pulley that fits (13 Dec). Still check the rail's belt pitch is GT2. ESP32 pin pitch is 2.54mm; still need the row-to-row spacing for the carrier PCB.
 2. Make the PSU call: a sealed brick or a boxed JoyNano.
 3. Check the drawer for ferrules, resistors, caps and wire so you don't buy them twice.
 
