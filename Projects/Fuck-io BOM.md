@@ -2,6 +2,8 @@
 
 Started 9 Dec 2026. The one list for the whole build: machine, controller, plug. Rob is holding the AliExpress order until this is complete, so everything lands in one parcel. Part of [[Fuck-io]]; plug detail in [[Fuck-io Edge-o-Matic Build]].
 
+**Live tracker (13 Dec):** order status and what was actually paid now live on Tide, cracky.co.uk/projects → Fuck-io → parts & notes. This note stays the design reference.
+
 **Status key:** ✅ ordered/have · 🛒 to buy · ❓ check first · 🖨️ print
 
 Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them before you buy.
