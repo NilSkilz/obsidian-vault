@@ -37,6 +37,7 @@ Rob was trying to picture the whole thing (control box, E-stop, motor cables, ai
 - **New: hand pendant E-stop.** The box button is for whoever's in the room; the wearer can't reach a box on a post. A printed pendant with a second 22mm NC mushroom on a ~2m lead into the GX12 socket, **in series** with the box E-stop in the driver ENA loop. Unplugging the pendant opens the loop, so the machine can't run without it. **Check ENA polarity when the driver lands:** the loop must be wired so OPEN = disabled. Also feed the loop state to an ESP32 input so the firmware knows and the web UI shows it.
 - The wearer ends up holding two things: the pendant and the plug's squeeze bulb.
 - Model: `~/generated/fuckio/system/model_json.py` (build123d), scene `~/tools/house-render/fuckio.html`, panel drawing `fuckio-panels.html`. Blocks only, nothing measured.
+- **Level shifter: 74HCT245, DIP-20 socketed, ~£1.** Converts the ESP32's 3.3V STEP/DIR/ENA signals to 5V for the HBS57's opto-isolated inputs (which may miss steps at 3.3V) and for the PL9823 LED data line. 4 of its 8 channels used (STEP, DIR, ENA, LED data), 4 spare. HCT family treats 3.3V as a valid high; powered from 5V it outputs clean 5V. Wire DIR pin fixed A-to-B, OE tied to ground (always on). Cheap insurance, stays in the basket even if the driver might tolerate 3.3V unshifted.
 
 ## Motor deal check (2 Dec 2026)
 
