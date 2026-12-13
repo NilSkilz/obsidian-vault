@@ -97,6 +97,8 @@ Both loans are HSBC (DDs on the Starling joint). Unverified: whether the "field"
 - Todoist: field switch due Mon 26 Oct (p2), house switch due 2 Dec (p2).
 - **24 Oct, evening:** the HSBC app wouldn't let Rob do the field switch online (likely the bare-land/further-advance quirk above). He's calling HSBC instead; Todoist task renamed to "Call HSBC to lock the field mortgage switch before 5 Nov", reminder Mon 26 Oct 12:00. Worth checking if the house switch in Dec hits the same online block.
 
+- **Starling Connected Services renewal (13 Dec 2026):** Starling emailed that the "Rob Stokes (Personal Access)" connection needs renewing within 10 days or it stops sharing data — this is likely the link the nightly finance-sync personal-account feed depends on. Renew in the Starling app under Marketplace & Connected Apps before ~23 Dec, or the personal-account sync silently breaks.
+
 ## Needed from Rob
 
 - ~~Starling tokens (joint + personal, with savings-goal scope)~~ done 24 Sep, both verified

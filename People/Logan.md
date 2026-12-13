@@ -46,6 +46,7 @@
 - **Smaller Xmas ideas (7 Dec 2026, trend scan).** Xbox upgrades rather than more Xbox: custom Xbox Design Lab controller, thumbstick grips, dual controller charging dock, Game Pass months/gift card. Off-screen: Govee LED room lights, LEGO Technic/F1 set, mini table tennis table or roll-up dartboard, UNO Show 'em No Mercy. Stocking: "67" meme stuff (peak age for it), glow-in-the-dark bits, footbag.
 
 ## Activities & Interests
+- **Karting (12 Dec 2026):** Registered at St Eval Kart Circuit for a session; account set up, waiver for Rob to sign before anyone turns up.
 - **Development tracking:** Activities and interests evolving
 - **Calendar management:** Personal schedule coordination
 - **Family involvement:** Active participant in [[Haven]] family features
