@@ -20,12 +20,6 @@ Format per entry:
 **Option:** Rob picks a quiet window with someone able to reach the console, then reboot. Everything, me included, is down for a few minutes.
 **Risk:** the CMOS battery is dead. I have only seen it stop at F1 after a power cut, but I can't promise a soft reboot won't. Not doing it unattended.
 
-## Backup disk (/data) at 90% (first raised 2026-12-07)
-**Update 11 Dec:** `features`/`features_ha`/`uvcache` are gone; `.scratch` is now 31G (25G of it `negative_datasets`), /data at 87%. Remaining ask is just `negative_datasets`.
-**Problem:** 43G free on 8 Dec (92% before an early container trim). Weekly backup sets are about 52G, four kept. `/data/memory/.scratch` is 55G of wake-word training data. The "Hey Artoo" v3 train finished 6 Dec 16:49, so nothing is using it now.
-**Option:** delete `.scratch/negative_datasets`, `features`, `features_ha` and `uvcache` (about 50G), and put future training scratch outside the vault.
-**Risk:** irreversible, and another retrain would mean downloading and regenerating it all. Needs Rob's OK. (Excluding VM 130 from backups, suggested earlier, would save only a few MB, so I've dropped it.)
-
 ## Plausible v3.2.1 -> v3.2.2 (2026-12-07)
 **Problem:** docker-updates.sh flagged CT 111 as pinned one release behind.
 **Option:** check the release notes for migrations, bump the tag in `/opt/plausible-ce/compose.yml`, then compose pull and up.
