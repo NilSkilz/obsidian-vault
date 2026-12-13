@@ -36,3 +36,8 @@ Format per entry:
 - Option: Rob picks a quiet moment (reboot takes everything down, and dead CMOS battery means he must press F1, see host F1 note).
 - Risk: I stay dark until F1 is pressed.
 - Also: /data at 89% (206G, 228 dumps in /mnt/data1/backups/dump), close to the 90% line. Worth pruning old dumps.
+
+## 2026-12-13 Proxmox host reboot pending
+- Problem: kernel update applied, host wants a reboot.
+- Option: Rob picks a quiet window and reboots; host CMOS battery is dead so may need F1 at boot (see reference_host_f1_power_cut).
+- Risk: every guest, including me, goes down until it's back.
