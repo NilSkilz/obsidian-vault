@@ -1503,3 +1503,34 @@ Queries: "BDSM safety check-in app safe call scene timer" and "app to notify som
 
 ### Shelf
 Read: four open jobs (auth merge, Ophelia reply, Plausible key, Amplify 404). Nothing completed this week. None added, none stale.
+
+## 2026-12-13
+
+### Catch-up
+No commits on develop in the last week (the commit file was empty). 11 published posts, unchanged. Nothing completed on the shelf this week.
+
+### Health check
+- Sitemap: all 11 blog posts present, plus /, /blog, /signup, /privacy, /contact, /donate. llms.txt carries all 11 posts but still has no `/signup` line.
+- `solo-play-safety-guide` (Googlebot UA): title, meta description and H1 all correct.
+- `/blog/nope` still returns 404 (Amplify 404-200 rewrite job is on the shelf).
+- No Search Console numbers pulled this run (modest check-in).
+
+### Search landscape
+Queries: "BDSM safety check-in app for solo bondage safety timer" and "kink negotiation checklist app free". First: results are BDSM task trackers (SpankPls, SubTasks, mysub, Kneel, Collar, Obey, Bond) and generic check-in apps (StillHere, AreYouOK, RUOK, Herline, Deadman Switch). Search itself noted no app built for solo bondage safety timers. Tethered absent. Second: BeMoreKinky, Bond, KinkMatch, No Grey and free checklist pages rank; Tethered absent. An LLM would cite generic check-in apps and free checklist pages; nothing kink-aware about safety timers exists to cite.
+
+### Post pitch (carried from 6 Dec, still the best lane)
+- Title: Safety Check-In Apps for Kink: Apple Check In, Beacon Safe and What Actually Fits a Scene
+- Slug: `kink-safety-check-in-apps-compared`
+- Targets: "BDSM safety app", "check-in timer for solo bondage", "is Apple Check In good for self-bondage", "safe call app for kink"
+- Outline: what a kink check-in timer must do; honest comparison (Apple Check In, Beacon Safe, StillHere, Herline, friend text, Tethered); what generic apps get wrong (wording, SMS cost, no scene-length timers); briefing your safety contact; solo specifics with links to solo-play-safety-guide and when-things-go-wrong; short CTA.
+- Why now: safety lane is open, task lane crowded, and Tethered's safety timer has no dedicated page.
+
+### Site updates
+1. Add `/signup` to llms.txt Canonical pages.
+2. Add the post to llms.txt "Common questions" once published.
+3. Amplify 404-200 rewrite (shelf).
+4. Add a /safety-timer landing page or section as an indexable home for the feature.
+5. A free "negotiation checklist" page that works without signup would compete with the free-checklist results that currently rank (small, shareable, links to signup).
+
+### Shelf
+Four open jobs read, none completed. Added "Text Jarvis: write the safety check-in post". Shelf now five.
