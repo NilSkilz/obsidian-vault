@@ -64,7 +64,7 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 
 | Status | Part | Source | Cost | Notes |
 |---|---|---|---|---|
-| 🛒 | **XGZP6847A 0 to 40kPa analog breakout, x2** | [Ali: XGZP6847A](https://www.aliexpress.com/item/1005006297405668.html) (pick 0 to 40kPa) | ~£3.60 | Checked 9 Dec. Run it off 5V. One unit is 99p on the new-shopper deal, the spare is ~£2.60 |
+| ✅ | **XGZP6847A 0 to 40kPa analog breakout, x2** | [Ali: XGZP6847A](https://www.aliexpress.com/item/1005006297405668.html) (pick 0 to 40kPa) | ~£3.60 | Ordered 13 Dec. Run it off 5V. One unit is 99p on the new-shopper deal, the spare is ~£2.60 |
 | 🛒 | Resistors for the 2:1 divider (10k x2, 1/4W axial) + 0.1µF ceramic disc cap | Covered by the kits in section 3 | ~£1 | Brings the sensor's 4.5V max down to under 2.3V for GPIO 34 |
 | 🛒 | Silicone tube, **2 to 3mm bore** (sensor barb) | [Ali: silicone hose](https://www.aliexpress.com/item/1005008172886086.html) (pick 2mm ID) | ~£2 | Get 1m |
 | ❓🛒 | Barbed tee + reducer to match the plug's own hose | [Ali: barbed reducing tee](https://www.aliexpress.com/item/1005011650607418.html) (size after measuring) | ~£2 | Measure the plug's tube once you have it. It's often 4mm or more |
