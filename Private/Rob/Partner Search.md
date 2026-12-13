@@ -117,4 +117,4 @@ Met at the last Barebones night. Interested in a scene, but busy with uni work a
 
 ## 6 Dec 2026: updates
 - **Abi:** Rob has sent her his number to arrange something for the next Barebones. Aimee told the same day.
-- **Bristol girl (name TBC):** Rob has been messaging her; may come to something in the new year. Aimee told the same day.
+- **Kyrie (Bristol), FetLife `ForsakenDesire`:** Rob has been messaging her; may come to something in the new year. Aimee told the same day (6 Dec). First met in person at the 12 Dec event, where she was playing with her dom (see Rob Mood Log, 13 Dec). Messaging Rob on Fet on several days since (11 and 13 Dec at least). Name/handle confirmed by Rob 13 Dec.
