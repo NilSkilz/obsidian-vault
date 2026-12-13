@@ -124,3 +124,16 @@ Cut the plug's bulb hose, splice the tee in: plug on one leg, sensor port on ano
 - Manual deflate (the bulb valve) always within reach of the person wearing it, non-negotiable.
 - Firmware pressure ceiling set conservatively; the sensor is gauge-type so readings are relative to room pressure.
 - Same rule as the machine: network dropout = safe state, never "hold last command".
+
+## Docs map + plug plumbing (13 Dec 2026)
+
+Rob couldn't find usable docs. Honest state: there are no good prose docs, the code is the documentation. What actually exists (checked live 13 Dec):
+
+- **EOM firmware** `github.com/MausTec/edge-o-matic-3000` (still active, last push 1 Dec 2026, now ESP-IDF, MIT). README just points to maustec.io/eom. The algorithm lives in `src/orgasm_control.c` + `src/orgasm_detection.c` (moved since the v0.4.0 `OrgasmControl.cpp` note above). `doc/` has the User Guide PDF/DOCX plus `WebSocket.md` and `Serial.md`. maustec.io/eom loads; support.maustec.io returns 403 to bots.
+- **Original nogasm** `github.com/nogasm/nogasm` (2019, dormant): 5-page `user_guide/Nogasm User Guide.pdf`, `pcb/` schematic, `vibrator/`. The clearest *concept* doc.
+- **protogasm** `github.com/night-howler/protogasm`: nogasm on Arduino Uno + perfboard, through-hole only, has `pcb/assembly_notes.md`. Best hand-holding *build* guide.
+- **nogasm-link** `github.com/sgrljess/nogasm-link` (2025): **closest match to our architecture.** ESP32, pressure sensor on GPIO 34, web UI over WebSocket (`/ws`), arousal + clench detection with config pages, drives Lovense over local BLE (no app/cloud). PlatformIO + a built webapp in SPIFFS. Uses MPX5700GP. Best reference for the firmware structure and for the Love Spouse/Lovense wand idea.
+- **Blugasm** `github.com/saawsm/Blugasm`: battery ESP32 nogasm with BLE toys + optional SpO2/GSR sensors.
+- **NogasmChart** `github.com/blackspherefollower/NogasmChart`: session recorder (useful for tuning against real recordings).
+
+**Plug plumbing, confirmed approach:** no special plug exists, buy a normal inflatable plug with squeeze bulb and cut the hose. Tee goes **between the bulb's valve block and the plug** (plug side of the release valve), otherwise the sensor reads the bulb, not the plug. Check the plug hose ID before buying the tee: plug hoses are usually ~4-6mm, the XGZP6847 port wants ~2-3mm, so a reducing barbed tee or a short adapter tube. Solid-body plugs flex less and give a cleaner signal than thin balloon-style ones. Sealed system = it holds pressure; test for slow leaks before trusting readings.
