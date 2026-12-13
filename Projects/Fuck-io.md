@@ -24,6 +24,20 @@ The plug (headless Edge-o-Matic, see [[Fuck-io Edge-o-Matic Build]]) is Phase 2;
 
 Given the 2021 stall history and that this thing will be remote-driven (a silent stall mid-session is exactly what closed loop prevents), the OSSM-standard **closed-loop integrated servo (iHSV57 / 57AIM30 class, £90-130 with a 36V PSU)** is the right buy. Budget fallback: NEMA 23 3Nm + DM542 digital driver + 36V 10A PSU, ~£60-80 all in, but it can still stall. Firmware base is now settled (custom + StrokeEngine, see Decisions), and StrokeEngine drives either motor via step/dir, so the servo choice is purely about stall immunity, not firmware compatibility.
 
+## Whole-system layout (13 Dec 2026)
+
+Rob was trying to picture the whole thing (control box, E-stop, motor cables, air pipe; materials 3D print, 3mm ply or acrylic). Mock-up:
+
+![[Fuck-io - system layout.png]]
+![[Fuck-io - control box panels.png]]
+
+- **Machine** on the 33.7 post (U-bolt plate, see [[Scaffold Rig]]). **Control box hung on the same post below it** on a printed bracket, so it's off the floor (away from spills and lube) and the 3m motor and encoder leads run up the post with the spare coiled.
+- **Box ~250 x 210 x 85mm.** Inside: JoyNano at the back, HBS57 driver and carrier PCB in front. **Shell is 3mm ply, finger-jointed, cut on the M1**, because the JoyNano is 215mm long and the box won't print in one piece on the Ender's 220 bed. Front and rear panels are 3mm black acrylic, engraved. Printed parts: post bracket, standoffs, light pipes, cable clips, pendant shell, a cover over the PSU mains terminals.
+- **Front (bed side):** lit E-stop, 4 LEDs (PWR hardwired, ARMED/RUN/LINK on PL9823), GX12 pendant socket, Luer air bulkhead. **Rear (post side):** IEC inlet with fuse and switch, PG9 glands for motor and encoder, optional USB-C extension.
+- **New: hand pendant E-stop.** The box button is for whoever's in the room; the wearer can't reach a box on a post. A printed pendant with a second 22mm NC mushroom on a ~2m lead into the GX12 socket, **in series** with the box E-stop in the driver ENA loop. Unplugging the pendant opens the loop, so the machine can't run without it. **Check ENA polarity when the driver lands:** the loop must be wired so OPEN = disabled. Also feed the loop state to an ESP32 input so the firmware knows and the web UI shows it.
+- The wearer ends up holding two things: the pendant and the plug's squeeze bulb.
+- Model: `~/generated/fuckio/system/model_json.py` (build123d), scene `~/tools/house-render/fuckio.html`, panel drawing `fuckio-panels.html`. Blocks only, nothing measured.
+
 ## Motor deal check (2 Dec 2026)
 
 Rob asked for deals on the Wishlist motor. Verified listings:
