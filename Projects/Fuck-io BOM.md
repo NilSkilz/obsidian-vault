@@ -24,13 +24,11 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 
 | Status | Part | Source | Cost | Notes |
 |---|---|---|---|---|
-| 🛒 | **48V PSU.** Pick: a sealed 48V 5A brick. Fallback: JoyNano 48V 10A | Brick: RS/Farnell. JoyNano: Amazon [B075ZTWZQJ](https://www.amazon.co.uk/dp/B075ZTWZQJ) | £50 to £80 / £29.99 | Decision still open (see the PSU section in [[Fuck-io]]). If you go JoyNano, add the three rows below it |
-| 🛒 | (JoyNano only) Fused IEC C14 inlet with switch | [Ali: C14 inlet, fuse + rocker](https://www.aliexpress.com/item/1005008691643071.html) | ~£2 | Covers the bare mains terminals |
-| 🛒 | (JoyNano only) Project box big enough for the PSU | [Ali search](https://www.aliexpress.com/w/wholesale-ABS-project-box-enclosure.html) (pick ≥230x130x60mm) | ~£5 | Or print one |
+| 🛒 | **48V 10A PSU, JoyNano open-frame** | Amazon [B075ZTWZQJ](https://www.amazon.co.uk/dp/B075ZTWZQJ) | £29.99 | **Decided 13 Dec:** Rob is building a custom enclosure, so the open-frame unit goes inside it and the sealed brick is dropped. Set the trim pot to 48V on the meter before the driver goes on. Earth to the PSU case and any metal panel |
+| 🛒 | Fused IEC C14 inlet with switch | [Ali: C14 inlet, fuse + rocker](https://www.aliexpress.com/item/1005008691643071.html) | ~£2 | In the enclosure wall; covers the bare mains terminals |
 | 🛒 | Bulk cap, 1000µF **63V or higher**, across the driver's power input | [Ali: 1000µF 63V](https://www.aliexpress.com/item/1005009279088553.html) | ~£2 for a pack | Soaks up back-EMF when the motor brakes hard |
 | 🛒 | **Buck converter 48V to 5V**, rated for **60V input or more** (XL7015 or LM2596**HV** module) | [Ali: XL7015 5-80V in](https://www.aliexpress.com/item/1005006459283191.html) | ~£2 | Powers the ESP32 and the sensor from the one PSU. A plain LM2596 tops out at 40V and will pop on 48V |
 | 🛒 | Inline fuse holder + 5A fuse, DC side | [Ali: 5x20 holder, wired](https://www.aliexpress.com/item/1005007846817140.html) + [5A fuses](https://www.aliexpress.com/w/wholesale-5x20-fuse-5A.html) | ~£2 | |
-| ❓🛒 | **Panel DC power socket** on the enclosure, so the brick unplugs | Match the brick's plug. [Ali: GX16-2](https://www.aliexpress.com/item/1005004891694780.html) or [Ali: XT60E-F panel](https://www.aliexpress.com/item/1005007231346365.html) | ~£3 | Decided 9 Dec. If the brick has a 4-pin DIN plug, buy the matching DIN panel socket (no cutting). Otherwise cut the plug and fit a GX16-2 or XT60 panel pair. **Not a 5.5mm barrel jack:** most are rated 3 to 5A, too marginal at 48V. Plug the DC in first, then switch on at the wall: hot-plugging 48V into the 1000µF cap sparks the contacts |
 | ❓ | IEC kettle lead (C13) for the brick | Drawer | £0 | Industrial bricks often ship without one |
 
 **How the power flows (decided 9 Dec):** one 48V supply, two branches. Nothing heavy goes through the ESP32 board.
@@ -39,7 +37,7 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 - **Common ground:** PSU V-, buck GND and ESP32 GND tie together, or STEP/DIR have no reference.
 - Don't power the ESP32 from USB and the buck at once. For flashing on the bench, unplug the 5V feed or use OTA.
 - No second supply needed. A separate one only buys isolation, and an optocoupled driver input already gives that.
-- **Sealed brick vs JoyNano makes no difference to this layout.** The brick just swaps in at "PSU". Brick-specific bits: its 48V comes out on a plug (often 4-pin DIN), so buy the matching panel socket or cut it off and land the wires on a terminal block where the 48V splits; keep the inline fuse anyway (the brick protects itself, the fuse protects your wiring); and the bulk cap matters more with a brick, since bricks are the ones that trip out on braking back-EMF.
+- ~~Sealed brick vs JoyNano~~ JoyNano inside the custom enclosure (13 Dec), so no panel DC socket and no hot-plug spark issue. Old note: The brick just swaps in at "PSU". Brick-specific bits: its 48V comes out on a plug (often 4-pin DIN), so buy the matching panel socket or cut it off and land the wires on a terminal block where the 48V splits; keep the inline fuse anyway (the brick protects itself, the fuse protects your wiring); and the bulk cap matters more with a brick, since bricks are the ones that trip out on braking back-EMF.
 
 ## 3. Controller and safety
 
@@ -92,14 +90,14 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 ## Running total
 
 - **Spent:** £76 (motor kit)
-- **Still to buy:** about £60 with the JoyNano route, about £90 to £120 with a sealed brick.
+- **Still to buy:** about £60 + the £30 JoyNano (PSU decided 13 Dec).
 - **AliExpress basket so far:** buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, Luer bulkhead, PU tube, ADS1115, ferrules, resistors, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £55 with links checked (Luer bulkhead is £9 not £3; pots dropped 9 Dec, terminal breakout dropped, the carrier PCB replaces it). JLC bare boards ~£5 to £10 on top, later.
 - **Main components are now complete** (checked 9 Dec): motor/driver, PSU, ESP32 (HW-394 30-pin in hand, confirmed by photo 13 Dec), sensor, plug, rail, mounting. Everything left is small Ali bits or prints.
 
 ## Before you hit buy
 
 1. ~~Motor shaft~~ not needed, Rob has a pulley that fits (13 Dec). Still check the rail's belt pitch is GT2. ESP32 pin pitch is 2.54mm; still need the row-to-row spacing for the carrier PCB.
-2. Make the PSU call: a sealed brick or a boxed JoyNano.
+2. ~~Make the PSU call~~ Done 13 Dec: JoyNano 48V 10A inside Rob's custom enclosure.
 3. Check the drawer for ferrules, resistors, caps and wire so you don't buy them twice.
 
 ## Custom PCB (Rob, 9 Dec): socketed carrier board, decided
