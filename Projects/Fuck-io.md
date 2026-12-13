@@ -92,7 +92,7 @@ Assumes the NEMA 23 is reused. Stalling fix = proper driver + 24-36V supply, so 
 | Driver: TB6600 (4A) | £12-18 | Cheap fix. Better: DM542 digital driver £25-35, quieter and smoother |
 | Alt: closed-loop upgrade (iHSV57 servo, the OSSM default) | £90-130 | Cannot stall, encoder feedback. Only if budget allows |
 | PSU 36V 10A (or 24V 15A) | £20-30 | The stalling fix. 12V is not enough for a 23 at speed |
-| ESP32 | ~£2.50 (to buy, corrected 13 Dec) | FuckIO / OSSM firmware both target it |
+| ESP32 | in hand: HW-394 30-pin WROOM-32 (photo 13 Dec) | FuckIO / OSSM firmware both target it |
 | Linear motion: 2040 extrusion rail + carriage + GT2 belt + pulleys + idler | £35-55 | OSSM-style belt drive. Alt: crank + con-rod off a flywheel, £15-25 in printed/laser parts, simpler but fixed stroke |
 | Frame/base: 2040/4040 extrusion + corner brackets, or 18mm ply sled | £25-45 | Replaces the tripod. Weight matters more than stiffness; add a sandbag pocket |
 | Vac-U-Lock adapter + double-ended rod | £10-15 | Standard toy mount |

@@ -45,7 +45,7 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 
 | Status | Part | Source | Cost | Notes |
 |---|---|---|---|---|
-| 🛒 | **ESP32 DevKitC (WROOM-32, 38-pin, USB-C, CH340C) x2** | [Ali: DevKitC-32 Type-C CH340C](https://www.aliexpress.com/item/1005008077502466.html) (8K+ sold, 4.9★; pick the bare board, Type-C, CH340C) | ~£5 for two | **Corrected 13 Dec: NOT in the drawer, Rob doesn't have one.** Plain WROOM-32, not 32U/S3/C3. Second board is the spare. Sensor must sit on an ADC1 pin (GPIO 34). Measure the row spacing before laying out the carrier PCB |
+| ✅ | **ESP32 DevKit HW-394 (WROOM-32, 30-pin, USB-C, CH340C)** | In hand (photo 13 Dec) | £0 | **Rob has one after all (13 Dec, photo).** 30-pin DOIT-style, plain WROOM-32, EN + BOOT. Fine for the build: sensor on GPIO 34 (ADC1), I2C 21/22 for the ADS1115, plenty left for STEP/DIR/ENA/ALM + LED data; avoid GPIO 12 (strap) and 2 (onboard LED). Spare optional, same HW-394 if so. Measure pin-row spacing before the carrier PCB |
 | 🛒 | **E-stop mushroom button, latching, NC** | [Ali: XB2-ES542 22mm (1NC)](https://www.aliexpress.com/item/1005002461045529.html) | ~£3 | Non-negotiable. Wire it to the driver's ENABLE input, not the ESP32 |
 | ❓🛒 | Level shifter for STEP/DIR/ENA (74HCT245 or a 4-channel module) | [Ali: SN74HCT245N DIP-20 x10](https://www.aliexpress.com/item/1005007118898020.html) + [turned-pin socket](https://www.aliexpress.com/w/wholesale-DIP-20-turned-pin-IC-socket.html) | ~£1 | The HBS57's inputs are opto-isolated and usually want 5V signals. The ESP32 puts out 3.3V, which may or may not trigger them reliably. Cheap insurance, so buy it |
 | ~~🛒~~ | ~~Second limit switch at the body end of the rail~~ | n/a | £0 | Dropped 9 Dec (Rob): the rail's mechanical end IS the depth hard stop. Setup positions the person so full rail extension is comfortable, so nothing (firmware bug, skipped tooth) can go deeper than that. The existing endstop at the motor end handles homing and stops the carriage hitting the motor. Rule that follows: max depth is always set at full extension, never a shallower saved stop, or the rail end stops protecting it |
@@ -93,8 +93,8 @@ Prices are what was checked on 9 Dec, or a rough guide marked "~". Check them be
 
 - **Spent:** £76 (motor kit)
 - **Still to buy:** about £60 with the JoyNano route, about £90 to £120 with a sealed brick.
-- **AliExpress basket so far:** ESP32 DevKitC x2 (~£5, added 13 Dec), pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, Luer bulkhead, PU tube, ADS1115, ferrules, resistors, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £55 with links checked (Luer bulkhead is £9 not £3; pots dropped 9 Dec, terminal breakout dropped, the carrier PCB replaces it). JLC bare boards ~£5 to £10 on top, later.
-- **Main components are now complete** (checked 9 Dec): motor/driver, PSU, ESP32 (still to buy, corrected 13 Dec), sensor, plug, rail, mounting. Everything left is small Ali bits or prints.
+- **AliExpress basket so far:** pulley, buck, caps, fuse holder, E-stop, level shifter, sensors x2, tube, tee/reducer, Luer bulkhead, PU tube, ADS1115, ferrules, resistors, glands, LEDs + light pipes, pluggable terminals, headers. Roughly £55 with links checked (Luer bulkhead is £9 not £3; pots dropped 9 Dec, terminal breakout dropped, the carrier PCB replaces it). JLC bare boards ~£5 to £10 on top, later.
+- **Main components are now complete** (checked 9 Dec): motor/driver, PSU, ESP32 (HW-394 30-pin in hand, confirmed by photo 13 Dec), sensor, plug, rail, mounting. Everything left is small Ali bits or prints.
 
 ## Before you hit buy
 

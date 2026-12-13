@@ -76,7 +76,7 @@ Decision: **buy the MPX5050GP + divider** for the real build; optionally grab an
 
 | # | Part | Est. | Notes |
 |---|---|---|---|
-| 1 | ESP32 DevKit (WROOM-32) | ~£2.50 (to buy, see BOM; not in the drawer, corrected 13 Dec) | `esp32dev` target |
+| 1 | ESP32 DevKit (WROOM-32) | in hand: HW-394 30-pin (photo 13 Dec) | `esp32dev` target |
 | 2 | Pressure sensor **MP3V5050GP** | ~£10-18, check Mouser/Farnell stock | First choice: 3V, ADC-direct. Alt: MPXV5050GP or MPXV5100GP (5V versions, need a 2:1 divider on Vout). Community also uses generic 5V analog car-pressure sensors |
 | 3 | Inflatable butt plug **with squeeze bulb** | £15-35 | The bulb is the pump AND the manual dump valve. Don't buy one without it |
 | 4 | Silicone tube (4mm ID) + tee fitting | ~£5 | Plug -> tee -> sensor port; bulb on the third leg |
