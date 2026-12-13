@@ -1,0 +1,10 @@
+(kicad_sch
+  (version 20231120)
+  (generator "eeschema")
+  (generator_version "8.0")
+  (uuid "4ddd2100-fa5a-4c3b-81a6-2dfe6c5a86c1")
+  (paper "A4")
+  (title_block (title "Fuck-io carrier board") (rev "0.1"))
+  (lib_symbols)
+  (sheet_instances (path "/" (page "1")))
+)
