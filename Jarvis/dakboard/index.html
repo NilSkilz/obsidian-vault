@@ -85,13 +85,55 @@
     font-size: 15px;
   }
   #empty .big { font-size: 26px; display: block; margin-bottom: 6px; color: var(--ok); }
+
+  /* ---- Festive mode (1 Dec to 6 Jan, or ?xmas=1 / ?xmas=0 to force) ---- */
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  #wrap { position: relative; z-index: 1; }
+  body.xmas { --ok: #2fbf71; --info: #e8c35a; }
+  body.xmas #dot { background: #e63946; box-shadow: 0 0 8px #e63946; animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle {
+    0%,100% { background:#e63946; box-shadow:0 0 8px #e63946; }
+    50%     { background:#2fbf71; box-shadow:0 0 8px #2fbf71; }
+  }
+  .xmascard {
+    position: relative; border-radius: 12px; margin-bottom: 9px; overflow: hidden;
+    padding: 12px 16px; background: rgba(120,10,20,0.28);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    display: flex; align-items: center; gap: 14px; animation: rise 0.4s ease both;
+  }
+  .xmascard::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: repeating-linear-gradient(90deg, #e63946 0 12px, #fff 12px 24px, #2fbf71 24px 36px, #fff 36px 48px);
+  }
+  .xmascard svg { flex: none; width: 38px; height: 46px; }
+  .xmascard .big { font-size: 22px; font-weight: 700; line-height: 1.15; }
+  .xmascard .sub { font-size: 13px; opacity: 0.85; margin-top: 2px; }
+
+  /* ---- Birthday countdowns (show from 30 days out) ---- */
+  .bdaycard {
+    position: relative; border-radius: 12px; margin-bottom: 9px; overflow: hidden;
+    padding: 10px 16px; background: rgba(60,20,90,0.28);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    display: flex; align-items: center; gap: 14px; animation: rise 0.4s ease both;
+  }
+  .bdaycard::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: linear-gradient(#ff6fb5, #ffd166, #60a5fa);
+  }
+  .bdaycard .ico { font-size: 30px; flex: none; width: 38px; text-align: center; }
+  .bdaycard .big { font-size: 19px; font-weight: 700; line-height: 1.2; }
+  .bdaycard .sub { font-size: 13px; opacity: 0.85; margin-top: 2px; }
+  .bdaycard.today { background: rgba(200,60,140,0.35); }
+  .bdaycard.today .ico { animation: bounce 1.2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100% { transform: none; } 50% { transform: translateY(-4px) rotate(-6deg); } }
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
 <div id="wrap">
   <div id="head">
     <span id="dot"></span>
-    <span>Jarvis</span>
+    <span id="name">Jarvis</span>
     <span id="stamp"></span>
   </div>
   <div id="list"></div>
@@ -101,6 +143,93 @@
   const listEl  = document.getElementById("list");
   const stampEl = document.getElementById("stamp");
 
+
+  // ---- Festive mode ----
+  const QS = new URLSearchParams(location.search);
+  function isXmas(){
+    const f = QS.get("xmas"); if (f === "1") return true; if (f === "0") return false;
+    const d = new Date(), m = d.getMonth(), day = d.getDate();
+    return (m === 11) || (m === 0 && day <= 6);
+  }
+  const TREE = '<svg viewBox="0 0 38 46"><polygon points="19,4 31,20 25,20 34,32 26,32 36,42 2,42 12,32 4,32 13,20 7,20" fill="#2fbf71"/>'
+    + '<rect x="16" y="42" width="6" height="4" fill="#8b5a2b"/>'
+    + '<polygon points="19,0 20.5,4 24,4 21.2,6.4 22.3,10 19,7.8 15.7,10 16.8,6.4 14,4 17.5,4" fill="#ffd166"/>'
+    + '<circle cx="15" cy="17" r="1.8" fill="#e63946"/><circle cx="23" cy="25" r="1.8" fill="#ffd166"/>'
+    + '<circle cx="12" cy="30" r="1.8" fill="#fff"/><circle cx="26" cy="36" r="1.8" fill="#e63946"/>'
+    + '<circle cx="17" cy="38" r="1.8" fill="#ffd166"/></svg>';
+  function xmasCard(){
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let xd = new Date(now.getFullYear(), 11, 25);
+    if (now.getMonth() === 0) xd = new Date(now.getFullYear() - 1, 11, 25);
+    const n = Math.round((xd - today) / 86400000);
+    let big, sub;
+    if (n > 1)       { big = n + " sleeps till Christmas"; sub = "Ho ho ho. Jarvis is on the nice list."; }
+    else if (n === 1){ big = "Christmas Eve!"; sub = "Carrot for Rudolph, mince pie for the big man."; }
+    else if (n === 0){ big = "Merry Christmas!"; sub = "From Jarvis, with love."; }
+    else             { big = "Happy holidays"; sub = "Leftover turkey season."; }
+    return '<div class="xmascard">' + TREE + '<div><div class="big">' + big + '</div><div class="sub">' + sub + '</div></div></div>';
+  }
+  const XMAS = isXmas();
+
+  // ---- Birthday countdowns ----
+  // month is 1-12; year is optional (adds the age they're turning)
+  const BIRTHDAYS = [
+    { name: "Rob",    month: 12, day: 14 },
+    { name: "Dexter", month: 12, day: 24, year: 2010 },
+    { name: "Aimee",  month: 10, day: 11 },
+    { name: "Logan",  month: 5,  day: 1,  year: 2013 },
+  ];
+  const BDAY_WINDOW = 30;
+  function ordinal(n){ const s = ["th","st","nd","rd"], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); }
+  function bdayCards(){
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const out = [];
+    for (const b of BIRTHDAYS){
+      let d = new Date(today.getFullYear(), b.month - 1, b.day);
+      if (d < today) d = new Date(today.getFullYear() + 1, b.month - 1, b.day);
+      const n = Math.round((d - today) / 86400000);
+      if (n > BDAY_WINDOW) continue;
+      const age = b.year ? d.getFullYear() - b.year : null;
+      const nm = esc(b.name);
+      let big, sub, cls = "bdaycard";
+      if (n === 0){
+        cls += " today"; big = "Happy birthday " + nm + "!";
+        sub = age ? ordinal(age) + " birthday. Cake is mandatory." : "Cake is mandatory.";
+      } else {
+        big = n === 1 ? nm + "'s birthday is tomorrow!" : n + " sleeps till " + nm + "'s birthday";
+        sub = age ? "Turning " + age + "." : "Cards and cake at the ready.";
+        if (b.month === 12 && b.day === 24) sub += " On Christmas Eve, no less.";
+      }
+      out.push({ n, html: '<div class="' + cls + '"><div class="ico">' + (n === 0 ? "&#127881;" : "&#127874;")
+        + '</div><div><div class="big">' + big + '</div><div class="sub">' + sub + '</div></div></div>' });
+    }
+    return out.sort((a, b) => a.n - b.n).map(x => x.html).join("");
+  }
+  if (XMAS){ document.body.classList.add("xmas"); document.getElementById("name").textContent = "Jarvis · Season's greetings"; }
+
+  // light snowfall, kept cheap for the Pi
+  (function(){
+    if (!XMAS) return;
+    const c = document.getElementById("snow"), ctx = c.getContext("2d");
+    let W, H, flakes = [];
+    function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+    size(); addEventListener("resize", size);
+    const N = Math.min(45, Math.round(W * H / 9000) + 12);
+    for (let i = 0; i < N; i++) flakes.push({x:Math.random()*W, y:Math.random()*H, r:1+Math.random()*2.4, v:0.25+Math.random()*0.6, p:Math.random()*6.28});
+    function tick(){
+      ctx.clearRect(0,0,W,H); ctx.fillStyle = "rgba(255,255,255,0.85)"; ctx.beginPath();
+      for (const f of flakes){
+        f.y += f.v; f.p += 0.01; f.x += Math.sin(f.p) * 0.3;
+        if (f.y > H + 4){ f.y = -4; f.x = Math.random()*W; }
+        ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.283);
+      }
+      ctx.fill(); requestAnimationFrame(tick);
+    }
+    tick();
+  })();
+
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c => (
     {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
@@ -109,11 +238,12 @@
     stampEl.textContent = data && data.updated
       ? new Date(data.updated).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})
       : "";
+    const top = (XMAS ? xmasCard() : "") + bdayCards();
     if (!alerts.length){
-      listEl.innerHTML = '<div id="empty"><span class="big">&#10003;</span>All clear</div>';
+      listEl.innerHTML = top || '<div id="empty"><span class="big">&#10003;</span>All clear</div>';
       return;
     }
-    listEl.innerHTML = alerts.map(a => {
+    listEl.innerHTML = top + alerts.map(a => {
       const lvl = LEVELS.includes(a.level) ? a.level : "info";
       const time = a.time ? '<span class="time">'+esc(a.time)+'</span>' : "";
       const detail = a.detail ? '<div class="detail">'+esc(a.detail)+'</div>' : "";
@@ -122,7 +252,7 @@
     }).join("");
   }
 
-  const KEY = new URLSearchParams(location.search).get("k");
+  const KEY = QS.get("k");
   async function poll(){
     try {
       let url = "alerts.json?_=" + Date.now();
@@ -133,6 +263,8 @@
   }
   poll();
   setInterval(poll, 20000);
+  // reload just after midnight so the day counts roll over cleanly
+  (function(){ const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 30); setTimeout(() => location.reload(), t - n); })();
 </script>
 </body>
 </html>
