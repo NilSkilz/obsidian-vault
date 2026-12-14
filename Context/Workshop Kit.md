@@ -12,6 +12,7 @@ Check here **before** recommending a build, a material, or a part size.
 
 ## Laser / cutting
 
+- **First-use procedure (software, loading, focus, test arrays): [[xTool M1 Getting Started]].** Use xTool Studio, XCS is legacy.
 - **xTool M1 10W diode, enclosed.** Bought in the GM Crafts Black Friday deal, a Christmas 2026 present. It has **both** a laser and a **drag blade**, and the distinction matters constantly:
   - **Never laser PVC** (chlorine / hydrochloric acid gas: harms lungs, corrodes the machine's rails and electronics). Credit-card blanks and most key tags are PVC.
   - **Never laser ABS** (styrene and cyanide-family fumes). Same list.
