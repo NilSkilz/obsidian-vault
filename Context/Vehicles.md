@@ -13,7 +13,8 @@ The household's two cars, with MOT/tax renewal dates. Checked 2026-08-22 against
 
 ## Car 2 — Dacia Logan (family)
 - **Reg: WL66 BFK**
-- Red 2017 Dacia Logan MCV Laureate dCi
+- Red 2017 Dacia Logan MCV Laureate dCi (1.5 dCi 90, K9K diesel, Euro 6 with DPF)
+- **Engine oil: 5W-30 fully synthetic, Renault RN0720 approved** (low-SAPS, DPF safe). About 4.5 L with a filter change.
 - **MOT expires: 5 Feb 2027** (Todoist booking task 19 Jan 2027)
 - **Tax expires: 1 Jan 2027**
 
