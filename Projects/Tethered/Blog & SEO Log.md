@@ -1534,3 +1534,12 @@ Queries: "BDSM safety check-in app for solo bondage safety timer" and "kink nego
 
 ### Shelf
 Four open jobs read, none completed. Added "Text Jarvis: write the safety check-in post". Shelf now five.
+
+## 2026-12-14 (post drafted)
+
+Rob said "go" on the standing pitch. **"Safety Check-In Apps for Kink: Apple Check In, Beacon Safe and What Actually Fits a Scene"** written as `scripts/blog-posts/safety-check-in-apps-for-kink.md`, committed to local develop (`5029a10`, not pushed, per the Tethered workflow). Same commit closes the long-running `/signup` gap in llms.txt and adds the new post to the question map.
+
+- Angle: the five things a scene check-in needs (minutes not days, server-side, carries the briefing, discreet, easy). The briefing is the kink-specific gap: Apple sends location + battery, daily check-in apps send "missed check-in", neither says what the contact is walking into.
+- Honest about our weaknesses: no location sharing, no voice escalation, one contact, account needed, SMS is premium. Apple Check In explicitly recommended for first meets.
+- Competitor facts sourced 14 Dec: Apple Personal Safety guide (Limited/Full data, timer prompt, E2E), Beacon Safe App Store listing (daily/2-day/3-day cadence, server timer, voice-call escalation, Plus ~$19.99/mo). Tethered facts from TimerPage.tsx (1 to 1440 min, custom message, email free, SMS premium 5/mo, failed check-in warning).
+- **To go live:** Rob pushes develop, merges to main, then runs `seed-blog-posts.ts production` (AWS creds). The build regenerates sitemap/llms.txt post links from the live posts.
