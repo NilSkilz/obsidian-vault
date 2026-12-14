@@ -192,3 +192,5 @@ Rob wants a wand vibe in the setup so edging works for vulvas too, positioned ha
 - Note: nogasm's original use case WAS a vibrator, so vibe + plug detection is the proven path; detection still needs the plug regardless.
 
 **PCB (13 Dec): KiCad 9, not EasyEDA.** Rob wants a decent 3D model at the end; KiCad's board STEP export goes straight into Fusion alongside the ply enclosure, and the text file formats let Jarvis generate parts. Project + custom `fuckio` library in [[Fuck-io PCB/README|Fuck-io PCB/]]. First part done: HW-394 30-pin DevKit symbol, footprints at 25.40mm and 22.86mm row spacing, block 3D model. Rob still to measure the real row spacing. Same evening: KiCad installed on CT 110 and the full first-draft schematic generated, ERC clean (see the PCB README for the pin map and the ENA polarity caveat).
+
+**Motor mount STL (14 Dec): not designed yet.** Rob wanted to start printing motor mounts the same day; blocked because the mount hasn't been modelled, pending Rob confirming which motor face it bolts to (NEMA23 iHSV57 vs the stepper kit's own face). Tell Jarvis the motor face and an STL can follow.

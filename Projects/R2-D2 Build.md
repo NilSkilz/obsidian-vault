@@ -2,6 +2,8 @@
 
 **Status (6 Dec 2026): ACTIVE, not dormant.** Re-subscribed to Mr Baddeley's Patreon, files recovered, current build target is MK4 EarlyBird (old STLs are legacy). Servo/electronics stall is resolved (see Servo lessons below). Artoo is live on the dome with wake word + droidspeak voice. See [[3D Print Queue]].
 
+**Assembly tip (14 Dec 2026):** glue printed body panels with superglue **gel**, not the runny kind, plus an activator spray for long seams; gel fills gaps on printed parts and gives time to line panels up, activator grabs the seam fast once aligned.
+
 Rob backed **Michael Baddeley (Mr Baddeley)** on Patreon for his printable full-size R2-D2 / astromech files.
 
 ## Where the files are (checked 2026-12-02)
