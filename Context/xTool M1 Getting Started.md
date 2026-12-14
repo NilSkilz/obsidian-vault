@@ -6,7 +6,7 @@ Rob's first-use crib sheet for the **base xTool M1 (10W diode + blade)**, writte
 
 - **Use xTool Studio, not XCS.** xTool now calls XCS legacy and no longer maintained. Studio supports the M1. (Win 10 64-bit / macOS 11+, 8GB RAM min.)
 - **Connect:** USB in, power on, Studio > **+ New Project** > **+ Select device** > pick the M1.
-- **Wi-Fi (optional):** device icon > **Device settings** > **Basic info** > Wi-Fi **Setting**, pick network, password, Next, Complete. Same network as the computer.
+- **Wi-Fi (optional):** device icon > **Device settings** > **Basic info** > Wi-Fi **Setting**, pick network, password, Next, Complete. Same network as the computer. **USB is needed once to set Wi-Fi up** (and again to change networks); after that the cable can go. M1 is **2.4GHz only**. Any machine with a USB-A port works for the one-off setup (e.g. the old iMac). ([Wi-Fi](https://support.xtool.com/article/2434), [M1 can't find device](https://support.xtool.com/article/864))
 - **Firmware:** Device settings > Basic info > **Check for updates**. Do this first.
 - While in Device settings, switch on **Flame alarm** (pauses and beeps if it sees flame) and **Buzzer reminders**.
 
