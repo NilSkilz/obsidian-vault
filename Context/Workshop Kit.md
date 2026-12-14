@@ -12,6 +12,7 @@ Check here **before** recommending a build, a material, or a part size.
 
 ## Laser / cutting
 
+- **M1 on the network (14 Dec 2026):** `192.168.1.77`, MAC `40:d9:5a:7b:fb:fc` (AMPAK Wi-Fi chip), DHCP-reserved and named "xTool M1" in UniFi. Answers `http://.77:8080/system?action=get_dev_name` with `xTool_M1`. 2.4GHz only and a weak radio: it wedged on the U6-Lite at -74 (associated but ARP-dead, ping failing) after being moved to the living room; `kick-sta` rejoined it on the U6 Pro at -73 and it answered at once. Same fix as the TVs: if Studio can't see it, kick it first.
 - **First-use procedure (software, loading, focus, test arrays): [[xTool M1 Getting Started]].** Use xTool Studio, XCS is legacy.
 - **xTool M1 10W diode, enclosed.** Bought in the GM Crafts Black Friday deal, a Christmas 2026 present. It has **both** a laser and a **drag blade**, and the distinction matters constantly:
   - **Never laser PVC** (chlorine / hydrochloric acid gas: harms lungs, corrodes the machine's rails and electronics). Credit-card blanks and most key tags are PVC.
