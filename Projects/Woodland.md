@@ -2,6 +2,10 @@
 
 Just over 2.5 acres near Holsworthy, part woodland, part meadow. Bought via woodlands.co.uk, completed 10 Dec 2021, £42k. Finance side lives in `Context/Household Money.md`. Aimee ran a forest school, so woodland stuff is genuinely her thing too.
 
+## Status: parked (Rob, 15 Dec 2026)
+
+"It ain't gonna happen any time soon." Shelter decision parked, not dropped. Front-runner when it reopens: **a log cabin over a caravan** (Garden Buildings Direct Fraya-type, upgraded to 44mm treated logs, EPDM roof, ground screws, roughly £3-3.5k est.). Fallback: aluminium-framed Bailey Orion 400-2. First job either way: **check the deeds for a no-buildings covenant.** Treat it as a summer place (shut down Oct, open at Easter). Detail in the sections below.
+
 ## Why we bought it (Rob, 15 Dec 2026)
 
 - Rob and Aimee had cleared about £200/month of credit card and loan debt and knew that money would just evaporate, so they "invested" it in the land instead.
