@@ -41,6 +41,7 @@ Read the relevant file at session start. Write durable new knowledge back to the
 | Topic | File |
 |---|---|
 | Working relationship | `Context/Jarvis Working Relationship.md` |
+| Humanizing Jarvis (curiosity/opinions/initiative plan, Rob's ask 15 Dec 2026, phase 1 not yet implemented) | `Jarvis/Being More Human - Plan.md` |
 | Rob's private context (ENM history, mood log, partner search, Mary) | `Private/Rob/` (never reaches Aimee's sessions) |
 | Work (Superdry) | `Context/Work Context.md` |
 | Home Assistant | `Context/Home Assistant.md` |
