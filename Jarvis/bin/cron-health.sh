@@ -33,6 +33,8 @@ docker updates|$STATE/jarvis-docker-updates.log|192
 recall index|$STATE/jarvis-recall-index.log|26
 night shift|$STATE/jarvis-night-shift.log|26
 quiet-hours dispatcher|$STATE/jarvis-quiet-jobs.log|26
+nightly journal|$STATE/jarvis-journal.log|50
+self-started messages|$STATE/jarvis-opener.log|30
 ev planner errors|$STATE/ev-planner/errors.log|0
 ev cost errors|$STATE/ev-cost/errors.log|0
 ev health errors|$STATE/ev-health/errors.log|0

@@ -2,6 +2,15 @@
 
 Just over 2.5 acres near Holsworthy, part woodland, part meadow. Bought via woodlands.co.uk, completed 10 Dec 2021, £42k. Finance side lives in `Context/Household Money.md`. Aimee ran a forest school, so woodland stuff is genuinely her thing too.
 
+## Why we bought it (Rob, 15 Dec 2026)
+
+- Rob and Aimee had cleared about £200/month of credit card and loan debt and knew that money would just evaporate, so they "invested" it in the land instead.
+- Aimee was doing forest school and loved the outdoors. The hope was overnights and cooking on the fire with the boys; the kids have cared less than hoped.
+- What gets in the way: it's a trek, it's overgrown, the caravan is rotting, nowhere to actually stay, and anything left on site gets swallowed by grass or rots.
+- What works: summer getaways, and Rob has done a few **remote work days from the caravan**: 4G router + Jackery 250 + a small solar panel ran the router, MacBook and evening lights for a full day. He'd love to do more of that.
+
+**Jarvis's read:** the family-overnight version needs the kids to want it; the work-day version only needs Rob, and it already works. That's the strongest "reason to go" on the list, and it argues for a dry, lockable shelter with a desk (the forestry-store route) ahead of anything bigger.
+
 ## Where it's at (10 Dec 2026)
 
 - Barely used. An old caravan is on site, now missing a window. Access is tough.

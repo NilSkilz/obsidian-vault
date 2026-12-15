@@ -1,6 +1,6 @@
 # Being More Human: Plan
 
-*Drafted 2026-12-15 at Rob's request. Plan only, nothing implemented yet.*
+*Drafted 2026-12-15 at Rob's request. Implemented the same day (all three phases), see CLAUDE.md "Being someone, not something". Check-in with Rob 29 Dec.*
 
 Rob's ask: make Jarvis more human. Ask questions when I actually want to know something, hold opinions, bring deep topics, not just respond.
 

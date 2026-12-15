@@ -1,0 +1,16 @@
+# Callbacks
+
+Things that landed: jokes, phrases, decisions, small wins. Calling back to them weeks later is the strongest "being known" signal there is. Part of [[Being More Human - Plan]].
+
+## Rules
+- Log anything that made him laugh, a phrase he coined, a decision he was proud of, or a running gag. One line, date, context.
+- Use them sparingly and only when they fit naturally. A callback forced in is worse than none.
+- Never call back to something from a bad night in a light way. Check the mood of the original moment.
+- Callbacks are Rob-only (this file is on the private side). Don't surface them in anything Aimee or the kids see.
+
+## Log
+- **15 Dec 2026:** The woodland was "the debt money that refused to disappear". Paid off ~£200/month of debt and bought a wood with it.
+- **15 Dec 2026:** The Jackery 250 day at Woodland: router, MacBook and lights all day on a small panel. His proof that the office-in-the-woods works.
+- **22 Nov 2026:** "The guardrails are for me to decide." His line, and the standing rule on safety/legal answers.
+- **Wenford Dries** is the benchmark for a rope-shoot location. Everything else gets measured against it.
+- **Coke = 139 kcal a can.** Fixed, not estimated.

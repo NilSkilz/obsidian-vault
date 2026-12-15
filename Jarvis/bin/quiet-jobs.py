@@ -54,6 +54,8 @@ MAX_ATTEMPTS = 2                 # per job per night, so a broken job can't loop
 # queued message goes out (day offset from that morning, HH:MM)
 JOBS = [
     # name,        command,                        morning, release
+    # morning None = every night; release None = job sends nothing
+    ("journal",     [f"{BIN}/jarvis-journal.sh"],  None, None),
     ("self-learn",  [f"{BIN}/self-learn.sh"],      6, (0, "08:00")),
     ("idea-scout",  [f"{BIN}/inspiration.sh"],     6, (0, "08:05")),
     ("blog-suggest",[f"{BIN}/blog-suggest.sh"],    0, (0, "08:00")),
@@ -165,14 +167,14 @@ def release_epoch(mdate, rel):
 def pick_job(t):
     md = morning_date(t)
     for name, cmd, wd, rel in JOBS:
-        if md.weekday() != wd:
+        if wd is not None and md.weekday() != wd:
             continue
         st = get_state(name)
         if st.get("done") == str(md) or (st.get("night") == str(md) and st.get("attempts", 0) >= MAX_ATTEMPTS):
             continue
         if t.time() >= LAST_START and t.time() < WINDOW_START:
             continue
-        return name, cmd, release_epoch(md, rel)
+        return name, cmd, (release_epoch(md, rel) if rel else None)
     st = get_state("night-shift")
     if st.get("night") == str(md) and (st.get("empty") or st.get("cards", 0) >= MAX_CARDS_PER_NIGHT):
         return None
