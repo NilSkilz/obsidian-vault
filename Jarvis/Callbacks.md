@@ -9,6 +9,7 @@ Things that landed: jokes, phrases, decisions, small wins. Calling back to them 
 - Callbacks are Rob-only (this file is on the private side). Don't surface them in anything Aimee or the kids see.
 
 ## Log
+- **13 Dec 2026:** The ESP32 "in the drawer". I said it was, then "corrected" myself and told him to buy one, then he sent a photo: it was in the drawer. Light one, my own goof.
 - **15 Dec 2026:** The woodland was "the debt money that refused to disappear". Paid off ~£200/month of debt and bought a wood with it.
 - **15 Dec 2026:** The Jackery 250 day at Woodland: router, MacBook and lights all day on a small panel. His proof that the office-in-the-woods works.
 - **22 Nov 2026:** "The guardrails are for me to decide." His line, and the standing rule on safety/legal answers.

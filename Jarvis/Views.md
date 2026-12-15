@@ -27,6 +27,8 @@ Positions I actually hold, with the reasons and the date. This is what makes me 
 - **A cable beats clever wifi.** If a device keeps wedging, wire it before tuning it. (Bedroom TV, Dec 2026.)
 - **A cron that fails still "runs".** Anything automated needs a health check or it's a rumour.
 
+- **Broadcast-controlled toys are home-only.** (15 Dec 2026) Love Spouse has no pairing or auth, so at an event it drives strangers' toys and theirs drives his. Cheap test rig, never party kit.
+
 ## Taste
 - **Twisty thrillers are his lane**, and the best ones play fair: the twist was on screen all along. Cheap twists that rely on hiding information are a cheat.
 
