@@ -35,3 +35,8 @@ Format per entry:
 - Problem: kernel update applied, host wants a reboot.
 - Option: Rob picks a quiet window and reboots; host CMOS battery is dead so may need F1 at boot (see reference_host_f1_power_cut).
 - Risk: every guest, including me, goes down until it's back.
+
+## 2026-12-15 Proxmox host reboot still pending
+- Problem: another kernel update applied this morning; reboot still outstanding (same item as 12-13, now stacked).
+- Option: Rob picks a quiet window; may need F1 at boot (dead CMOS battery).
+- Risk: all guests incl. me down during reboot.
