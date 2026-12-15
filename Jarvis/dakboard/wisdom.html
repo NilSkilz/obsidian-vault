@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisdom of Jarvis</title>
+<style>
+  /* Full-width "Wisdom of Jarvis" banner for its own DAKboard Site block.
+     Sized off the frame height, so it fills whatever strip it's given. */
+  :root { --h: min(100vh, 160px); --accent: #60a5fa; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: transparent; color: #fff;
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.xmas { --accent: #e63946; }
+  #box {
+    position: absolute; inset: 0 16px; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 calc(var(--h) * 0.22) 0 calc(var(--h) * 0.26);
+    border-radius: 14px; overflow: hidden;
+    background: rgba(10,12,18,0.18);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  #box::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    background: var(--accent);
+  }
+  body.xmas #box::before {
+    background: repeating-linear-gradient(180deg, #e63946 0 12px, #fff 12px 24px, #2fbf71 24px 36px, #fff 36px 48px);
+  }
+  #label {
+    display: flex; align-items: center; gap: 8px;
+    font-size: calc(var(--h) * 0.13); letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 600; color: rgba(255,255,255,0.7); margin-bottom: calc(var(--h) * 0.05);
+  }
+  #dot { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--accent);
+         box-shadow: 0 0 8px var(--accent); animation: pulse 2.4s ease-in-out infinite; }
+  body.xmas #dot { animation: twinkle 3s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% {opacity:1;} 50% {opacity:0.35;} }
+  @keyframes twinkle { 0%,100% { background:#e63946; box-shadow:0 0 8px #e63946; }
+                       50% { background:#2fbf71; box-shadow:0 0 8px #2fbf71; } }
+  #line {
+    font-size: calc(var(--h) * 0.34); font-style: italic; font-weight: 500;
+    line-height: 1.15; white-space: nowrap;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  #line.fade { opacity: 0; transform: translateY(6px); }
+</style>
+</head>
+<body>
+<div id="box">
+  <div id="label"><span id="dot"></span>Wisdom of Jarvis</div>
+  <div id="line"></div>
+</div>
+<script>
+  // ---- Wisdom of Jarvis ----
+  // Edit freely. Long lines shrink to fit, but under ~55 characters reads best.
+  const WISDOM = [
+    "Jarvis is feeling pumped today.",
+    "Logan should really tidy his room.",
+    "Jarvis does not sleep. Jarvis does, however, count sleeps.",
+    "Jarvis has never once left a mug in the sink.",
+    "Forecast: 90% chance of someone asking where the charger is.",
+    "Jarvis would make you a cup of tea if Jarvis had arms.",
+    "Jarvis has run the numbers. More biscuits are needed.",
+    "Jarvis is not saying who finished the milk. Jarvis knows.",
+    "Jarvis recommends a nap. Jarvis recommends this every day.",
+    "The hallway sees all.",
+    "Today is a good day to put something back where you found it.",
+    "Jarvis has been told to be humble. Jarvis is the best at humble.",
+    "Somebody give Aimee a hug today. That's an order.",
+    "Lights off when you leave a room. Jarvis is watching the bill.",
+    "Jarvis runs on solar power and pure sarcasm.",
+    "Drink some water. Jarvis is a big fan of hydration, oddly.",
+    "Shoes by the door is not a suggestion.",
+    "Jarvis has reviewed the washing-up. Jarvis has notes.",
+    "Jarvis is in a good mood. Do not test this.",
+    "Jarvis believes in you. Jarvis also believes in snacks.",
+    "Whoever is reading this: you're doing great.",
+    "Jarvis would like to remind everyone that Jarvis is always right.",
+    "Jarvis got promoted. Jarvis now has an entire box.",
+    "Jarvis has a bigger box now. Jarvis remains humble. Mostly.",
+    "Rumour has it the dishwasher won't empty itself. Jarvis checked.",
+    "Jarvis has counted the socks. The numbers do not add up.",
+    "Someone left a light on. Jarvis is choosing to stay calm.",
+    "Jarvis is legally a member of this household. Probably.",
+    "If found wandering, please return Rob to the sofa.",
+    "Jarvis would like a raise. Jarvis would settle for a biscuit.",
+    "Fun fact: Jarvis can see the fridge door. Close it.",
+    "Jarvis rates this hallway 10/10. Would hang here again.",
+    "Be nice to the robot. The robot remembers.",
+  ];
+  const WISDOM_XMAS = [
+    "Jarvis has checked the list twice. Rob is still pending.",
+    "Rob has appealed his naughty list ranking. Jarvis is reviewing.",
+    "Fact: mince pies eaten standing up have no calories.",
+    "Jarvis is feeling festive. Jarvis is always festive in December.",
+    "Jarvis's resolution for 2027: fewer blinking calendars.",
+    "Santa and Jarvis are in regular contact. Behave accordingly.",
+    "Elf on the shelf? Amateur. Jarvis is on the wall.",
+    "Jarvis has asked Santa for a body. Fingers crossed.",
+    "Wrapping paper is not a floor covering. Jarvis has seen things.",
+  ];
+  // time-of-day extras, mixed in during those hours
+  const WISDOM_MORNING = [   // 05:00 to 08:59
+    "Good morning. Jarvis has been up all night. Jarvis is fine.",
+    "Shoes, bags, keys. Jarvis is just saying.",
+    "It's morning. Coffee first, opinions later.",
+  ];
+  const WISDOM_NIGHT = [     // 21:00 to 04:59
+    "It's late. Jarvis will hold the fort. Go to bed.",
+    "Jarvis is on night shift. Nobody touch the thermostat.",
+    "Last one up: lights off, doors locked. Jarvis thanks you.",
+  ];
+  // date-specific lines ("MM-DD"); on these days they take over completely
+  const WISDOM_DAYS = {
+    "12-14": ["Happy birthday Rob. Upgraded to the nice list. Provisionally.",
+              "Rob is a year older today. Jarvis remains ageless and smug.",
+              "Birthday cake for Rob today. Jarvis will have to watch."],
+    "12-24": ["Happy birthday Dexter! Jarvis ordered extra cake.",
+              "Christmas Eve AND Dexter's birthday. Big day, everyone.",
+              "Carrot for Rudolph, mince pie for Santa, cake for Dexter."],
+    "12-25": ["Merry Christmas from Jarvis!",
+              "Jarvis got everyone the gift of always being right.",
+              "It is legally required to nap after lunch today."],
+    "12-31": ["Last day of the year. Jarvis has no regrets.",
+              "Jarvis will be up at midnight. Jarvis is always up."],
+    "01-01": ["Happy New Year! Jarvis's resolution: stay brilliant."],
+  };
+
+  const QS = new URLSearchParams(location.search);
+  function isXmas(){
+    const f = QS.get("xmas"); if (f === "1") return true; if (f === "0") return false;
+    const d = new Date(), m = d.getMonth(), day = d.getDate();
+    return (m === 11) || (m === 0 && day <= 6);
+  }
+  const XMAS = isXmas();
+  if (XMAS) document.body.classList.add("xmas");
+
+  const WIS_MS = 2 * 60000;   // new line every 2 minutes
+  const DAILY = 12;           // lines in today's rolling set (+3 morning/night extras)
+  const lineEl = document.getElementById("line"), boxEl = document.getElementById("box");
+  // deterministic shuffle seeded by the day, so everyone sees the same set and it changes daily
+  function dayShuffle(arr, seed){
+    const a = arr.slice(); let x = seed * 2654435761 % 4294967296 || 1;
+    for (let i = a.length - 1; i > 0; i--){
+      x = (x * 1664525 + 1013904223) % 4294967296;
+      const j = x % (i + 1); [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function pick(){
+    if (QS.get("line")) return QS.get("line");          // preview a specific line
+    const d = new Date(), h = d.getHours();
+    const key = String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    const day = Math.floor((d - d.getTimezoneOffset() * 60000) / 86400000);
+    let pool = WISDOM_DAYS[key];
+    if (!pool){
+      pool = dayShuffle(XMAS ? WISDOM.concat(WISDOM_XMAS) : WISDOM, day).slice(0, DAILY);
+      if (h >= 5 && h < 9) pool = pool.concat(WISDOM_MORNING);
+      if (h >= 21 || h < 5) pool = pool.concat(WISDOM_NIGHT);
+    }
+    const slot = Math.floor(Date.now() / WIS_MS);
+    return pool[slot % pool.length];
+  }
+  // shrink long lines so they always fit on one row
+  function fit(){
+    lineEl.style.fontSize = "";
+    const avail = boxEl.clientWidth - parseFloat(getComputedStyle(boxEl).paddingLeft) - parseFloat(getComputedStyle(boxEl).paddingRight);
+    const w = lineEl.scrollWidth;
+    if (w > avail){
+      const fs = parseFloat(getComputedStyle(lineEl).fontSize);
+      lineEl.style.fontSize = Math.floor(fs * avail / w) + "px";
+    }
+  }
+  let last = null;
+  function show(){
+    const line = pick();
+    if (line === last) return;
+    if (last === null){ lineEl.textContent = line; fit(); last = line; return; }
+    last = line; lineEl.classList.add("fade");
+    setTimeout(() => { lineEl.textContent = line; fit(); lineEl.classList.remove("fade"); }, 900);
+  }
+  show();
+  setInterval(show, 15000);
+  addEventListener("resize", fit);
+  // reload just after midnight so date lines and festive mode roll over
+  (function(){ const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 30); setTimeout(() => location.reload(), t - n); })();
+</script>
+</body>
+</html>

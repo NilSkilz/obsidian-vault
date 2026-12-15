@@ -134,14 +134,12 @@
   <div id="head">
     <span id="dot"></span>
     <span id="name">Jarvis</span>
-    <span id="stamp"></span>
   </div>
   <div id="list"></div>
 </div>
 <script>
   const LEVELS = ["ok","info","warn","alert"];
   const listEl  = document.getElementById("list");
-  const stampEl = document.getElementById("stamp");
 
 
   // ---- Festive mode ----
@@ -164,7 +162,7 @@
     if (now.getMonth() === 0) xd = new Date(now.getFullYear() - 1, 11, 25);
     const n = Math.round((xd - today) / 86400000);
     let big, sub;
-    if (n > 1)       { big = n + " sleeps till Christmas"; sub = "Ho ho ho. Jarvis is on the nice list."; }
+    if (n > 1)       { big = n + " sleeps till Christmas"; sub = "Ho ho ho. Jarvis is on the nice list. Rob is under review."; }
     else if (n === 1){ big = "Christmas Eve!"; sub = "Carrot for Rudolph, mince pie for the big man."; }
     else if (n === 0){ big = "Merry Christmas!"; sub = "From Jarvis, with love."; }
     else             { big = "Happy holidays"; sub = "Leftover turkey season."; }
@@ -207,7 +205,7 @@
     }
     return out.sort((a, b) => a.n - b.n).map(x => x.html).join("");
   }
-  if (XMAS){ document.body.classList.add("xmas"); document.getElementById("name").textContent = "Jarvis · Season's greetings"; }
+  if (XMAS){ document.body.classList.add("xmas"); }
 
   // light snowfall, kept cheap for the Pi
   (function(){
@@ -235,22 +233,23 @@
 
   function render(data){
     const alerts = (data && Array.isArray(data.alerts)) ? data.alerts : [];
-    stampEl.textContent = data && data.updated
-      ? new Date(data.updated).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})
-      : "";
     const top = (XMAS ? xmasCard() : "") + bdayCards();
     if (!alerts.length){
-      listEl.innerHTML = top || '<div id="empty"><span class="big">&#10003;</span>All clear</div>';
+      setList(top || '<div id="empty"><span class="big">&#10003;</span>All clear</div>');
       return;
     }
-    listEl.innerHTML = top + alerts.map(a => {
+    setList(top + alerts.map(a => {
       const lvl = LEVELS.includes(a.level) ? a.level : "info";
       const time = a.time ? '<span class="time">'+esc(a.time)+'</span>' : "";
       const detail = a.detail ? '<div class="detail">'+esc(a.detail)+'</div>' : "";
       return '<div class="card '+lvl+'"><div class="row"><span class="title">'
         + esc(a.title)+'</span>'+time+'</div>'+detail+'</div>';
-    }).join("");
+    }).join(""));
   }
+
+  // only touch the DOM when something actually changed, so cards don't re-animate every poll
+  let lastHTML = null;
+  function setList(html){ if (html !== lastHTML){ lastHTML = html; listEl.innerHTML = html; } }
 
   const KEY = QS.get("k");
   async function poll(){

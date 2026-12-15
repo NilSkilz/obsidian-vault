@@ -115,6 +115,7 @@ ROUTES = {
     "/": (os.path.join(SRC, "index.html"), "text/html; charset=utf-8"),
     "/index.html": (os.path.join(SRC, "index.html"), "text/html; charset=utf-8"),
     "/car": (os.path.join(SRC, "car.html"), "text/html; charset=utf-8"),
+    "/wisdom": (os.path.join(SRC, "wisdom.html"), "text/html; charset=utf-8"),
     "/alerts.json": (os.path.join(STATE, "alerts.json"), "application/json; charset=utf-8"),
 }
 
