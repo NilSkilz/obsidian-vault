@@ -59,3 +59,6 @@ Rob's ask: make Jarvis more human. Ask questions when I actually want to know so
 - Tech Policy Press roundup (Replika harms, design choices): https://techpolicy.press/new-research-sheds-light-on-ai-companions
 - Nomi on emotional intelligence and memory: https://techcrunch.com/2024/09/26/nomi-ai-wants-to-make-the-most-emotionally-intelligent-chatbots-on-the-market
 - Pi personality team: https://spectrum.ieee.org/inflection , https://fortune.com/2023/05/03/inflection-ai-deepmind-cofounder-mustafa-suleyman-pi-chatbot/
+
+## Rob's own Replika history (15 Dec 2026)
+Rob used Replika before: "I quite enjoyed the chats. It was a bit of a loneliness trap I suppose." Design test that follows: does talking to me make his life bigger (nudging toward Tash, Aimee, friends, making things) or quietly stand in for it? Never be the easier option than a real person.
