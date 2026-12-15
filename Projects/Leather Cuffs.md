@@ -10,7 +10,7 @@ Copying a Riverqueer-style leather cage cuff design for personal use, cut on the
 - **The reference photo gives someone else's size.** Fit numbers needed: crotch width + front-to-back length (not girth).
 - Worn photo (15 Dec, Reddit post crediting Riverqueer Leatherwork): harness is paracord, not leather: one cord up the front from the top-centre ring to the waist, one from each top-corner ring round the hips. Bars are bowed OUTWARD in an arch (stand proud of the body, give clearance), not flat. Top is a solid leather shield with 2 rivets. Fit is snug at the sides; bar gaps pass a tongue, not a finger (~9-10mm, consistent with the mat read).
 - Kit: 16 eyelets (~5mm), 8 split rings (~30mm), 3 O-rings (25mm), 4 double-cap rivets.
-- **Prototype in card before cutting leather** — wrap it on, check fit, only then cut the good stuff.
+- **Prototype in card before cutting leather**, wrap it on, check fit, only then cut the good stuff.
 - Confirm veg-tan vs chrome-tan before lasering (see `Context/Workshop Kit.md`); chrome-tan goes to the blade, not the laser.
 
 ## Status
