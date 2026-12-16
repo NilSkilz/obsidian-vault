@@ -121,3 +121,6 @@ Met at the last Barebones night. Interested in a scene, but busy with uni work a
 
 ## 14 Dec 2026: Abi
 - Last contact 8 Dec: she was mid uni hand-in week, said she'd get back to him; Rob said no pressure. Rob aims to take her to Barebones Sat 19 Dec; drafted a low-pressure check-in (how are you, still up for it, need a lift?).
+
+## 16 Dec 2026: Abi
+- Rob messaged her Monday morning (14 Dec) about Barebones Sat 19 Dec; no reply by Wed lunchtime. He's stressed by the wait and reading it as a bad sign. She'd said 8 Dec she was in uni hand-in week. Rob has other options for Saturday.
