@@ -94,3 +94,13 @@ No AV installed (no clamav/rkhunter), so this was a manual sweep:
 - No global npm packages; recent npx = marked, csstree-validator, npm. Benign.
 - Structural point: the leaked token was the iMac's, and this box never held a copy of it, so it could not have leaked from here.
 Verdict: clean, and not the source.
+
+### 16 Dec 11:50: hardening plan for the rebuild
+Rob asked how to make HM as secure as possible and where tokens should live. Shipped PR #21 (`feature/keychain-secrets`, not merged): keychain-first secrets (service `uk.co.cracky.harbourmaster`, accounts claude-token/telegram-token/dashboard-token/api-secret/jira-api-token), file fallback, doctor warns on plain files, `secretsBlocked()` on every Claude run (live-tested, canary Read refused). Plan agreed in chat, in priority order:
+1. Separate standard (non-admin) macOS user just for HM; Rob's own browsing, Chrome, Telegram Desktop, downloads stay in his account. Biggest single win: a stealer in Rob's account can't read another user's files without the admin password.
+2. Secrets in that user's keychain (PR #21), never plain files, never pasted into chats.
+3. Least privilege: GitHub fine-grained PAT scoped to the Superdry repos HM needs (contents + PRs, 90-day expiry), if the org allows fine-grained tokens; Atlassian scoped API token with expiry; Telegram bot token is low value.
+4. Agent can't see secrets (PR #21 seatbelt). Next step worth considering: Claude Code's Bash sandbox for the agent, so `cat` is blocked too, not just the Read tool.
+5. Network: dashboard stays off the internet (NPM host 26 disabled) or goes behind Cloudflare Access; ask API LAN-only to .11 already. LuLu outbound firewall + BlockBlock persistence alerts.
+6. FileVault on, auto updates on, no cracked apps, no "paste this into Terminal", no OpenClaw.
+7. Rotation: calendar the Claude setup-token (1 year) and PAT expiries.
