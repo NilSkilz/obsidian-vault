@@ -124,3 +124,4 @@ Met at the last Barebones night. Interested in a scene, but busy with uni work a
 
 ## 16 Dec 2026: Abi
 - Rob messaged her Monday morning (14 Dec) about Barebones Sat 19 Dec; no reply by Wed lunchtime. He's stressed by the wait and reading it as a bad sign. She'd said 8 Dec she was in uni hand-in week. Rob has other options for Saturday.
+- Plan agreed with Rob: if still no reply by Thursday evening (18 Dec), one light nudge, then make Saturday plans without her rather than sitting in limbo till Friday.
