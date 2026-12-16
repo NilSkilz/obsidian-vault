@@ -76,3 +76,4 @@ Jarvis sends context-free explain/research questions to Harbourmaster with `ask-
 - Do NOT re-run `claude setup-token` on the iMac until it's cleaned/wiped: a fresh token on an infected box just gets stolen again.
 - Rotate after cleanup: Claude token, gh (both accounts), Harbourmaster Telegram bot token (BotFather /revoke), dashboard token, API HMAC secret (mine is `~/.config/jarvis/harbourmaster-api.secret`).
 - GitHub check 16 Dec: no unexpected commits on harbourmaster, NilSkilz public events all mine.
+- 10:25 Wider revoke list sent to Rob beyond GitHub/Bitbucket: Telegram Desktop sessions, Slack/M365/Atlassian (via IT), claude.ai connectors (remove + re-add after wipe), AWS keys if `~/.aws` on the iMac, Apple ID devices, browser-saved passwords/cards, Discord/Steam/WhatsApp Web if used. CT 110 `authorized_keys` is empty, so no iMac key into my box. Offered to block the iMac (.41) at UniFi until it's wiped.
