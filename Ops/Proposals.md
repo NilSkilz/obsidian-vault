@@ -40,3 +40,8 @@ Format per entry:
 - Problem: another kernel update applied this morning; reboot still outstanding (same item as 12-13, now stacked).
 - Option: Rob picks a quiet window; may need F1 at boot (dead CMOS battery).
 - Risk: all guests incl. me down during reboot.
+
+## 2026-12-16 Proxmox host reboot still pending
+- Problem: another kernel update applied this morning; reboot outstanding (stacked on 12-13 and 12-15 items).
+- Option: Rob picks a quiet window; may need F1 at boot (dead CMOS battery).
+- Risk: all guests incl. me down during reboot.
