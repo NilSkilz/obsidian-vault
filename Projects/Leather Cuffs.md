@@ -16,3 +16,7 @@ Copying a Riverqueer-style leather cage cuff design for personal use, cut on the
 ## Status
 
 Waiting on crotch width + front-to-back length to regenerate the fitted SVG.
+
+- Rob is now hand-writing his own parametric OpenSCAD file for the panel (not the Python generator), overall **72 x 270mm**. Main tunables he actually adjusts: `fillet` (inside curve swoop), `shield_w`, `taper_h`, `strap_len`. See `Context/Workshop Kit.md` for the `offset()`-based fillet trick and the `tab_fillet` gotcha learned on this build.
+- Engraving Aimee's name on the shield (Lobster font). See `Context/Workshop Kit.md` for the two-colour cut/engrave SVG workflow this forced.
+- **Tab fold allowance is a guess** (the leather uses up a few mm wrapping round the O-ring): cut in card first and check the rivet holes still line up folded round a real O-ring; if not, add 2-3mm to `tab_len`.
