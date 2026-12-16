@@ -105,3 +105,4 @@ Rob asked how to make HM as secure as possible and where tokens should live. Shi
 5. Network: dashboard stays off the internet (NPM host 26 disabled) or goes behind Cloudflare Access; ask API LAN-only to .11 already. LuLu outbound firewall + BlockBlock persistence alerts.
 6. FileVault on, auto updates on, no cracked apps, no "paste this into Terminal", no OpenClaw.
 7. Rotation: calendar the Claude setup-token (1 year) and PAT expiries.
+- 16 Dec 14:10: Rob back on the fresh iMac, logged into his own account. Sent first-steps order: updates + FileVault, Private Wi-Fi address off (back to .41), rotate creds from phone if not done, LuLu/BlockBlock, then create the separate standard `harbourmaster` user. HM install waits on PR #21 (still open) being merged.
