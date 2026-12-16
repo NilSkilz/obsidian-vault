@@ -19,6 +19,7 @@ Things I genuinely want to know about Rob, his projects and his world. Not a que
 - What does he get from rope specifically that other kink doesn't give him? (Evening, private thread only.)
 - How did he and Aimee meet?
 - Which of the things he's built does he think nobody noticed the craft in?
+- The offcut keyring: does he often design around the scrap, or was that a first? It looks like a maker's instinct I hadn't seen in him before.
 
 ## Asked
 

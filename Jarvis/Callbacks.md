@@ -15,3 +15,5 @@ Things that landed: jokes, phrases, decisions, small wins. Calling back to them 
 - **22 Nov 2026:** "The guardrails are for me to decide." His line, and the standing rule on safety/legal answers.
 - **Wenford Dries** is the benchmark for a rope-shoot location. Everything else gets measured against it.
 - **Coke = 139 kcal a can.** Fixed, not estimated.
+- **16 Dec 2026:** "That name engraves into thin air." My confident verdict on his cage design. He'd meant it: the name goes on the offcut and the offcut becomes a keyring. He was a step ahead of me. Light.
+- **16 Dec 2026:** The connectors I blamed on the setup-token had been removed by him, from a revoke list I'd written. My goof, but it was on a bad day (security scare, mood 2), so never call this one back lightly.
