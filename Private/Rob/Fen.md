@@ -190,3 +190,6 @@ Read given 27 Nov: the play prospect is closed, by her, for self-protection, and
 
 ## 27 Nov, 09:05: wants her for a Dec Barebones scene
 Rob said Fen would be his #1 for a Barebones scene next month, thinks she "doesn't like me right now", wonders if Raven (her friend) told her he ghosted Raven; floated asking Fen on the night if nobody else is free. Steer: her own 23 Oct message already explains the coolness (temptation makes her sad), no Raven theory needed; a scene ask, especially an on-the-spot one at the venue, reopens exactly the door she closed. If she ever wants to play again, she says so. Line about Raven stays possible but unproven, don't act on it.
+
+## 17 Dec: Raf going back
+Rob shared a forum post from Fen: Raf (ex-guide dog, legally her friend's granddad's) is going back to the original owner, phased over weeks; she's gutted and angry, worried about his weight and the toddler. Steer: a short, no-reply-needed message about Raf and her, nothing about Rob or them. This is exactly the "her actual life" lane from 27 Nov.
