@@ -45,3 +45,8 @@ Format per entry:
 - Problem: another kernel update applied this morning; reboot outstanding (stacked on 12-13 and 12-15 items).
 - Option: Rob picks a quiet window; may need F1 at boot (dead CMOS battery).
 - Risk: all guests incl. me down during reboot.
+
+## 2026-12-17: Proxmox host reboot pending after updates
+- Problem: updates.sh upgraded the host (kernel) and flags a reboot needed.
+- Option: Rob reboots at a quiet time; all CTs/VMs go down briefly, including me.
+- Risk: Dead CMOS battery, so a bad boot may need F1 at the console. Not done unattended.
