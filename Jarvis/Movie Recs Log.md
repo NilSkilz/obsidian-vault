@@ -186,3 +186,19 @@ Not in Plex (offered for Radarr, all confirmed absent):
 - The Invisible Guest (2016) - Spanish locked-room twister (Contratiempo), Fracture/Primal Fear energy. Subtitled, after hours.
 
 Notes: D&D: Honor Among Thieves is in the library and watched (May 2023), so not a pick. LOTR Two Towers / Return of the King show unwatched with Fellowship watched; almost certainly seen, skipped per the undercount lesson. Still banked: Triangle (2009, absent, Coherence lane), Nightcrawler, Memento, Tenet, The Game (1997), Cube, Guardians Vol. 2/3, Labyrinth.
+
+## 2026-12-17
+
+Taste read: Apes and Tolkien binge. Rise, Dawn (twice) and Planet of the Apes (2001) this week, Fellowship and Two Towers, Hobbit trilogy 8-10 Dec, Galaxy Quest 6 Dec (Radarr pick landed). Return of the King is at 189 of 201 min and War for the Planet of the Apes is at 95 min, so neither is a clean pick. Looper, Oldboy, The Menu, Coherence not yet played. Christmas week is the angle: Die Hard and Elf already watched, Lethal Weapon is a Christmas franchise. Library 810 titles.
+
+In Plex (verified viewCount null, viewOffset null, pitched as "if you somehow haven't"):
+- Violent Night (2022) - Santa as a Die Hard-style action hero, after hours.
+- Home Alone (1990) - family sofa Christmas pick.
+
+Not in Plex (offered for Radarr, all confirmed absent):
+- Gremlins (1984) - Christmas horror-comedy, family sofa for a 15 and a 12 year old.
+- Triangle (2009) - time-loop mind-bender, Coherence/Looper lane, banked since 11 Dec.
+- Krampus (2015) - Christmas horror-comedy, after hours or sofa with the boys.
+- Rare Exports (2010) - Finnish deep cut, Santa as monster, subtitled.
+
+Notes: Still banked: Nightcrawler, Memento, Tenet, The Game, Cube, Guardians Vol. 2/3, Princess Bride, Dredd, Trollhunter.
