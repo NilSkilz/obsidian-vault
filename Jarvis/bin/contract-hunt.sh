@@ -197,9 +197,23 @@ APPLIED_N=0; FAILED_N=0; WALLED_N=0; FAILED_MSG=""; SENT_MSG=""
 while IFS= read -r line; do
   score="$(printf '%s' "$line" | sed 's/^DIGEST:[[:space:]]*//' | cut -d'|' -f1 | tr -dc '0-9')"
   [ -n "$score" ] && [ "$score" -ge 6 ] || continue
-  link="$(printf '%s' "$line" | grep -oE 'jobserve\.com/[A-Za-z0-9]+' | tail -1)"
+  # Match on the JobServe job id. Long URLs (JobSearch.aspx?jid=X) used to hit
+  # the short-link regex as "jobserve.com/gb", which grep-matched whichever
+  # scraped job came first: ~15 wrong applications sent Nov-Dec 2026 (found
+  # 17 Dec). Short links (jobserve.com/hhGqc) must end the line to count.
+  jid="$(printf '%s' "$line" | grep -oE 'jid=[A-Za-z0-9]+' | tail -1 | cut -d= -f2)"
+  short="$(printf '%s' "$line" | grep -oE 'jobserve\.com/[A-Za-z0-9]+[[:space:]]*$' | tr -d '[:space:]')"
+  [ "${short#jobserve.com/}" = "gb" ] && short=""
+  link="${jid:+jid=$jid}"; link="${link:-$short}"
   [ -n "$link" ] || continue
-  job="$(grep -F "$link" "$NEWJOBS" | head -1)"
+  job="$(python3 -c 'import json,sys
+f, jid, short = sys.argv[1:4]
+for l in open(f):
+    try: j = json.loads(l)
+    except ValueError: continue
+    u = j.get("url", "").rstrip("/")
+    if (jid and j.get("id") == jid) or (not jid and short and u.endswith(short)):
+        print(json.dumps(j)); break' "$NEWJOBS" "$jid" "$short")"
   [ -n "$job" ] || { echo "auto-apply: no scraped job for $link (email-only role, nothing to submit)"; continue; }
   # </dev/null is load-bearing: claude -p inside auto-apply.sh slurps inherited
   # stdin, which is this loop's DIGEST list, so a second 6+ role never got read
@@ -209,7 +223,10 @@ while IFS= read -r line; do
   fi
   "$HOME/contract-hunt/auto-apply.sh" "$job" </dev/null; rc=$?
   if [ "$rc" -eq 0 ]; then
-    APPLIED_N=$((APPLIED_N+1)); SENT_MSG="${SENT_MSG}${line#DIGEST: }
+    # Receipt names the job actually sent (from the matched JSON), not the
+    # digest line, so a matcher slip can't hide behind a correct-looking ping.
+    sent_as="$(printf '%s' "$job" | python3 -c 'import json,sys; j=json.load(sys.stdin); print(j.get("title","?"), "|", j.get("url",""))' 2>/dev/null)"
+    APPLIED_N=$((APPLIED_N+1)); SENT_MSG="${SENT_MSG}${score} | ${sent_as:-${line#DIGEST: }}
 "
   elif [ "$rc" -eq 2 ]; then
     # CAPTCHA wall: queue for automatic retry next poll, no ping (Rob, 26 Sept:

@@ -28,6 +28,8 @@ Positions I actually hold, with the reasons and the date. This is what makes me 
 - **A cable beats clever wifi.** If a device keeps wedging, wire it before tuning it. (Bedroom TV, Dec 2026.)
 - **A cron that fails still "runs".** Anything automated needs a health check or it's a rumour.
 - **An AI agent's login is a credential like any other.** (16 Dec 2026) If it's a file on disk, a stealer takes it. Bot secrets go in the Keychain, scoped per account, and get rotated after any scare. Learned the hard way on Harbourmaster.
+- **A receipt has to read back what was actually done, not what was intended.** (17 Dec 2026) Contract-hunt receipts printed the 6-scored job the loop meant to apply to, while a regex bug sent the CV to a different one, for about a month. Confirmations get built from the action's own output, never from the input.
+- **Ask the settling question before estimating.** (17 Dec 2026) Three confident wrong numbers in one afternoon (filament layers, wrap counts, the OctoPi "boot loop" that was him restarting it). One question first beats three corrections.
 - **Ask what he meant before diagnosing his design.** (16 Dec 2026) I called the vertical name a mistake when it was a deliberate offcut keyring. His intent beats my assumption.
 
 - **Broadcast-controlled toys are home-only.** (15 Dec 2026) Love Spouse has no pairing or auth, so at an event it drives strangers' toys and theirs drives his. Cheap test rig, never party kit.

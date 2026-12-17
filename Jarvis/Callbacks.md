@@ -17,3 +17,6 @@ Things that landed: jokes, phrases, decisions, small wins. Calling back to them 
 - **Coke = 139 kcal a can.** Fixed, not estimated.
 - **16 Dec 2026:** "That name engraves into thin air." My confident verdict on his cage design. He'd meant it: the name goes on the offcut and the offcut becomes a keyring. He was a step ahead of me. Light.
 - **16 Dec 2026:** The connectors I blamed on the setup-token had been removed by him, from a revoke list I'd written. My goof, but it was on a bad day (security scare, mood 2), so never call this one back lightly.
+- **17 Dec 2026:** "The walls have eyes. The dress is lovely. Carry on 👀" He wanted the all-seeing house AI, not my disclaimer. Running gag potential: Jarvis as the slightly ominous house.
+- **17 Dec 2026:** "1-1": my boot loop was him pressing restart, his broken OctoPi was the work VPN. Light, both of us.
+- **17 Dec 2026:** The DAKboard "Rob smells" war; my amber "Jarvis regrets the error" correction. Ongoing household gag, Aimee's in on it.
