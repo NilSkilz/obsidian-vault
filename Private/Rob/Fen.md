@@ -193,3 +193,4 @@ Rob said Fen would be his #1 for a Barebones scene next month, thinks she "doesn
 
 ## 17 Dec: Raf going back
 Rob shared a forum post from Fen: Raf (ex-guide dog, legally her friend's granddad's) is going back to the original owner, phased over weeks; she's gutted and angry, worried about his weight and the toddler. Steer: a short, no-reply-needed message about Raf and her, nothing about Rob or them. This is exactly the "her actual life" lane from 27 Nov.
+Update same afternoon: false alarm. Fen spoke to the friend by phone and Raf is staying with her; the friend just wants him every other weekend ("like a dad"). Happy ending. If Rob already sent the sympathy message, a light "so glad Raf's staying" is the natural follow-up, no more than that.
