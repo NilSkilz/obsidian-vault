@@ -125,3 +125,7 @@ Met at the last Barebones night. Interested in a scene, but busy with uni work a
 ## 16 Dec 2026: Abi
 - Rob messaged her Monday morning (14 Dec) about Barebones Sat 19 Dec; no reply by Wed lunchtime. He's stressed by the wait and reading it as a bad sign. She'd said 8 Dec she was in uni hand-in week. Rob has other options for Saturday.
 - Plan agreed with Rob: if still no reply by Thursday evening (18 Dec), one light nudge, then make Saturday plans without her rather than sitting in limbo till Friday.
+
+## Lauren (Liskeard), 18 Dec 2026
+
+Scene friend from the Vault days. Chatted heavily in June (keen, explicit, planned meets that never landed), then she went quiet from 29 Jun; brief cool exchange 5-6 Nov ("not looking ATM", had split from her Navy ex/Dom). She messaged out of the blue Fri 18 Dec 17:19, Rob drove to hers that evening (Aimee away for the weekend, kids home), back 23:24 and texted thanks. Her stated limits from June: nothing covering her face, no water in face, anal iffy, no caning. Rob shared the full WhatsApp export the same night saying "I dunno where to begin with this one". Sits against the 28 Oct line ("local people off the table, it upsets Aimee") and Aimee's 28 Aug ask for advance notice of sexual nights; whether Aimee knew is not yet known to me.
