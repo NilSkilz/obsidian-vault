@@ -50,3 +50,8 @@ Format per entry:
 - Problem: updates.sh upgraded the host (kernel) and flags a reboot needed.
 - Option: Rob reboots at a quiet time; all CTs/VMs go down briefly, including me.
 - Risk: Dead CMOS battery, so a bad boot may need F1 at the console. Not done unattended.
+
+## 2026-12-18: Proxmox host reboot pending (kernel update)
+- Problem: heartbeat updates applied a kernel update; host wants a reboot.
+- Option: Rob reboots at a convenient time. Dead CMOS battery means he must press F1 at the console afterwards, and everything (incl. me, HA) is dark until then. Not worth doing while he is away from the house.
+- Risk: low if deferred; running kernel stays old until then.
