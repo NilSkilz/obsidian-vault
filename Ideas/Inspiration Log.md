@@ -645,3 +645,38 @@ Themes this week: **software for ENM / polyamorous people** (last ran 22 Nov) an
 - Left out: three more family-organiser repos and a pile of ESPHome/Xiaomi mesh bridges with no new idea, and a Hacker News weekly where the top Show HN entries were all agent tooling we have already covered.
 
 **Meta this week:** a thin hunt, and the best finds share one move: **make the data live somewhere other than a server you run.** Wants & Won'ts keeps your answers in the link, the ALPSTUGA mod keeps IKEA's brain and only listens, HA-Pocket keeps the key on the device. The common thread is restraint about what you hold.
+
+## 2026-12-19
+
+Themes this week: **kink software nobody has heard of** (last ran 22 Nov) and **wildcard / agent setups** (agents last 06 Dec). Sources: authed GitHub search by creation date and keyword (buttplug, intiface, funscript, xtoys, estim, consent, esp32), README reads of every candidate. Web search for Hackaday and HN was useless again (undated aggregator pages), so GitHub did the work. Nothing below appears earlier in this log. Honest summary: a modest week. Five finds clear the bar, one carries a big caveat.
+
+### Kink software
+
+- **APxxPlug** (apxxplug, ISC, Android, created 14 Dec, 0 stars). A free replacement app for the XMoment AP81 Bluetooth plug, whose official app demands an account. It is a toy app, but the **remote-control design is the best I have read in this space**. Messages go over public MQTT brokers on two brokers at once, every message padded to fixed sizes and AES-256-GCM encrypted, with the key carried only in the link after the `#` (browsers never send that to a server). Optional password mode derives the key with PBKDF2 (600k rounds). Each controller gets its own ECDH key, commands carry sequence numbers against replay, the owner signs everything with a per-link ECDSA key, and the brokers store nothing. Safety is baked into the protocol: a controller who leaves or goes silent for 15 seconds has their output stopped, if the owner loses every server for 15 seconds remotely driven toys stop, a controller's STOP sets level to 0 and **only the owner can turn a toy off**, and "New link" kills the old one. https://github.com/apxxplug/apxxplug (protocol in docs/PROTOCOL.md)
+  - *We could riff on this by:* using the same shape for any Tethered live-session or partner-linking channel: zero-knowledge relay, key in the URL fragment, owner-only kill, silence means stop. It is the missing answer to "how does a remote partner share state without us ever holding it".
+
+- **ScriptCompiler MCP** (tognatale, created 14 Dec, 0 stars). A hosted public MCP server (mcp.scriptcompiler.com) that lets Claude or ChatGPT drive a Handy, Autoblow, Kiiroo, OSSM or Lovense toy from plain English ("build up from slow to fast over five minutes"), and generate downloadable funscripts. Logged mostly as the **cautionary twin of Ache** (06 Dec): no auth, the "key" is a device ID pasted into chat, and "anyone with your key can move your toy". It works, it is free, and it is the opposite of Ache's mock-by-default stance. https://github.com/tognatale/scriptcompiler-mcp
+  - *We could riff on this by:* nothing to copy, but a useful yardstick. If Tethered ever exposes anything agent-facing, the bar is Ache (inert until a human arms it), not this.
+
+- **Funlink** (FapLandPartyDev, created 3 Dec, 1 star). The kink-software ecosystem's missing piece: a tiny **local discovery spec** so a funscript player, a toy hub and a game can find each other on the LAN with a one-click Connect instead of typing ports. Peer and hub libraries in TypeScript, Rust, C#, Java, Godot and **C99/Arduino for ESP32**. Clean spec, SHA256SUMS on releases, rejects web pages and other users. https://github.com/FapLandPartyDev/funlink
+  - *We could riff on this by:* the Arduino peer is a ready-made "announce my ESP32 device on the LAN" for the saline pump or any future build, and the spec is a good template for HA-side auto-discovery of our own gadgets.
+
+### Agent setups
+
+- **sleepytoken** (erkamyaman, MIT, Rust, created 8 Dec, 2,277 stars, pushed daily). Spends the AI usage that resets unused: it mines your agent sessions, notes, TODOs and issues for ideas you keep returning to, an agent picks tonight's work, then **grills each idea one decision at a time and answers every question itself from your own notes, marking any answer your notes cannot back as a guess**, producing a SPEC.md, then builds in parallel on its own branch. When one agent hits its limit, the next takes over from NOTES.md. One morning report. Treat star count with some salt (fast-growing, trending-badge repo), but the design is real. https://github.com/erkamyaman/sleepytoken
+  - *We could riff on this by:* we already run this shape (Night Shift, quiet jobs). The two things worth stealing are the **guess-marking on self-answered spec questions** (our spec cards could flag which decisions came from Rob's notes versus my inference) and the **limit hand-over via NOTES.md** so a run that hits the usage wall resumes rather than restarts.
+
+### Wildcard / maker
+
+- **AirUSB** (M-Abozaid, GPL-3.0, ESPHome, created 4 Dec, 230 stars). A ~$5 ESP32-S3 as a Wi-Fi **USB/IP server**: plug a printer, scanner, label printer or USB DAC into the board and any Windows or Linux PC attaches it with the stock driver, no print server. 400-700 KB/s after real tuning (single-submit URBs, DMA pool, async bulk IN), experimental isochronous audio, and a bit-banged low-speed host for HID gear like UPS units. Honest limits section (one device, 2.4 GHz only, no encryption). https://github.com/M-Abozaid/airusb
+  - *We could riff on this by:* the 3D printer and the xTool M1 are exactly the sort of USB-tethered kit that lives at the wrong end of a cable. Also pairs naturally with the workshop Proxmox box via USB/IP.
+
+- **NoModem** (jonathanmuller, AGPL-3.0, created 17 Dec, 5,356 stars). Claims to turn an ESP32-S3's Wi-Fi radio into a software-defined **LTE phone**: raw I/Q out of the Wi-Fi PHY, srsRAN pieces for the protocol stack, a SoftSIM, and a real IP interface, no modem chip or SIM. The receive-only **cell scanner** is the safe, legal part, and it has an on-board `selftest`. **Big caveats:** a repo under two days old with a five-figure star count and a pushed-in-one-evening history looks promoted, I have not verified any of it, and transmitting on licensed spectrum is lab-only and illegal otherwise (the README says so). If it is real it is one of the wilder ESP32 hacks of the year; log as "watch, do not trust yet". https://github.com/jonathanmuller/NoModem
+
+### Also noted, below the headline bar
+
+- **open-my-nac** (ludwig-v, GPL-2.0, 117 stars): a 10 euro ESP32-S3 as a USB gadget that roots a Peugeot/Citroen/DS NAC head unit through a 2014 usb-serial kernel bug that never got patched. Clever, not ours (we drive an MG).
+- **Intiface Central stop-on-target fork** (JohnnyGuides): a Handy-specific patch so the device halts at each position target. Tiny, useful to game integrators only.
+- Left out: a pile of funscript generators and downloaders, and agent "Skydive" clones with star counts that look manufactured.
+
+**Meta this week:** the best kink find (APxxPlug) is good for the same reason as last week's: it designs for the server knowing nothing. And the pattern in toy-plus-LLM bridges is now clear across three weeks: Ache arms by default off, KoiSync has a dead-man TTL, APxxPlug stops on silence, ScriptCompiler has none of it. That is the checklist.
