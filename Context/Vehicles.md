@@ -50,3 +50,7 @@ The household's two cars, with MOT/tax renewal dates. Checked 2026-08-22 against
 **Open bill (14 Dec 2026):** Wrench invoice 1580, £122.20, due 29 Dec, for a shock absorber replacement done 11 Dec 2026 by Jamie (£68.08 part + labour). Pay by bank transfer, but check the account details match what Jamie gave Rob directly before sending money (Wrench's own email asked for a personal account).
 
 Note: on the first MOT check Rob misheard/gave the wrong reg (CV54 POA, a 2004 VW Bora that came back untaxed + long-expired MOT — not his car). If a plate lookup ever comes back scary, read it back to confirm before alarming him.
+
+## Driving notice (19 Dec 2026)
+
+NIP from Devon & Cornwall: A30 Dunheved Bridge, 13 Dec 2026 02:52, 57 mph, MG4 YG73 NUO, caught by an Acusensus (ACU) cab camera. Charge is s41D "not in proper control" (3 points, £100 fixed penalty, code CU80), the milder alternative to the handheld-phone offence (6 points, £200). HA car telemetry matched the place and time (59 mph average, Aimee asleep in the passenger seat). Rob thinks it was the phone. Plan: name himself on the portal (28 days, real cut-off about 12 Jan, P1 Todoist task due 2 Jan holds the refs), ask D&C for the offence image by phone or email (no online form), accept the fixed penalty rather than risk court. 3 points last 4 years, count towards a ban for 3 (to Dec 2029). Tell the insurer at renewal. No D&C course found. I said once that the phone is the risk, not the speed; not relitigating.
