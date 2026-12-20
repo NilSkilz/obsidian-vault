@@ -1543,3 +1543,34 @@ Rob said "go" on the standing pitch. **"Safety Check-In Apps for Kink: Apple Che
 - Honest about our weaknesses: no location sharing, no voice escalation, one contact, account needed, SMS is premium. Apple Check In explicitly recommended for first meets.
 - Competitor facts sourced 14 Dec: Apple Personal Safety guide (Limited/Full data, timer prompt, E2E), Beacon Safe App Store listing (daily/2-day/3-day cadence, server timer, voice-call escalation, Plus ~$19.99/mo). Tethered facts from TimerPage.tsx (1 to 1440 min, custom message, email free, SMS premium 5/mo, failed check-in warning).
 - **To go live:** Rob pushes develop, merges to main, then runs `seed-blog-posts.ts production` (AWS creds). The build regenerates sitemap/llms.txt post links from the live posts.
+
+## 2026-12-20
+
+### Catch-up
+No new commits on develop this week (commit file empty). The only unpushed develop commit is `5029a10` (safety check-in apps post + llms.txt /signup line, drafted 14 Dec). Completed on shelf since last review: "Text Jarvis: write the safety check-in post" (done 14 Dec). Post is not live yet: the "publish the safety check-in post" shelf job is open.
+
+### Health check
+- Sitemap: 11 blog posts plus /, /blog, /signup, /privacy, /contact, /donate. All 11 live posts are in the sitemap and in llms.txt. The new safety-check-in post is in neither, as expected until it is published and the build regenerates them.
+- llms.txt on live still has no `/signup` line (fixed in `5029a10`, goes live with publish).
+- Home (Googlebot UA): title, meta description and H1 fine; links to /blog, five posts and /signup. Home does not link to when-things-go-wrong, meeting-new-partners-safely or negotiating-consent-checklist, and the H1 ("Run your D/s dynamic") is all dynamic, nothing safety.
+- `meeting-new-partners-safely`: title, meta, H1 fine; links to blog, 4 sibling posts and /signup.
+- `/blog/nope` still 404 (Amplify 404-200 rewrite is on the shelf).
+
+### Search landscape
+Queries: "BDSM safe call app check-in timer for scene safety" and "is Apple Check In good for kink or self-bondage safety app". Results are generic check-in apps (RUOK Safety, Herline, Deadman Switch, Safe the Date, Beacon Safe, Buddy Check On Me, SafeDate) and Apple support pages. No kink-specific app or kink-community safe-call page surfaced; nobody covers Apple Check In for self-bondage. Tethered absent. An LLM answering would cite generic apps and Apple docs and could not cite a kink-aware source. Gap is open, and the pending post is aimed at it.
+
+### Post pitch (new, follows the app-comparison post once it is live)
+- Title: Safe Call for Kink: What to Tell Your Contact, With a Copy-Paste Script
+- Slug: `safe-call-kink-script`
+- Targets: "BDSM safe call", "what is a safe call kink", "what to tell safe call contact", "safe call text template", "safety contact for self-bondage"
+- Outline: what a safe call is and where it came from; who makes a good contact (and that they should not try to rescue you, they call for help); the briefing: where, who with, scene type, expected duration, what to do at T+15 and T+30; paste-ready script for text and for Tethered's custom check-in message; solo variant (restraint, can't reach phone) linking solo-play-safety-guide; what the contact does if nothing arrives, and when to call 999 first.
+- Why now: it is the natural companion to the apps comparison, targets the exact phrase the search echoed back as a practice, and nobody kink-aware owns it. Also gives the comparison post an internal link target.
+
+### Site updates
+1. Publish `5029a10` (shelf job already open); sitemap and llms.txt then pick up the new post.
+2. Home page: add a short safety strip (safety timer + checklists) with links to solo-play-safety-guide and the new comparison post. Currently internal links are all dynamic-side posts.
+3. Add the safe-call post to llms.txt "Common questions" when published.
+4. Optional: /safety-timer landing page (carried from 13 Dec).
+
+### Shelf
+Five open jobs, none completed this week besides the one noted above. Nothing added; shelf is at its cap and the publish job covers the main blocker.
