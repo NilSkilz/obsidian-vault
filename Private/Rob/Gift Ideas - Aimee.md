@@ -115,3 +115,9 @@ Options pitched:
 - **Non-kink keepsake:** a leather-bound journal or a rope-roll caddy for her teal set, engraved. Lowest risk, least wow.
 
 Card prototype first for anything worn (workshop rule).
+
+## 20 Dec 2026: Rob leaning towards the blindfold (pretty leather mask)
+- No ready-made laser file for a proper padded leather blindfold turned up; the shape is simple, so draw it ourselves (SVG for the M1).
+- Reference builds: Jamin Leather blindfold (quilted poly-fill lining + nose flap), Fleetilya padded blindfold (thin saddlery leather, lambskin lining, padding).
+- Pretty-mask references for the engraved front: Annie Libertini free patterns (Tandy), Instructables filigree masquerade mask, theleatherguy wet-moulding guide.
+- Plan: veg-tan front, engraved + lightly wet-moulded over the brow, padded lambskin lining, nose cut-out, teal edges, brass hardware, ribbon or leather strap.
