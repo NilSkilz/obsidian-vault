@@ -55,3 +55,8 @@ Format per entry:
 - Problem: heartbeat updates applied a kernel update; host wants a reboot.
 - Option: Rob reboots at a convenient time. Dead CMOS battery means he must press F1 at the console afterwards, and everything (incl. me, HA) is dark until then. Not worth doing while he is away from the house.
 - Risk: low if deferred; running kernel stays old until then.
+
+## 2026-12-20: Proxmox host wants a reboot after updates
+- Problem: updates.sh upgraded the host (kernel/pve packages); reboot pending.
+- Option: Rob picks a quiet moment to reboot 192.168.1.2 (all LXCs/HAOS go down a few minutes; check it comes back, CMOS battery dead so a hang at boot may need F1).
+- Risk: brief household outage (HA, Plex, me). Not rebooting unattended.
