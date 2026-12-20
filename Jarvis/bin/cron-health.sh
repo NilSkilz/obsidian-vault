@@ -32,6 +32,7 @@ blog suggest|$STATE/jarvis-blog-suggest.log|192
 docker updates|$STATE/jarvis-docker-updates.log|192
 recall index|$STATE/jarvis-recall-index.log|26
 night shift|$STATE/jarvis-night-shift.log|26
+night shift miner|$STATE/jarvis-night-miner.log|26
 quiet-hours dispatcher|$STATE/jarvis-quiet-jobs.log|26
 nightly journal|$STATE/jarvis-journal.log|50
 self-started messages|$STATE/jarvis-opener.log|30

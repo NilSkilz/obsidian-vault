@@ -56,6 +56,9 @@ JOBS = [
     # name,        command,                        morning, release
     # morning None = every night; release None = job sends nothing
     ("journal",     [f"{BIN}/jarvis-journal.sh"],  None, None),
+    # proposes 1 card into Night Shift "Proposed" when the queue is empty; its
+    # line rides in night-shift's own 08:00 report (night-miner.py, 20 Dec 2026)
+    ("night-miner", [f"{BIN}/night-miner.py"],     None, None),
     ("self-learn",  [f"{BIN}/self-learn.sh"],      6, (0, "08:00")),
     ("idea-scout",  [f"{BIN}/inspiration.sh"],     6, (0, "08:05")),
     ("blog-suggest",[f"{BIN}/blog-suggest.sh"],    0, (0, "08:00")),

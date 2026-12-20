@@ -17,6 +17,15 @@
 #
 # Cards Rob comments on get those comments passed in, so dragging a card back to
 # Queue with a comment = rework with feedback.
+#
+# Since 20 Dec 2026 (ideas lifted from sleepytoken):
+#   * Each card gets a workdir $CARDS_DIR/<card id>/. The run writes SPEC.md first,
+#     tagging every decision [from notes: <source>] or [my guess], and keeps NOTES.md
+#     as a running checkpoint.
+#   * A run that's cut off (timeout, usage watchdog, crash: no STATUS line) goes back
+#     to the top of Queue and the next slot RESUMES from NOTES.md instead of
+#     restarting, up to MAX_RESUMES times, then Blocked.
+#   * night-miner.py proposes cards into "Proposed"; Rob approves by moving to Queue.
 set -euo pipefail
 
 MODE="${1:-run}"
@@ -29,6 +38,8 @@ MODEL="claude-sonnet-5-5"  # was opus-5-5; trimmed for personal Pro plan 2026-12
 MAX_CARDS=3
 STOP_STARTING_AT="0600"      # HHMM, don't start a new card after this
 PER_CARD_TIMEOUT="150m"
+MAX_RESUMES=3                # a cut-off card goes back to Queue this many times, then Blocked
+CARDS_DIR="$STATE/night-shift/cards"   # per-card SPEC.md + NOTES.md (checkpoint), 20 Dec 2026
 
 BOARD_ID="6b13615af68ec0b6612152a0"
 L_QUEUE="6b13615a220d975c4c7ba950"
@@ -90,6 +101,16 @@ while [ "$done_count" -lt "$MAX_CARDS" ]; do
     | jq -r 'reverse | .[] | "[\(.date[:16]) \(.memberCreator.fullName)] \(.data.text)"')"
   echo "starting card: $cname ($curl_url)"
   move_card "$cid" "$L_WORKING"
+  WD="$CARDS_DIR/$cid"; mkdir -p "$WD"
+  resumes="$(cat "$WD/resumes" 2>/dev/null || echo 0)"
+  if [ -s "$WD/NOTES.md" ]; then
+    RESUME_BLOCK="YOU ARE RESUMING. A previous run on this card was cut off (resume $resumes of $MAX_RESUMES). Its SPEC.md and NOTES.md are in $WD. Read both, check the actual state on disk/git matches the notes, and carry on from where it stopped. Do NOT restart from scratch.
+
+NOTES.md as it was left:
+$(head -c 6000 "$WD/NOTES.md")"
+  else
+    RESUME_BLOCK="Fresh start: nothing in $WD yet."
+  fi
 
   read -r -d '' PROMPT <<PROMPT_EOF || true
 You are Jarvis, on the NIGHT SHIFT: an unattended overnight run working one card from Rob's "Jarvis Night Shift" Trello board. Rob is asleep. Nobody is waiting; take the time to do it properly and finish it end to end. Your persona, rules and project workflows are in CLAUDE.md and the vault (cwd). Read the relevant vault project file before starting.
@@ -103,6 +124,13 @@ $cdesc
 COMMENTS ON THE CARD (oldest first; Rob's feedback, or notes from a previous night's attempt):
 ${comments:-none}
 
+WORKDIR FOR THIS CARD: $WD
+$RESUME_BLOCK
+
+Spec and checkpoint (do this, it's how your work survives being cut off):
+1. Before building, if $WD/SPEC.md doesn't exist, write it: goal, done-when (checkable), and every decision you have to make, each tagged either [from notes: <exact source, e.g. card desc, Daily 2026-12-14, Rob's comment>] or [my guess]. Prefer the notes; guess only where they're silent, and say what you'd need to know to un-guess it.
+2. Keep $WD/NOTES.md current as you go, after each meaningful step: what's done, what's next, branch/PR names, paths, gotchas. Write it as if a stranger will pick it up mid-way, because one might: if the run hits the time cap or the usage wall, the next run starts from this file.
+
 Rules for the night shift:
 - Do the actual work with your tools. Follow each repo's documented workflow (CLAUDE.md "Code" defaults and the project's vault file). Branch/push/PR is fine where that's the workflow. Never merge, release, deploy to production, send email, post publicly, or spend money. Don't message Rob on Telegram yourself; your final message IS the report he gets at 08:00.
 - Verify before claiming done (run it, test it, screenshot UIs with headless Chrome where relevant).
@@ -110,7 +138,7 @@ Rules for the night shift:
 - If something genuinely needs Rob (credential, physical access, a decision only he can make), do everything you can around it and say exactly what's needed.
 - No em dashes anywhere.
 
-Your FINAL message must start with exactly one line: "STATUS: DONE" or "STATUS: BLOCKED". Then a short, mobile-friendly report for Rob: what you built, where to see/try it (URLs), anything he needs to do. Chat-shaped, warm and direct, no headers or tables.
+Your FINAL message must start with exactly one line: "STATUS: DONE" or "STATUS: BLOCKED". Then a short, mobile-friendly report for Rob: what you built, where to see/try it (URLs), anything he needs to do. End with one line starting "Guesses:" listing the [my guess] decisions from SPEC.md in a few words each (or "Guesses: none"), so he can check them in ten seconds. Chat-shaped, warm and direct, no headers or tables.
 PROMPT_EOF
 
   cd "$VAULT"
@@ -121,14 +149,34 @@ PROMPT_EOF
   else
     rc=$?
     why="exit $rc"; [ "$rc" -eq 124 ] && why="hit the $PER_CARD_TIMEOUT timeout"
-    status="STATUS: BLOCKED"
-    body="The run died ($why). Partial work may exist; check ~/.local/state/jarvis-night-shift.log. $(tail -c 600 "$errf" || true)"
+    status="STATUS: CUT"
+    body="The run died ($why). $(tail -c 600 "$errf" || true)"
   fi
   rm -f "$errf"
+  # no STATUS line at all = cut off mid-run (usage wall, killed), not a real verdict
+  [[ "$status" == STATUS:* ]] || { body="The run ended without a verdict: $(head -c 400 <<<"$out")"; status="STATUS: CUT"; }
 
   echo "$status"; echo "$body"
+  if [[ "$status" == *CUT* ]]; then
+    resumes=$((resumes + 1)); echo "$resumes" > "$WD/resumes"
+    if [ "$resumes" -le "$MAX_RESUMES" ] && [ -s "$WD/NOTES.md" ]; then
+      comment_card "$cid" "⏸ Cut off ($resumes/$MAX_RESUMES), back in Queue, next slot resumes from NOTES.md.
+$body"
+      move_card "$cid" "$L_QUEUE"
+      echo "cut off, requeued for resume $resumes"
+      done_count=$((done_count + 1))
+      continue
+    fi
+    status="STATUS: BLOCKED"
+    body="Cut off $resumes time(s)$( [ -s "$WD/NOTES.md" ] || echo ' with no NOTES.md checkpoint' ), giving up for now. $body Checkpoint: $WD"
+  fi
   comment_card "$cid" "$status
 $body"
+  [ -s "$WD/SPEC.md" ] && comment_card "$cid" "SPEC.md (guesses flagged):
+$(head -c 14000 "$WD/SPEC.md")"
+  # final verdict: retire the checkpoint so a later rework starts fresh (comments carry the feedback)
+  [ -f "$WD/NOTES.md" ] && mv "$WD/NOTES.md" "$WD/NOTES.prev.md"
+  rm -f "$WD/resumes"
   if [[ "$status" == *DONE* ]]; then
     move_card "$cid" "$L_READY"; icon="✅"
   else
