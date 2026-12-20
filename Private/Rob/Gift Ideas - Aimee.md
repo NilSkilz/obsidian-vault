@@ -104,3 +104,14 @@ Rob wants fleece/fluffy, not the plain Silentnight. He sent a Sivio reversible (
 - **Ooble Weighted Sherpa, grey:** sherpa one side, plush fleece the other, 6.9kg, MACHINE WASHABLE, free UK delivery. "From £28.49, was £69.99" (the from price is probably the 127x152 size; 150x203 price unread). ooblehome.com/product/weighted-sherpa-blanket-grey/
 - **OHS / Brentfords Teddy Fleece 8kg, 150x200:** ~£28 at Argos (green £27.99, charcoal £28.99) or Tesco Marketplace £27.99. Snag: hand wash only.
 - For reference, Silentnight 9kg (not fleece) is ~£44 at Tesco now, not the £67.99 noted earlier.
+
+## 2026-12-20 (a made piece, laser + leather)
+Rob wants to **make** her something on the M1, as polished and posh as the leather chastity cage he's been building (see [[Leather Cuffs]]), but not chastity: she doesn't do it. Same construction language (veg-tan, burnished edges, eyelets, brass rings, rivets). Still no collars (Sean's territory).
+
+Options pitched:
+- **Leather harness (my pick).** Underbust or chest harness: closest relative of the cage (same techniques), wearable for rope days or under clothes, not collar-shaped. Laser-engraved filigree on the straps, edges dyed teal to match her birthday rope, brass O-rings. Fit trick that keeps the surprise: measure one of her bras (underband) and a fitted top rather than her.
+- **Witch's set.** She loves the witch genre: an engraved leather blindfold (sigils/runes, soft lining) plus a matching slapper/paddle with "devil's mark" engraving. Feeds the Pricking / Witch Trial scenes in [[Aimee Scene Ideas]].
+- **Wrist + ankle cuffs** for rope play with Rob, engraved and teal-edged. Easy to size (wrist/ankle only), but closer to Sean's lane than the harness, so Rob's call.
+- **Non-kink keepsake:** a leather-bound journal or a rope-roll caddy for her teal set, engraved. Lowest risk, least wow.
+
+Card prototype first for anything worn (workshop rule).
