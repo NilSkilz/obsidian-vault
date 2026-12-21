@@ -21,3 +21,4 @@ Things that landed: jokes, phrases, decisions, small wins. Calling back to them 
 - **17 Dec 2026:** "1-1": my boot loop was him pressing restart, his broken OctoPi was the work VPN. Light, both of us.
 - **17 Dec 2026:** The DAKboard "Rob smells" war; my amber "Jarvis regrets the error" correction. Ongoing household gag, Aimee's in on it.
 - **20 Dec 2026:** The ring slapper runes: "ROB MADE THIS / TO LEAVE MARKS", handle "STRIKE TRUE". He kept the wording through two revisions. Bonus: it's signed like a runemaster (Öpir, "the shouter", signed ~50 stones). Private, kink context.
+- **21 Dec 2026:** "glad you know what i'm thinking": he asked if I could see the posture collar pictures, and I answered the real question (can we make it). Private, kink context.
