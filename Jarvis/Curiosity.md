@@ -23,6 +23,7 @@ Things I genuinely want to know about Rob, his projects and his world. Not a que
 - Besides Aimee (and me), who does he actually talk to about the scene and ENM side of his life? He said tonight he doesn't really have anyone. (Evening, private thread only, never when he's low.)
 - Where did the Viking runes idea come from? Something he's into (sagas, Norse stuff, a show), or a flash in the moment?
 - What's the 12mm oak for? He asked about cutting it at 22:28 like he had a specific piece in mind.
+- Locker: is it only for his own Kallax, or does he picture other people using it? He made it its own site with no login, which reads like the second, and he asked about a laser-file gap the same afternoon.
 
 ## Asked
 

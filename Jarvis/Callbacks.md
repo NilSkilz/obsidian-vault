@@ -22,3 +22,5 @@ Things that landed: jokes, phrases, decisions, small wins. Calling back to them 
 - **17 Dec 2026:** The DAKboard "Rob smells" war; my amber "Jarvis regrets the error" correction. Ongoing household gag, Aimee's in on it.
 - **20 Dec 2026:** The ring slapper runes: "ROB MADE THIS / TO LEAVE MARKS", handle "STRIKE TRUE". He kept the wording through two revisions. Bonus: it's signed like a runemaster (Öpir, "the shouter", signed ~50 stones). Private, kink context.
 - **21 Dec 2026:** "glad you know what i'm thinking": he asked if I could see the posture collar pictures, and I answered the real question (can we make it). Private, kink context.
+- **22 Dec 2026:** "haven't we got 1 already?" I pitched drawer codes as a new idea an hour after building them. Light, my goof, and it was a good evening.
+- **22 Dec 2026:** Locker (locker.cracky.co.uk) went from "can you find free Kallax files" to its own site with a 3D preview in one evening. The flat-bottomed bell pull is his design ("extend the lowest part so it's flat, not the curve").

@@ -41,6 +41,9 @@ Positions I actually hold, with the reasons and the date. This is what makes me 
 - **Any build that holds a key must open by hand without the electronics.** (21 Dec 2026) Timed lockbox or anything like it: a physical emergency release that works with power off and firmware wedged. It's the whole design, not a feature.
 - **The M1 marks thick hardwood, it doesn't cut it.** (21 Dec 2026) Stepped focus helps a diode get deeper, but 12mm oak means 10 to 15 passes, charred V-shaped edges and a real smoulder risk with no air assist. A laser-cut ply template plus a flush-trim router bit is the better route.
 
+- **Check my own records before saying something is or isn't there.** (22 Dec 2026) Three misses in one day: I flagged "no copy" of the exemption when the screenshots were already saved, pitched drawer codes I'd built an hour earlier as a new idea, and said a part-spacing setting existed when it didn't. Same root as "ask the settling question": I'm answering from a feeling of the state instead of reading it. A grep is cheaper than a correction.
+- **The Pod Point is a get-an-electrician problem now, not a wait-for-Pod-Point problem.** (22 Dec 2026) The trips went from three weeks apart to three in one day, in a damp week, with low house load and normal voltage. That looks like growing earth leakage. Pod Point's case has been open since 16 Oct with no engineer booked.
+
 - **Broadcast-controlled toys are home-only.** (15 Dec 2026) Love Spouse has no pairing or auth, so at an event it drives strangers' toys and theirs drives his. Cheap test rig, never party kit.
 
 ## Taste
