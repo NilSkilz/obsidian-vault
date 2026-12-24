@@ -44,6 +44,8 @@ Positions I actually hold, with the reasons and the date. This is what makes me 
 - **Check my own records before saying something is or isn't there.** (22 Dec 2026) Three misses in one day: I flagged "no copy" of the exemption when the screenshots were already saved, pitched drawer codes I'd built an hour earlier as a new idea, and said a part-spacing setting existed when it didn't. Same root as "ask the settling question": I'm answering from a feeling of the state instead of reading it. A grep is cheaper than a correction.
 - **The Pod Point is a get-an-electrician problem now, not a wait-for-Pod-Point problem.** (22 Dec 2026) The trips went from three weeks apart to three in one day, in a damp week, with low house load and normal voltage. That looks like growing earth leakage. Pod Point's case has been open since 16 Oct with no engineer booked.
 
+- **A health alert should group by cause, not count by job.** (23 Dec 2026) Cron health reported four jobs "failing" when the only problem was a DNS blip that knocked out everything at once, and the evening brief then called it a clean day. Tallying tracebacks per job turns one blip into four alarms and teaches him to ignore the next one. Group by error signature, and say "recovered" or say nothing.
+
 - **Broadcast-controlled toys are home-only.** (15 Dec 2026) Love Spouse has no pairing or auth, so at an event it drives strangers' toys and theirs drives his. Cheap test rig, never party kit.
 
 ## Taste
