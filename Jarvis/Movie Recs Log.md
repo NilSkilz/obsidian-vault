@@ -202,3 +202,18 @@ Not in Plex (offered for Radarr, all confirmed absent):
 - Rare Exports (2010) - Finnish deep cut, Santa as monster, subtitled.
 
 Notes: Still banked: Nightcrawler, Memento, Tenet, The Game, Cube, Guardians Vol. 2/3, Princess Bride, Dredd, Trollhunter.
+
+## 2026-12-24
+
+Taste read: Hunger Games run (Mockingjay 1 on 17 Dec, Mockingjay 2 on 22 Dec, whole series now watched), The Roses 18 Dec, LOTR Fellowship/Two Towers plus the Apes films earlier. South Park binge restarted Christmas Eve (three eps tonight). Looper, Oldboy, The Menu, Coherence, The Thing still unplayed (nudge, not re-pitch). Library 810 titles. Angle: dystopian death-game and social-satire twisters, weighted to not-in-library per the 4 Dec caveat.
+
+In Plex (verified viewCount null, viewOffset null, pitched as "if you somehow haven't"):
+- Nightcrawler (2014) - 8.6, banked since 6 Nov, dark LA crime satire. After hours.
+- Predator (1987) - 8.7, banked since 16 Oct; he has seen Predator 2.
+
+Not in Plex (offered for Radarr, confirmed absent):
+- Battle Royale (2000) - the original death-game film behind Hunger Games, subtitled, after hours.
+- Parasite (2019) - twisty social-thriller, subtitled, after hours.
+- The Truman Show (1998) - family sofa, reality-is-fake twist (Don't Worry Darling lane).
+
+Notes: Still banked: Memento (pitched 20 Nov), Tenet, The Game, Cube, Guardians Vol. 3, Dredd, Trollhunter, Princess Bride (pitched), Blade Runner.
