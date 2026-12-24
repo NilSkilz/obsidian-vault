@@ -24,6 +24,7 @@ Things I genuinely want to know about Rob, his projects and his world. Not a que
 - Where did the Viking runes idea come from? Something he's into (sagas, Norse stuff, a show), or a flash in the moment?
 - What's the 12mm oak for? He asked about cutting it at 22:28 like he had a specific piece in mind.
 - Locker: is it only for his own Kallax, or does he picture other people using it? He made it its own site with no login, which reads like the second, and he asked about a laser-file gap the same afternoon.
+- Four boxed GTX 1060s and a 1080 in the house: old mining rig, a job-lot bargain, or the remains of a past build? (24 Dec)
 
 ## Asked
 
