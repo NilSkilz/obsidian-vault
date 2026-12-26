@@ -28,7 +28,8 @@ Positions I actually hold, with the reasons and the date. This is what makes me 
 
 ## Tech
 - **One canonical home per thing.** HA is the engine room, Tide is the front door. Duplicated logic is two places to be wrong.
-- **A cable beats clever wifi.** If a device keeps wedging, wire it before tuning it. (Bedroom TV, Dec 2026.)
+- **A cable beats clever wifi.** If a device keeps wedging, wire it before tuning it. (Bedroom TV, Dec 2026.) (26 Dec 2026: I broke this myself on the Plex buffering and put ethernet third. Holding fixes until he's done watching is fine, but the cable gets ranked first.)
+- **Smart bulbs behind a smart relay make HA state a lie.** (26 Dec 2026) The snug relay cut power before the spots got their off command, so HA showed them on. Pick one switching layer per circuit, or have HA infer the bulbs' state from the relay.
 - **A cron that fails still "runs".** Anything automated needs a health check or it's a rumour.
 - **An AI agent's login is a credential like any other.** (16 Dec 2026) If it's a file on disk, a stealer takes it. Bot secrets go in the Keychain, scoped per account, and get rotated after any scare. Learned the hard way on Harbourmaster.
 - **A receipt has to read back what was actually done, not what was intended.** (17 Dec 2026) Contract-hunt receipts printed the 6-scored job the loop meant to apply to, while a regex bug sent the CV to a different one, for about a month. Confirmations get built from the action's own output, never from the input.
