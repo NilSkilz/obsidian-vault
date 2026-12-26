@@ -84,6 +84,12 @@ New feature: a family "requests" board. Someone posts a request (needs a lift, n
 
 Shipped on the health page (live at cracky.co.uk/health), inspired by Rob mentioning the standalone "Days Since" app. Each habit is a card: big day count (hours if under a day), habit name, best streak, reset tally. Reset is a two-tap confirm ("I did the thing" → arms coral → confirms within 4s or disarms). New-counter form supports backdating via an optional "last time" date. Same per-person/parents-only split as the rest of health. Bonus fix same pass: hitting `cracky.co.uk/health` directly in a browser used to return the API's status JSON instead of the page; fixed.
 
+## Fitness tracker → /health steps (2026-12-26)
+Rob got a **Goodman's Fit Pro** band (~£15) for Christmas. Route into the health page: band → **Goodman's Fit+** iPhone app (Android: "Goodmans Fit Pro") → Apple Health → the step-logging Shortcut Rob built in August 2026 → Tide `/health`. Two known gaps flagged to Rob, not yet fixed:
+- The Shortcut sums every step sample in Health; once the band writes too, a walk with the phone in pocket double-counts. Needs a "Source is Goodman's Fit+" filter added to its "Find Health Samples" step.
+- The Shortcut is manual-only (last steps landed 10 Dec) — needs a Time of Day automation (21:30, Run Immediately) to go automatic.
+Possible future add: if the app also syncs heart rate/sleep to Health, that's relevant to the CPAP/sleep question and could extend to Tide. Unconfirmed from the app listing.
+
 ## Tags
 #project #haven #family #meal-planning #chores #react #typescript #docker #requests
 
