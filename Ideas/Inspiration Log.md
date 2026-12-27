@@ -680,3 +680,31 @@ Themes this week: **kink software nobody has heard of** (last ran 22 Nov) and **
 - Left out: a pile of funscript generators and downloaders, and agent "Skydive" clones with star counts that look manufactured.
 
 **Meta this week:** the best kink find (APxxPlug) is good for the same reason as last week's: it designs for the server knowing nothing. And the pattern in toy-plus-LLM bridges is now clear across three weeks: Ache arms by default off, KoiSync has a dead-man TTL, APxxPlug stops on silence, ScriptCompiler has none of it. That is the checklist.
+
+## 2026-12-27
+
+Themes this week: **DIY / mad-scientist kink hardware** (last ran 06 Dec) and **creative AI-assistant / agent setups** (last ran 06 Dec). Sources: authed GitHub search by creation date (since 10 Dec) across ossm, estim, chastity, funscript, haptic, personal agent, agent memory, harness; README reads of every candidate. Single-keyword queries only, multi-word ones return nothing. Web search was not useful for this niche again. Nothing below appears earlier in this log. Honest summary: a thin week (Christmas), most of the star counts in agent land are promoted noise. Four finds clear the bar.
+
+### Kink hardware and software
+
+- **PawPlayer + the Paw format** (openvalence, GPL-3.0, created Dec, 0 stars, Windows and Android). A funscript player built around a new packaging idea: a **.bean** script carries a **fingerprint of the video it was made for** (SHA-256, or length plus frame rate), the player says plainly when a script does not match the video, and if shots match loosely it measures them and maps script time by scale plus offset. A **.paw** is a ZIP of video plus beans plus funscripts, and it has a reference library. Stop is Esc or Shift+Esc, and device playback is flagged as tested only against simulated devices. It solves the real annoyance of funscripts silently drifting against a different cut of the video. https://github.com/openvalence/PawPlayer
+  - *We could riff on this by:* the fingerprint-and-remap idea applies to anything time-synced to media, including a rope or e-stim "scene script" tied to a specific video or audio track.
+
+- **OpenDGLE** (michaelstaake, Unlicense, created 22 Dec, 1 star). Open desktop controller for the DG-LAB Coyote 3.0 e-stim box, with a sim mode (`npm run sim`) so you can try it with no hardware. The good part is the **rules engine**: map physical "Pawprint" buttons and tilt sensors to actions (play or stop a channel, boost a level temporarily, start session, STOP ALL), each with an optional chance of firing, plus per-channel limits and an auto-ramp capped at the limit. Remote browser access has per-user logins where non-admins **can lower but never raise a limit**. Caveat that matters: playback does **not** stop if a remote browser drops, the opposite of APxxPlug's silence-means-stop. Safety framing: e-stim current path stays below the waist, never across the chest or head, and nothing that restricts breath. https://github.com/michaelstaake/OpenDGLE
+  - *We could riff on this by:* the lower-only-never-raise permission model is a clean template for any shared-control feature. The tilt-triggered rules are doable on an ESP32 with an IMU, driving a TENS-class output with hardware current limiting and a hard cut.
+
+- **CageSmith** (cagesmith3d, GPL-3.0, created 21 Dec, 1 star). Browser-only parametric chastity cage generator: sliders for every dimension, saved measurements, live 3D preview, dimensioned drawings, STL and 3MF export (lettering pre-coloured for multicolour printing), and it prints a **fit test first**. No server, measurements never leave the device, works offline once downloaded. Safety framing: pressure and circulation risks are real, smooth body-safe material only, and a keyholder or spare key arrangement for emergency removal is not optional. https://github.com/cagesmith3d/cagesmith
+  - *We could riff on this by:* nothing kink-specific, but it is a lovely example of a parametric "measure, print the fit test, then the real thing" flow that we could do with build123d for any body-fitting or mounting part (the Scaffold Rig clamps, toy mounts).
+
+### Agent setups
+
+- **Kaze** (willsshan, MIT, created 16 Dec, 73 stars, UI Chinese only). Desktop agent where one chat can read a production server's logs, edit local code and check which DB rows a change touches. The design is what earns it a place: servers and DBs are tagged production or test, queries run in **read-only transactions**, DB changes are **dry-run first and list the exact rows**, red-line actions wait for you to **type the connection's name**, secrets are masked before the model sees them, and server files are backed up before edits. Memory is three plain-Markdown layers (About me, Memory, Daily notes) with a memory viewer that shows **how much context each file costs and recent background-review changes with one-click undo**. Multiple agents each get isolated memory with a shared About me. https://github.com/willsshan/kaze
+  - *We could riff on this by:* we already run Markdown memory. Stealing the context-cost view per memory file (which notes burn the most of every session) and an undo log for what the background promoter wrote into the vault.
+
+### Also noted, below the headline bar
+
+- **BloodDB** (0xkernveil, MIT, 96 stars, v0.6 experimental, written in the pre-alpha Blood language): "git for agent memory", single file with branches, field-level diff, 3-way merge and vector search, plus an MCP server. Idea is good (give a rogue agent a writable branch, discard it), implementation language is too young to trust with anything.
+- **bc-ossm** (kinkyGameIndustry): mirrors Bondage Club game interactions onto an OSSM. Hardware unverified by its own README, limits-and-stop design is fine, nothing new.
+- Left out: OSSM-Flow, ossmstreamingtools (cam tipping to machine), OpenFish and a stack of agent harnesses with manufactured-looking star counts.
+
+**Meta this week:** the same restraint pattern again, this time as permissions: OpenDGLE's lower-only limits, Kaze's type-the-name red lines, PawPlayer saying plainly when a script does not match. Software that refuses to guess is the thread.
