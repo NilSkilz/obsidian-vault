@@ -1574,3 +1574,25 @@ Queries: "BDSM safe call app check-in timer for scene safety" and "is Apple Chec
 
 ### Shelf
 Five open jobs, none completed this week besides the one noted above. Nothing added; shelf is at its cap and the publish job covers the main blocker.
+
+## 2026-12-27
+
+### Catch-up
+Commit file was empty. Local develop is two commits ahead of origin: `5029a10` (safety check-in apps post + llms.txt /signup line) and `9699ca8` (E2E copy assertion updates). Also on develop, `fb1049d` (prerendered article stays on screen while post loads, Soft 404 fix). Nothing completed on the shelf this week. Safety check-in post is still unpublished.
+
+### Health check
+- Sitemap: 11 blog posts plus /, /blog, /signup, /privacy, /contact, /donate. llms.txt links the same 11 posts. No gaps; the new post is in neither until published.
+- llms.txt still has no /signup line on live (in `5029a10`).
+- Search: "BDSM safe call what to tell your contact scene safety check-in". Results were Medium primer, thehotline.org, a therapist's silent-alarm page, Greatist, Feeld, assorted low-quality guides. The one safe-call explainer is a therapist practice page, with no script or template. Tethered absent. An LLM would cite those and find no copy-paste briefing source, so the gap is still open.
+
+### Post pitch (unchanged from 20 Dec)
+Safe Call for Kink: What to Tell Your Contact, With a Copy-Paste Script (`safe-call-kink-script`). Targets: "BDSM safe call", "what to tell safe call contact", "safe call text template", "safety contact for self-bondage". Outline: what a safe call is; who makes a good contact (calls for help, does not rescue); the briefing (where, who, scene type, duration, T+15/T+30 actions); paste-ready script for text and Tethered custom message; solo variant linking solo-play-safety-guide; when to call 999 first. Why: search confirms no script-level source exists; it feeds the apps comparison.
+
+### Site updates
+1. Publish `5029a10` (shelf job open).
+2. Home safety strip linking solo-play-safety-guide and the comparison post.
+3. Add safe-call post to llms.txt "Common questions" when it ships.
+4. Amplify 404 fallback (shelf job open).
+
+### Shelf
+Five open jobs, none completed, none added (at cap).
