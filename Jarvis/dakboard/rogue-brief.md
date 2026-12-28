@@ -28,5 +28,6 @@ The whole family, in the hallway, mostly while getting shoes on in the morning o
 ## Format
 
 - 3 cards. They show best with three (the panel shows three without scrolling).
+- Pinned cards (the festive card up to 26 Dec, birthday countdowns from 30 days out) sit above these and eat the space: on 28 Dec 2026 the leftover festive card pushed the third card off the panel. When a birthday countdown is showing, keep details short.
 - Levels set the accent colour: `ok` (green), `info` (blue), `warn` (amber), `alert` (red). Use `alert` rarely and only obviously in jest.
 - Mix it up: not every card has to be the running gag. One gag card, one topical (day of week, season, weather-ish without claiming real weather, an upcoming occasion from the date), one wildcard is a good shape.

@@ -28,7 +28,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 0 2px 12px;
+    margin: 0 2px 8px;
     font-size: 13px;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -48,8 +48,8 @@
     position: relative;
     background: rgba(10,12,18,0.10);
     border-radius: 12px;
-    padding: 11px 14px 11px 16px;
-    margin-bottom: 9px;
+    padding: 9px 14px 9px 16px;
+    margin-bottom: 7px;
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     overflow: hidden;
@@ -125,6 +125,12 @@
   .bdaycard .sub { font-size: 13px; opacity: 0.85; margin-top: 2px; }
   .bdaycard.today { background: rgba(200,60,140,0.35); }
   .bdaycard.today .ico { animation: bounce 1.2s ease-in-out infinite; }
+  /* always-on next-birthday countdown in the header row (when it's beyond the 30-day window) */
+  #bdayhead { margin-left: auto; display: flex; align-items: baseline; gap: 7px;
+    text-transform: none; letter-spacing: 0.3px; font-size: 14px; color: #fff; white-space: nowrap; }
+  #bdayhead .num { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; line-height: 1;
+    background: linear-gradient(90deg, #ff6fb5, #ffd166); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #bdayhead .age { opacity: 0.65; font-weight: 400; font-size: 12px; }
   @keyframes bounce { 0%,100% { transform: none; } 50% { transform: translateY(-4px) rotate(-6deg); } }
 </style>
 </head>
@@ -134,6 +140,7 @@
   <div id="head">
     <span id="dot"></span>
     <span id="name">Jarvis</span>
+    <span id="bdayhead"></span>
   </div>
   <div id="list"></div>
 </div>
@@ -188,9 +195,15 @@
       let d = new Date(today.getFullYear(), b.month - 1, b.day);
       if (d < today) d = new Date(today.getFullYear() + 1, b.month - 1, b.day);
       const n = Math.round((d - today) / 86400000);
-      if (n > BDAY_WINDOW) continue;
       const age = b.year ? d.getFullYear() - b.year : null;
       const nm = esc(b.name);
+      if (n > BDAY_WINDOW){
+        // beyond the window: keep as a slim strip, only shown if nobody is closer (see below)
+        out.push({ n, far: true, html: '<span>&#127874;</span><span class="num">' + n
+          + '</span><span>sleeps till ' + nm + "'s birthday</span>"
+          + (age ? '<span class="age">(turning ' + age + ')</span>' : "") });
+        continue;
+      }
       let big, sub, cls = "bdaycard";
       if (n === 0){
         cls += " today"; big = "Happy birthday " + nm + "!";
@@ -203,7 +216,13 @@
       out.push({ n, html: '<div class="' + cls + '"><div class="ico">' + (n === 0 ? "&#127881;" : "&#127874;")
         + '</div><div><div class="big">' + big + '</div><div class="sub">' + sub + '</div></div></div>' });
     }
-    return out.sort((a, b) => a.n - b.n).map(x => x.html).join("");
+    out.sort((a, b) => a.n - b.n);
+    // always show something: full cards for anyone within 30 days, otherwise just the next one as a strip
+    const near = out.filter(x => !x.far);
+    const head = near.length ? "" : (out[0] ? out[0].html : "");
+    const hEl = document.getElementById("bdayhead");
+    if (hEl.innerHTML !== head) hEl.innerHTML = head;
+    return near.map(x => x.html).join("");
   }
   if (XMAS){ document.body.classList.add("xmas"); }
 
@@ -233,7 +252,11 @@
 
   function render(data){
     const alerts = (data && Array.isArray(data.alerts)) ? data.alerts : [];
-    const top = (XMAS ? xmasCard() : "") + bdayCards();
+    // the festive card only earns its space up to Boxing Day; after that it just
+    // pushes the third Jarvis card off the panel (snow + colours stay till 6 Jan)
+    const now = new Date();
+    const showXmasCard = XMAS && QS.get("xmas") !== "0" && (now.getMonth() === 11 && now.getDate() <= 26 || QS.get("xmas") === "1");
+    const top = (showXmasCard ? xmasCard() : "") + bdayCards();
     if (!alerts.length){
       setList(top || '<div id="empty"><span class="big">&#10003;</span>All clear</div>');
       return;
