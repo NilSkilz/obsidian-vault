@@ -16,6 +16,9 @@ A running record of what Rob has actually communicated to Aimee, day by day. Rob
 
 -->
 
+## 2026-12-20 (approx, reported 28 Dec)
+- Aimee, back from Sean's weekend a couple of days after Rob's Lauren night: she's really happy for him to do things with other people, but what makes her anxious is him wanting sex with her, because she can't be intimate with him without thinking he's thinking about someone else. Her conclusion: they won't have sex anymore. Rob's account is that she "kinda decided" it; no sign it was negotiated or that he agreed. Still open.
+
 ## 2026-12-06 (Sunday)
 - Told Aimee about a girl in **Bristol** he's been messaging, who may come to something in the new year. (Name not given to Jarvis yet.)
 - Told Aimee he'd sent **Abi** (met at Barebones) his number to arrange something for the next Barebones.
