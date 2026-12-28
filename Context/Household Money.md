@@ -26,6 +26,10 @@ How the Stokes household money actually flows, per Rob 25 Sep 2026. The live num
 - Swan Meadow is just over 2.5 acres (part woodland, part meadow), £42,000 asking = paid (~£16.5k/acre), bought at the 2021 COVID lifestyle-land peak. Value check 10 Dec 2026: local woodlands.co.uk fixed prices still ~£16-18k/acre (Bradaford Wood £49k/3ac, Carminow £145k/8ac), but agent/auction plots near Holsworthy guide at £5-14k/acre (Pyworthy £20k/3.46ac, Bradworthy £40k/4.35ac, West Putford £30k/2.2ac). Read: roughly flat in cash terms at best, down in real terms; realistic resale ~£30-45k depending on route.
 - HSBC followed up the same evening (10 Dec) with "Mortgage Application: Send us your documents", so the call did result in an application going forward, but which rate/term Rob actually picked is still not confirmed back to me.
 
+## Revolut restricted (unresolved since 20 Dec 2026)
+
+- Revolut locked Rob's account and sent "please provide more information" (9 Dec), then "Urgent action required" (20 Dec), then a repeat "account restricted" (27 Dec). No sign Rob has opened or actioned any of them (journal 20/27 Dec). Compliance checks that go unanswered tend to escalate, not fade, so this is worth a direct nudge rather than another email-check ping.
+
 ## Car repayment to Rob's mum (from Nov 2026)
 
 - Rob's mum (Anne Stokes) fronted the money for the MG4 (YG73 NUO, £14,218, bought 9 Oct 2026). Rob repays her **£300/mo by standing order**, roughly 47 payments (about 4 years) if it's interest-free. The plan is the 1st of the month from the Starling Joint, starting Nov 2026 (per Rob, 24 Oct 2026; the SO itself still needs setting up).
