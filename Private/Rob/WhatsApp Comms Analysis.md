@@ -66,3 +66,16 @@ Written rows resolve in hours, a consistent shape: Rob offers something concrete
 3. **Revive her own 16 Jul 2025 trade:** no blame in exchange for early openness. It's a deal she proposed; re-offering it isn't a demand, it's an acceptance.
 4. **Crisis-mode Aimee and calm Aimee are different correspondents.** The calm one shows up in writing the next morning and says the first-person fear version unprompted. Conversations that matter should happen in that window, not at 1am, and arguably partly *in writing*, where her decoded voice demonstrably lives.
 5. **The comparison wound is the real target** and it's 13+ months old (Finding 5). No Mary-specific rule can fix a pre-Mary wound. The feed-first promise and public-conduct agreement (8 Sep chat) treat the visibility symptom; the wound itself is the long game of aimed desire, already discussed.
+
+## Addendum 28 Dec 2026: who pushed for partners (checked during the one-partner row)
+
+Rob asked whether Aimee encouraged him to find partners. Raw export (ends 8 Sep 2026, so nothing on Abi):
+
+- **26 Sep 2025, Aimee:** "When I'm not being selfish I really want you to go and have a great time... I don't want to force you to being just with me, as I know you will get sad and lonely and bored anyway."
+- **20 Mar 2026, Rob:** "I don't have the time, nor desire for another regular play partner."
+- **7 May 2026, Aimee, unprompted:** "You seem really sad at the moment. Is it time to look for an additional play partner?" then "wondering if you have an itch but are worried about talking to me about it?" Rob: "I don't feel the need for anything else."
+- **9 Jun 2026, Aimee:** "Play partner/flirt buddy was supposed to be a bit of fun 😂 and you have my blessing."
+- **23 Jun 2026, Aimee:** "I've turned into a super cool wife that's encouraging you to go do your thaaaaang."
+- **1 Sep 2026, Aimee:** "you said you weren't going to do one off's and were going to focus on looking for a long term thing to replace Tash."
+
+Read: she did push, in writing and unprompted, but always for *a* (singular) additional partner, never for multiples. And "one long-term partner, no one-offs" was already the stated model by Aug 2026, Rob's own words recited by her. So 28 Dec's ask isn't new; it restates the August deal.
