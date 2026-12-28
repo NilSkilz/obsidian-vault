@@ -137,6 +137,8 @@ Scene friend from the Vault days. Chatted heavily in June (keen, explicit, plann
 
 **Earlier in that Fet thread (second screenshot):** the WhatsApp screenshot Rob sent her in late Nov shows his messages of 29 Jun ("Heeeey!"), 3 Jul ("?") and the late-Nov "Helloooo" all stuck on one tick. So the first block started right as June went quiet and sat there ~5 months until she lifted it after he asked. Her "hadn't realised" reads as blocked-when-overwhelmed-then-forgot, not a fresh act. Leans against the someone-else-on-her-phone theory.
 
+**Same night, third screenshot (same Fet thread, late Nov):** under the "Helloooo" one-tick screenshot, Rob mentioned a mutual, Jamie, wouldn't be going; she asked Jamie's Fet name to ask him herself, and Rob replied "Think u ghosted him too tbh". So the ghosting isn't specific to Rob: she's done it to at least one other person in the scene. Strengthens the "her pattern, not a verdict on Rob" read.
+
 ## 21 Dec 2026: FetLife activity picking up
 - **Kyrie (ForsakenDesire):** messaging most days 11-21 Dec (PMs, picture mentions, an accepted friend request), busier than the 6/13 Dec updates. Still "may come to something in the new year", nothing firmed up yet.
 - Two new, unidentified handles sending PMs this week, flagged by the evening brief but not yet named by Rob: **yourstotamexo** (11-12 Dec) and **lilxkitten04** (three days running, 15-17 Dec). Worth asking Rob who they are if either becomes a real thread.
