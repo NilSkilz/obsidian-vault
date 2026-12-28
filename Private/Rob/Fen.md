@@ -194,3 +194,8 @@ Rob said Fen would be his #1 for a Barebones scene next month, thinks she "doesn
 ## 17 Dec: Raf going back
 Rob shared a forum post from Fen: Raf (ex-guide dog, legally her friend's granddad's) is going back to the original owner, phased over weeks; she's gutted and angry, worried about his weight and the toddler. Steer: a short, no-reply-needed message about Raf and her, nothing about Rob or them. This is exactly the "her actual life" lane from 27 Nov.
 Update same afternoon: false alarm. Fen spoke to the friend by phone and Raf is staying with her; the friend just wants him every other weekend ("like a dad"). Happy ending. If Rob already sent the sympathy message, a light "so glad Raf's staying" is the natural follow-up, no more than that.
+
+## 28 Dec 2026: back in the frame, for real
+
+- Aimee announced (c. 20-21 Dec, after Sean's weekend) that she and Rob won't have sex anymore (see `Rob Mood Log.md` 28 Dec, `Aimee Comms Log.md`). Rob first said it made him want to start something with Fen "or someone who gave her the ick"; I read that as retaliation. He corrected me: he genuinely likes Fen and wants to make something work. His word stands.
+- My steer: pursue it on its own merits, and tell Aimee himself early, given her 17 Sep reaction to Fen and her 21 Sep honesty condition.
