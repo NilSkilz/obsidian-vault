@@ -16,6 +16,9 @@ A running record of what Rob has actually communicated to Aimee, day by day. Rob
 
 -->
 
+## 2026-12-28 (Monday)
+- Evening, deep conversation with Aimee (Rob exhausted by it). Her ask: **one play partner rather than multiple one-nighters.** Rob agreed, he's fine with it, and said that's always been his objective anyway; the hard part is finding and keeping someone. Unclear from this whether it changes the "no sex between us" position from ~20 Dec; not discussed with Jarvis yet.
+
 ## 2026-12-20 (approx, reported 28 Dec)
 - Aimee, back from Sean's weekend a couple of days after Rob's Lauren night: she's really happy for him to do things with other people, but what makes her anxious is him wanting sex with her, because she can't be intimate with him without thinking he's thinking about someone else. Her conclusion: they won't have sex anymore. Rob's account is that she "kinda decided" it; no sign it was negotiated or that he agreed. Still open.
 
