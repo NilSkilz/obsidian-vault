@@ -139,6 +139,8 @@ Scene friend from the Vault days. Chatted heavily in June (keen, explicit, plann
 
 **Same night, third screenshot (same Fet thread, late Nov):** under the "Helloooo" one-tick screenshot, Rob mentioned a mutual, Jamie, wouldn't be going; she asked Jamie's Fet name to ask him herself, and Rob replied "Think u ghosted him too tbh". So the ghosting isn't specific to Rob: she's done it to at least one other person in the scene. Strengthens the "her pattern, not a verdict on Rob" read.
 
+**Same night, fourth screenshot (same Fet thread, late Nov):** her reply on Jamie: "I didn't have his number and I came off FL", "I've found him now". Rob: sorry if wary, "it's not fun being messed around with". She: "I haven't messed you around? I didn't know you were blocked maybe my ex partner did it?", then pushed back on him not giving Jamie's username. So she DID float the ex-did-it explanation, on Fet (not in the WhatsApp export, which is why I first said there was nothing). It's a "maybe", from her, defensive. Sits awkwardly with the June block landing right when she went quiet, but can't be ruled out.
+
 ## 21 Dec 2026: FetLife activity picking up
 - **Kyrie (ForsakenDesire):** messaging most days 11-21 Dec (PMs, picture mentions, an accepted friend request), busier than the 6/13 Dec updates. Still "may come to something in the new year", nothing firmed up yet.
 - Two new, unidentified handles sending PMs this week, flagged by the evening brief but not yet named by Rob: **yourstotamexo** (11-12 Dec) and **lilxkitten04** (three days running, 15-17 Dec). Worth asking Rob who they are if either becomes a real thread.
