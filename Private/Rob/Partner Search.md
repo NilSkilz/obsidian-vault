@@ -133,6 +133,8 @@ Scene friend from the Vault days. Chatted heavily in June (keen, explicit, plann
 
 **28 Dec 2026, ~22:50:** Rob noticed Lauren appears to have blocked him on WhatsApp (profile pic gone, messages stuck on one tick). No known trigger on record. Fits her pattern: June went quiet from 29 Jun without a word. Landed on the same day as Aimee's 'no more sex' conversation.
 
+**Same night, FetLife screenshot (she's fala1990, 36F sub, assuming that's Lauren):** this has happened before. About a month earlier (late Nov) Rob asked her on Fet to unblock him on WhatsApp; she replied "Hadn't realised you were blocked?!" and changed the subject. So she's blocked before, then unblocked without explanation, and contact restarted (18 Dec). Either she blocks when she's overwhelmed and then backs off it, or someone else is doing it from her phone. Not known which. Fet is still open as a channel.
+
 ## 21 Dec 2026: FetLife activity picking up
 - **Kyrie (ForsakenDesire):** messaging most days 11-21 Dec (PMs, picture mentions, an accepted friend request), busier than the 6/13 Dec updates. Still "may come to something in the new year", nothing firmed up yet.
 - Two new, unidentified handles sending PMs this week, flagged by the evening brief but not yet named by Rob: **yourstotamexo** (11-12 Dec) and **lilxkitten04** (three days running, 15-17 Dec). Worth asking Rob who they are if either becomes a real thread.
