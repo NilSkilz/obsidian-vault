@@ -29,3 +29,7 @@ Alternatives noted: Ravi Dudhagra's CoreXY sand table (rdudhagra/Sand-Table, als
 
 ## Status
 Idea, 05 Dec 2026. Next step: Aimee picks size + location, then pull the matching BOM from the Dune Weaver docs and price it (check live prices, don't quote from memory).
+
+## Side idea: cymatics plate (29 Dec 2026)
+Rob spotted the Rings of Power title sequence (Plains of Yonder, with Nexus Studios + Makmac): real sand on vibrating Chladni plates filmed in slow motion, then blended with CG particle sims for the mountains/trees. No magnets involved. Write-up: motionographer.com/2023/05/25/technical-breakdown-rings-of-power-and-building-a-world-from-sound/
+Home version is a weekend build: metal plate centre-bolted to a speaker driver or tactile transducer, amp, signal generator (ESP32 or phone), fine sand, phone slow-mo. Gold/black sand mix for the look. Could share a base or LED ring with the sand table.
