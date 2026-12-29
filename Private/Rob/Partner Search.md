@@ -47,6 +47,10 @@ Stated while droppy but clear, after the 23 Oct Raven night and the Halloween we
 - **Tash:** the best fit. Wants to put real power exchange back in, since it has drifted into "just impact". Needs a conversation with her.
 - **FetLife:** deactivated for a while. The search is effectively paused.
 
+## Agreed with Aimee (28 Dec 2026)
+
+After a big argument on 28 Dec: **one play partner**, not several, and Rob **says so early** with anyone new, before it goes anywhere. Plus more date nights with Aimee. Treat this as the current brief: the Christmas-night list of six maybes is now a shortlist for *one*, not a roster. Context: Aimee Comms Log 28 Dec.
+
 ## Dynamic proposal for Aimee (13 Nov 2026)
 
 Rob is drafting a document to show Aimee, spelling out the shape of the ongoing dynamic he wants to pursue (the goal first stated 25 Aug, reaffirmed 28 Oct). Draft 3 is done: `Dynamic Proposal for Aimee.html`, written in his voice, to her. Earlier drafts (`Ideal Dynamic.html`, draft 2) hold his own private processing notes (Mary/Raven references, "for you" boxes) that didn't make the cut for her version.
