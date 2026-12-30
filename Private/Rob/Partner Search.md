@@ -114,6 +114,9 @@ A prospective new partner Rob was talking to; a Tuesday meet was planned. She pu
 
 My steer to him (for continuity if this comes up again): not a hard no, but don't decide while tired/stung. The self-respecting move isn't "call her out" (that would trample the consent framework she holds sacred) — it's to get *curious* ("help me understand the concern") and then honestly notice whether understanding her costs him this much this early. If it does, that's his data; he's allowed to walk without proving she was wrong.
 
+### Grace: 30 Dec 2026 close-out
+Timeline from the full WhatsApp export Rob sent 30 Dec: she ended it 25 Jul ("gut feeling", "I don't think another vanilla date would help"). Rob then messaged 30 Jul (website help offer) and 14 Sep (hi), both unanswered. 17-18 Nov they crossed paths at a munch, friendly exchange, she mentioned healing from a break-up. 29 Dec Rob said hi about her Christmas trip (seen via her new profile pics). 30 Dec she replied: not interested in staying in touch, "why are you still looking at my profile? It's weird." Rob replied defensively (incl. "maybe reconsider posting them on the internet"), unfriended/unfollowed her; thinks she blocked him before reading it. My read: his hello was harmless, but from her side it was the fourth contact after a clear no, two of them unanswered. Closed. If they cross paths at a munch: polite nod, no approach.
+
 ## FetLife status
 - Deactivated 28 Oct 2026 (drop week). **Back on as of 18 Nov 2026** (Rob, unprompted).
 
