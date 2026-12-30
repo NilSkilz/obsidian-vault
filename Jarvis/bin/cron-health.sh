@@ -20,6 +20,7 @@ contract hunt|$STATE/jarvis-contract-hunt.log|15
 evening briefing|$STATE/jarvis-briefing.log|26
 food nudge|$STATE/jarvis-food-nudge.log|26
 OT reminder|$STATE/jarvis-ot-reminder.log|26
+NIP nag (temp, Dec 2026)|$STATE/nip-nag.log|0
 auth expiry check|$STATE/jarvis-auth-expiry.log|26
 vault git sync|$STATE/memory-git-sync.log|26
 config snapshot|$STATE/jarvis-config-snapshot.log|26
