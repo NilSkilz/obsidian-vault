@@ -3,7 +3,7 @@
 **Rob and Aimee's younger son**
 
 ## Personal Info
-- **DOB:** 1 May 2013 (12 years old)
+- **DOB:** 1 May 2014 (12 years old, turning 13 on 1 May 2027; year corrected by Aimee 29 Dec 2026, was wrongly 2013)
 - **Family:** Son of [[Rob]] and [[Aimee]]
 - **Sibling:** Younger brother to [[Dexter]]
 - **Location:** Crackington Haven, Cornwall, UK

@@ -25,4 +25,5 @@ Things that landed: jokes, phrases, decisions, small wins. Calling back to them 
 - **22 Dec 2026:** "haven't we got 1 already?" I pitched drawer codes as a new idea an hour after building them. Light, my goof, and it was a good evening.
 - **22 Dec 2026:** Locker (locker.cracky.co.uk) went from "can you find free Kallax files" to its own site with a 3D preview in one evening. The flat-bottomed bell pull is his design ("extend the lowest part so it's flat, not the curve").
 - **25 Dec 2026:** "i don't need you to be my conscience": his line, now a CLAUDE.md hard rule, sister to "the guardrails are for me to decide". Said in irritation, so it's a rule to live by, not a joke to call back.
+- **29 Dec 2026:** "Nobody's counting 700 LEDs on a Tuesday night." My line while logging drawer A1 after a low evening. Dry, and it fit. Bonus from the same run: the MAX7219 matrices as "a desk clock with an attitude problem."
 - **25 Dec 2026:** The Christmas Harry Potter saga: an audio-described narrator, then French Dumbledore ("Me and Amy are very sad"), fixed with a one-track English rebuild. It could land as a light callback if it worked in the end (unconfirmed).
