@@ -166,3 +166,9 @@ Rob, thinking it over on the office day: *"There's deff something that feels unf
 ### 2026-09-18 (Fri) — 28 Sep logistics wound down
 
 Rob confirmed the Mon 28 Sep annual leave is cancelled (Todoist task deleted, was never booked with work). Reminder given to cancel the Premier Inn Exeter room too if it was ever actually booked (Flex rate cancels free); booking status was never confirmed either way. This closes the practical tail of the 28 Sep plan.
+
+### 2026-12-30 (Wed, 14:05) — "did you mind me saying hello?"
+
+After Grace called his friendly message "creeping", Rob asked Mary directly whether his check-ins (25 Nov munch invite, Christmas Day hello) bothered her. Her answer, kind and straight: not unfriendly, "a little odd because we're not friends friends", she'd still say hi and chat if they bumped into each other IRL, files it as acquaintance. She said she was pleased he felt safe enough to ask.
+
+My read given to Rob: the instinct (nobody is disposable) is good and isn't creepy. What's off is the channel and the weight. After a sexual connection ends, the default is quiet, so unprompted messages read as a door left open. Her 25 Nov reply (polite, no question back) and her mirrored Christmas reply were already saying "acquaintance". The 13:50 message (long explanation of valuing her, ending "sorry if it's a bother") asked her to reassure him. Calibration going forward: acquaintances get warmth in person at events, not via messages; a reply with no question back means let it rest. Mary is the calibration point, not Grace. Also flagged once: some of the reaching-out may come from the loneliness of 29 Dec.
