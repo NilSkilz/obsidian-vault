@@ -36,6 +36,7 @@ MSG="$HEAD
 Portal: https://devon-cornwall.rsportal.org.uk/
 Notice: 0503162144877920
 PIN: 819324
+Licence no: STOKE812143RM9ZJ (from your Sept 2024 email, check vs the card)
 
 Name yourself as the driver and submit. Then tick the Todoist task (or tell me \"done\") and these stop. Hard deadline ~12 Jan."
 
