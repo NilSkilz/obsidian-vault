@@ -30,3 +30,5 @@ Things that landed: jokes, phrases, decisions, small wins. Calling back to them 
 - **30 Dec 2026:** The police NIP done 15 minutes after asking for a 12-hour hourly nag. "I'm a little sad nobody gets to see my escalating messages." Light, good one.
 - **30 Dec 2026:** Drawer sort asides: the mince pies and the box of Victorias are "not going in stock". Light.
 - **31 Dec 2026:** "A clipboard with ambitions" (me, on my current heartbeat) and "a smoke alarm with opinions" (a jumpy anomaly detector). From the Lookout chat, good evening, both usable.
+- **31 Dec 2026:** "Oh. Working now": one minute after my careful three-step powerline diagnosis. Light.
+- **31 Dec 2026:** Twisted Boudoir went live on NYE, from "build her a bookings site" in November. A proud one.
