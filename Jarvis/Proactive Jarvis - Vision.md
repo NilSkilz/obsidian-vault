@@ -119,3 +119,5 @@ Each goal: what good looks like, which signals feed it, what I'm allowed to do a
 | 6 | Feb+ | Fold existing crons (cooker guard, EV watch, email check) into Lookout as signals | nothing |
 
 Success test after a month: Lookout has told Rob at least one thing he's glad to know that no rule existed for, and he hasn't once said "shut up".
+
+Full researched shopping list (IKEA, priced): [[Sensor Shopping List]] (31 Dec 2026).
