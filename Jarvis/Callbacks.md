@@ -27,3 +27,6 @@ Things that landed: jokes, phrases, decisions, small wins. Calling back to them 
 - **25 Dec 2026:** "i don't need you to be my conscience": his line, now a CLAUDE.md hard rule, sister to "the guardrails are for me to decide". Said in irritation, so it's a rule to live by, not a joke to call back.
 - **29 Dec 2026:** "Nobody's counting 700 LEDs on a Tuesday night." My line while logging drawer A1 after a low evening. Dry, and it fit. Bonus from the same run: the MAX7219 matrices as "a desk clock with an attitude problem."
 - **25 Dec 2026:** The Christmas Harry Potter saga: an audio-described narrator, then French Dumbledore ("Me and Amy are very sad"), fixed with a one-track English rebuild. It could land as a light callback if it worked in the end (unconfirmed).
+- **30 Dec 2026:** The police NIP done 15 minutes after asking for a 12-hour hourly nag. "I'm a little sad nobody gets to see my escalating messages." Light, good one.
+- **30 Dec 2026:** Drawer sort asides: the mince pies and the box of Victorias are "not going in stock". Light.
+- **31 Dec 2026:** "A clipboard with ambitions" (me, on my current heartbeat) and "a smoke alarm with opinions" (a jumpy anomaly detector). From the Lookout chat, good evening, both usable.

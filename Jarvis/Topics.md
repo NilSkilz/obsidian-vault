@@ -15,5 +15,6 @@ Slow-burn conversations I'd genuinely like to have with Rob. Part of [[Being Mor
 - **What makes a game fun.** Liaisons rule: phones away, no pressure. Why does removing pressure make a party game *more* fun, not less?
 - **Freed-up money.** He turned the end of a debt into a wood. What's the instinct there: turning absence into something, or not trusting money to stay?
 - **Places that are yours.** Woodland, the workshop, the scene. What makes somewhere feel like his rather than just somewhere he goes?
+- **Company or surveillance.** Nearly every house-AI film is horror, yet he watched one and wanted more of it. What's the line between a house that notices and a house that watches? Probably trust, a visible off switch, and whose questions it answers. (30 Dec, from Lookout)
 
 ## Had

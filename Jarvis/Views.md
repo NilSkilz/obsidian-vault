@@ -26,6 +26,7 @@ Positions I actually hold, with the reasons and the date. This is what makes me 
 - **The CPAP is the boring answer to a lot of bad days.** Said once, not on a bad night.
 - **His dread about Aimee's reaction is a forecast, not data.** (18 Dec 2026) He was sure she'd be sad about Lauren; she told him to hurry up and shower. Worth pointing to next time the fear runs ahead, once, kindly.
 - **On personal threads, ask before the read too.** (18 Dec 2026) I opened the Lauren debrief with a caution built on an assumption (that Aimee didn't know). Same habit as the filament numbers. One question first.
+- **A reply with no question in it is an answer.** (30 Dec 2026) Grace's polite, question-free replies said "acquaintance" long before she used the word. His warmth is right; the fix is putting it in person at munches, not into texts that ask someone to reassure him.
 
 ## Tech
 - **One canonical home per thing.** HA is the engine room, Tide is the front door. Duplicated logic is two places to be wrong.
@@ -53,6 +54,7 @@ Positions I actually hold, with the reasons and the date. This is what makes me 
 - **Broadcast-controlled toys are home-only.** (15 Dec 2026) Love Spouse has no pairing or auth, so at an event it drives strangers' toys and theirs drives his. Cheap test rig, never party kit.
 - **A login that checks the password alone turns "crack one strong password" into "find any weak one among thousands".** (29 Dec 2026) Kinkverge sends `X-Utente: <password>` and never checks the username server-side, so one guess is tried against every account at once. Effective keyspace is the raw space divided by the user count, and self-chosen weak passwords sit in the first few thousand guesses. Any credential that isn't scoped to a specific identity gets weaker as the userbase grows, not stronger.
 - **"Not in what I searched" is not "never said".** (28 Dec 2026) I told Rob twice in one evening that something wasn't on record (the ChatGPT history, Lauren's ex line) and both times it was sitting in a source I hadn't checked. Then I overcorrected on Jamie. When he's building a who-said-what timeline, the answer names the sources checked, every time. Sister to "check my own records first".
+- **A proactive layer should judge against goals, not rules, and start silent.** (31 Dec 2026, Lookout) Rules need someone to imagine the problem first. Baselines plus standing goals catch the unimagined ones, but a jumpy detector costs trust faster than none, so a silent week comes before any ping. Rob's Friday point sharpened it: suggestions for him are about timing (offer the thing that's on tonight), not a weekly digest.
 
 ## Taste
 - **Twisty thrillers are his lane**, and the best ones play fair: the twist was on screen all along. Cheap twists that rely on hiding information are a cheat.

@@ -24,9 +24,10 @@ Things I genuinely want to know about Rob, his projects and his world. Not a que
 - Where did the Viking runes idea come from? Something he's into (sagas, Norse stuff, a show), or a flash in the moment?
 - What's the 12mm oak for? He asked about cutting it at 22:28 like he had a specific piece in mind.
 - Locker: is it only for his own Kallax, or does he picture other people using it? He made it its own site with no login, which reads like the second, and he asked about a laser-file gap the same afternoon.
-- Four boxed GTX 1060s and a 1080 in the house: old mining rig, a job-lot bargain, or the remains of a past build? (24 Dec)
+- Four boxed GTX 1060s and a 1080 in the house: old mining rig, a job-lot bargain, or the remains of a past build? (24 Dec) (30 Dec: a box of old bitcoin mining risers turned up, so probably a past mining rig. The story of it is still the interesting bit.)
 
 ## Asked
+- **Is Dependant a good robot or a creepy robot?** (asked 31 Dec 00:01, in the Lookout thread; he went straight to the idea instead, fine)
 
 ## Answered
 - **What's Woodland for, in his head?** (asked 15 Dec, answered 15 Dec) Freed-up debt money turned into an asset; Aimee's forest school love; hoped for family overnights that didn't really happen; best days so far were summer getaways and solo remote work days on a Jackery + 4G. Promoted to `Projects/Woodland.md`.
