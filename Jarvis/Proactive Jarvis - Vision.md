@@ -47,4 +47,71 @@ HA today: 235 sensors but only 6 temperature, **1 humidity**, 1 motion (Play Roo
 ## Status
 
 - Phase 1 (house anomaly, silent mode) queued on Night Shift: https://trello.com/c/KcbHj1Zo
-- Phases 2+ (life layer, wants layer) not started. Price watch is the easiest next win.
+- Phases 2+ planned in "How: the build plan" below (31 Dec). Price watch is the easiest next win.
+
+## How: the build plan (31 Dec 2026, 00:20)
+
+Working name: **Lookout** (coastguard on the cliff, fits the Crackington naming). One system, not a pile of crons.
+
+### The trick
+
+A cron is a rule per problem: someone has to imagine the problem first. Lookout is fixed plumbing (collect everything, learn normal, judge) with the *open* part at the end: a judgement call made against standing goals. Things nobody thought of get caught three ways:
+1. **Any signal** going weird against its own normal, rule or no rule.
+2. **The investigator** gets an open brief and every tool, so it can join dots across systems ("solar's down, but it's sunny, and the inverter went offline at 11:02").
+3. **The weekly think**, which looks across all the layers at once (mood dipping + sleep short + spend up + no builds for 3 weeks).
+
+### Pipeline
+
+```
+signals ──> lookout.db ──> baselines ──> observations ──> triage ──> investigator ──> Rob (rarely)
+                                                             │              │
+                                                         taste.md  <── 👍 / 👎 replies
+```
+
+1. **Collectors** (write to `~/.local/state/lookout/lookout.db`, sqlite):
+   - `lookout-ha.py`: systemd user service on the HA websocket, every `state_changed`, numeric values downsampled to 5 min. Live, zero polling.
+   - `lookout-poll.py` hourly: Tide mood/health/sleep/finances, calendar, Todoist, Tide projects + stock, email-check verdicts, EV, GlitchTip, infra (pct/qm/df).
+   - Existing crons become **signal sources** over time instead of each one deciding to ping on its own.
+2. **Baselines** (nightly): per entity, hour-of-week median + spread; never-seen-before states; normal combinations (who's home vs doors vs power). Life signals get a rolling 14-day baseline. No hand-set thresholds.
+3. **Observations**: a detector turns deviations into structured rows: `what, how unusual, since when, which goal it touches, raw values`. Same schema for every layer, so new signals plug in without new code.
+4. **Triage** every 15 min, shell-gated: no new observations, nothing runs, costs nothing. Otherwise a cheap model (gpt-mini, via ai-ask.py) reads the observations + `Goals.md` + `taste.md` and scores each one: ignore / log / investigate.
+5. **Investigator**: a full Jarvis run (`claude -p`, tools, vault) with an open brief: work out what's actually going on, fix it if it's in remit, tell Rob only if he'd want to know, write what it found to the day's log. Capped at a few runs a day.
+6. **Taste loop**: every Lookout message ends with 👍 / 👎 (a reply or reaction). Verdicts go into `taste.md` with the reason, and triage reads it. Rob tunes the signal level by reacting, never by editing config.
+
+### Goals.md (the standing brief)
+
+Each goal: what good looks like, which signals feed it, what I'm allowed to do alone, what needs Rob. Draft goals:
+
+| Goal | Good looks like | Mine to do alone | Needs Rob |
+|---|---|---|---|
+| House healthy | temps/humidity/power in normal range, nothing left on, nothing leaking | restart services, kick wifi clients, turn off a forgotten plug, chase deliveries | anything physical, anything costing money |
+| Infra up | every CT/VM running, disks fine, crons alive | fix and retry (already standing) | hardware, F1 |
+| Rob OK | mood/sleep/food steady, making things | one gentle suggestion per dip, logged in Curiosity/Callbacks style | never pushed, never on a bad night |
+| Money steady | spend near baseline | flag with the rows, never a total from a matcher | everything else |
+| Wants + projects | Wishlist at a real low, projects moving | watch prices, check stock vs a build's parts, draft a project idea | buying |
+
+### Layers, concretely
+
+- **House:** the HA collector does nearly all of it. New sensors (CO2, leak, plugs) get picked up automatically the day they're paired: no new code, which is the point.
+- **Wants:** `lookout-prices.py` daily on the Todoist Wishlist + Tide projects parts. Keeps a price history per item and only raises an observation at a genuine low (below its 90-day minimum, or a real sale, not "was £999"). Plus a weekly **project matcher**: Tide stock vs Inspiration Log + projects shelf: "you've got 80% of the parts for X".
+- **Life:** no 15-minute pings, ever. A **weekly think** (Sunday evening, quiet-jobs slot) reads the week's mood, sleep, food, calendar, spend and build activity, and may propose at most **one** real thing (a group, a course, a walk, a build, a night off). Rules carried over: land it once, never on a low night, an unanswered suggestion gets dropped. It searches for real local options the way it found Andy's Man Club.
+
+### Guardrails
+
+- One dial in `~/.config/lookout.conf`: off / silent / quiet (max 1 ping a day) / normal (max 3). Says "fewer" means turn it down, permanently.
+- No repeat pings on unchanged state. No automating over an open fault. Quiet hours go to tg-outbox until 08:00, unless it's an actual emergency (leak, CO2, smoke, cooker on while out).
+- Privacy: Lookout lives Rob-side. No narrating Aimee's or the kids' movements beyond what HA already shows, and the life layer is about Rob only.
+- Budget: triage costs pennies; investigator runs capped per day; the whole thing added to cron-health's JOBS table so it can't die silently.
+
+### Phases
+
+| # | When | What | Rob's part |
+|---|---|---|---|
+| 1 | Tonight (Night Shift) | HA collector + baselines + silent digest to a file | nothing |
+| 2 | ~7 Jan | Read a week of "would have flagged", incl. Storm Eric night. Turn on triage + investigator at "quiet" with 👍/👎 | read the list, 10 min |
+| 3 | Jan | Goals.md finalised, price watch (air assist first), project matcher | edit the goals draft |
+| 4 | Jan/Feb | Life layer weekly think, after 2 weeks of the others behaving | nothing, just react |
+| 5 | Whenever bought | Sensors: GRILLPLATS plugs, snug CO2/PM2.5, room temp/humidity, leak | buy + pair them |
+| 6 | Feb+ | Fold existing crons (cooker guard, EV watch, email check) into Lookout as signals | nothing |
+
+Success test after a month: Lookout has told Rob at least one thing he's glad to know that no rule existed for, and he hasn't once said "shut up".
