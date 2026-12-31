@@ -94,7 +94,11 @@ Each goal: what good looks like, which signals feed it, what I'm allowed to do a
 
 - **House:** the HA collector does nearly all of it. New sensors (CO2, leak, plugs) get picked up automatically the day they're paired: no new code, which is the point.
 - **Wants:** `lookout-prices.py` daily on the Todoist Wishlist + Tide projects parts. Keeps a price history per item and only raises an observation at a genuine low (below its 90-day minimum, or a real sale, not "was £999"). Plus a weekly **project matcher**: Tide stock vs Inspiration Log + projects shelf: "you've got 80% of the parts for X".
-- **Life:** no 15-minute pings, ever. A **weekly think** (Sunday evening, quiet-jobs slot) reads the week's mood, sleep, food, calendar, spend and build activity, and may propose at most **one** real thing (a group, a course, a walk, a build, a night off). Rules carried over: land it once, never on a low night, an unanswered suggestion gets dropped. It searches for real local options the way it found Andy's Man Club.
+- **Life:** two parts.
+  - **Options shelf** (`Jarvis/Lookout/Options.md`): real local things with their schedules, built up in advance: Andy's Man Club Launceston (Mon 7-9pm), Okehampton (Mon), other groups, walks, mindfulness sessions, rope/scene socials, workshop nights. Researched once, refreshed monthly, so the option is ready when the moment comes.
+  - **Right-moment match** (Rob, 31 Dec 00:2x: "if I'm down on a Friday and there's one that night, that's the time to suggest it"): when a low shows up (Tide mood, or how he sounds in chat), check the shelf for something *today or tomorrow* he could actually get to. If there's a match, offer it once, in one line, with the time and place. If nothing fits the moment, say nothing: a suggestion for next Monday when he's low on a Friday is noise.
+  - **Weekly think** (Sunday evening, quiet-jobs slot) stays for the slow patterns only (sleep short for weeks, no builds for a month) and for restocking the shelf. It never delivers the mood suggestions itself.
+  - Rules carried over: land it once, never pushed on a really bad night, unanswered = dropped.
 
 ### Guardrails
 
@@ -110,7 +114,7 @@ Each goal: what good looks like, which signals feed it, what I'm allowed to do a
 | 1 | Tonight (Night Shift) | HA collector + baselines + silent digest to a file | nothing |
 | 2 | ~7 Jan | Read a week of "would have flagged", incl. Storm Eric night. Turn on triage + investigator at "quiet" with 👍/👎 | read the list, 10 min |
 | 3 | Jan | Goals.md finalised, price watch (air assist first), project matcher | edit the goals draft |
-| 4 | Jan/Feb | Life layer weekly think, after 2 weeks of the others behaving | nothing, just react |
+| 4 | Jan/Feb | Life layer: options shelf + right-moment match, then the weekly think | nothing, just react |
 | 5 | Whenever bought | Sensors: GRILLPLATS plugs, snug CO2/PM2.5, room temp/humidity, leak | buy + pair them |
 | 6 | Feb+ | Fold existing crons (cooker guard, EV watch, email check) into Lookout as signals | nothing |
 
