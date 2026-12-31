@@ -217,3 +217,16 @@ Not in Plex (offered for Radarr, confirmed absent):
 - The Truman Show (1998) - family sofa, reality-is-fake twist (Don't Worry Darling lane).
 
 Notes: Still banked: Memento (pitched 20 Nov), Tenet, The Game, Cube, Guardians Vol. 3, Dredd, Trollhunter, Princess Bride (pitched), Blade Runner.
+
+## 2026-12-31
+
+Taste read: Firefly binge plus Serenity this week, Hunger Games Mockingjay 1+2 and Sunrise on the Reaping, LOTR/Hobbit and Apes runs before that. Space-western crew banter and big-canvas adventure are the live vein.
+
+In Plex, unwatched (if he somehow hasn't seen them):
+- Pitch Black (2000) - 7.7, sci-fi horror with Vin Diesel, banked for weeks, the grittier cousin of the Firefly itch. After hours.
+- Guardians of the Galaxy Vol. 3 (2023) - 9.4, ragtag-crew space adventure, Vol. 1 watched. Family sofa (12A, a bit sad for animal lovers).
+
+Not in Plex (offered for Radarr):
+- Big Trouble in Little China (1986) - Carpenter/Kurt Russell, adventure comedy with Firefly-style swagger. Family-ish sofa (PG-13).
+- Tremors (1990) - creature-feature comedy, Shaun/Tucker and Dale lane. Family sofa for the boys.
+- Bone Tomahawk (2015) - Western that turns into horror, Firefly western meets Weapons. After hours, gory.
