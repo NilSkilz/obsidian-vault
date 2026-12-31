@@ -46,7 +46,7 @@ HA today: 235 sensors but only 6 temperature, **1 humidity**, 1 motion (Play Roo
 
 ## Status
 
-- Phase 1 (house anomaly, silent mode) queued on Night Shift: https://trello.com/c/KcbHj1Zo
+- Phase 1 (house anomaly, silent mode) **BUILT 31 Dec 2026** on Night Shift, running since 01:41. How it works and how to read it: [[Lookout]]. Digest: `~/.local/state/lookout/digest/week.md`. Card: https://trello.com/c/KcbHj1Zo
 - Phases 2+ planned in "How: the build plan" below (31 Dec). Price watch is the easiest next win.
 
 ## How: the build plan (31 Dec 2026, 00:20)
