@@ -49,7 +49,7 @@ The household's two cars, with MOT/tax renewal dates. Checked 2026-08-22 against
 - **One Direct**: Fiesta insurer since 22 Oct 2026 (switched from Sheilas' Wheels 21 Oct). **Sorted:** policy issued 22 Oct 06:43, Rob has the certificate and confirmed everything is in order (24 Oct). Their documents are portal-only, the email just says "log in to see your documents", so a mail watcher for the certificate will never fire. Watcher retired.
 - **Aviva** (two DDs, ~£45 + £13.51): home + life, not motor.
 
-**Open bill (14 Dec 2026):** Wrench invoice 1580, £122.20, due 29 Dec, for a shock absorber replacement done 11 Dec 2026 by Jamie (£68.08 part + labour). Pay by bank transfer, but check the account details match what Jamie gave Rob directly before sending money (Wrench's own email asked for a personal account).
+**Overdue bill (14 Dec 2026, now overdue as of 1 Jan 2027):** Wrench invoice 1580, £122.20, due 29 Dec, for a shock absorber replacement done 11 Dec 2026 by Jamie (£68.08 part + labour). Pay by bank transfer, but check the account details match what Jamie gave Rob directly before sending money (Wrench's own email asked for a personal account). Jamie's payment reminder (1 Jan) says he can't match a payment against it, so it's either unpaid or paid without a traceable reference; if Rob has paid, he needs to reply to Jamie directly to confirm.
 
 Note: on the first MOT check Rob misheard/gave the wrong reg (CV54 POA, a 2004 VW Bora that came back untaxed + long-expired MOT — not his car). If a plate lookup ever comes back scary, read it back to confirm before alarming him.
 
