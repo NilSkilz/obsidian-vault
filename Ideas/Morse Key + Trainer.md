@@ -31,3 +31,7 @@ Crowded field of small apps: Morse Mania (270 levels, the established one), Mors
 
 ## Status
 Idea only. Not started.
+
+## Reference: Children of Men "Kubris" rig (added 1 Jan 2027)
+Rob's actual target look. Nigel's son Alex plays "Kubris" (Tetris x Rubik's cube, designed by Mark Coleran) via small plastic discs on his fingertips, thin black wires running back to a wrist-worn unit, fingers twitching in the air. Writeup: https://scifiinterfaces.com/category/children-of-men-2007/
+Build translation: flex sensors or a tiny IMU per fingertip, wired to an ESP32-S3 on the back of the hand/wrist, BLE HID out. Tap Strap 2 is the off-the-shelf nearest: https://shop.tapwithus.com/products/tapwithus-tap-strap-2-wearable-keyboard-mouse-air-gesture-controller (~$99, open SDK, remappable).
