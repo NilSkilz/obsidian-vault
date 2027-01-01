@@ -43,5 +43,12 @@ Rob: Tap Strap is overkill; wants finger twitches, **index = dah, middle = dit**
 - Calibration step on startup: "twitch index, twitch middle" sets per-user thresholds.
 - Trainer bonus: rest hand on desk, trainer could also read the same glove.
 
+## Wristband version: cheap EMG vs pressure band (1 Jan 2027)
+Rob: MyoWare looks cool, any cheap Chinese version, ideally a wrist bracelet.
+- **Catch with EMG at the wrist:** the finger muscles live in the forearm; the wrist is mostly tendon, so surface EMG there is weak. Real EMG setups sit a hand-width below the elbow (uMyo finger builds: two units near the elbow for fingers, one at the wrist for the thumb).
+- **Cheap EMG options:** generic "EMG muscle sensor" boards on AliExpress (MyoWare v1 clones, single channel, snap-electrode leads), roughly £5-15 but quality is a lottery (even genuine MyoWare 2.0 sales are paused at SparkFun with reviews of dead units). Seeed Grove EMG Detector (~£25, the respectable budget one). **uMyo** by Ultimate Robotics: open-source, wireless, ~$39/channel, dry-electrode bracelet option, the closest to a hobby Myo. gForce (OYMotion) 8-channel armband exists but is expensive/backordered. Rob's TENS gel pads fit snap-electrode leads for testing.
+- **Jarvis pick for the bracelet: force myography (FMG).** A ring of 4-6 force sensors (FSRs, or DIY Velostat pads) inside a snug wristband reads the tendons bulging when a finger moves. MIT's WristFlex did finger-pinch detection this way; an open-source FSR armband (github.com/newdexterity/FMGinterface) beat raw EMG on gestures. Cheap (FSRs ~£2-5 each, Velostat pennies), no gel, no noise, ESP32-S3 ADC pins. Index vs middle = different tendon pattern, learned in the calibration step (simple nearest-pattern classifier, not ML-heavy). Most "bracelet" of all the options.
+- Plan if built: prototype FMG band first (cheap, quick), one £10 clone EMG board alongside for the fun of it.
+
 ## Status
 Idea only. Not started.
