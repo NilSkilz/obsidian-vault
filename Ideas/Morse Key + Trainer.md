@@ -29,9 +29,19 @@ Rob asked about sensing taps without buttons.
 ## Existing morse games (checked 1 Jan 2027)
 Crowded field of small apps: Morse Mania (270 levels, the established one), Morse Code Learner (has a "rhythm" repeat-the-pattern mode), Word Blitz, Morse Dot, Talari, DotDash (Koch + adaptive speed), Morse Command (ear-first). LCWO.net is the classic free Koch trainer. None found doing a proper note-highway rhythm game scored on timing, so that angle still looks open.
 
-## Status
-Idea only. Not started.
 
 ## Reference: Children of Men "Kubris" rig (added 1 Jan 2027)
 Rob's actual target look. Nigel's son Alex plays "Kubris" (Tetris x Rubik's cube, designed by Mark Coleran) via small plastic discs on his fingertips, thin black wires running back to a wrist-worn unit, fingers twitching in the air. Writeup: https://scifiinterfaces.com/category/children-of-men-2007/
 Build translation: flex sensors or a tiny IMU per fingertip, wired to an ESP32-S3 on the back of the hand/wrist, BLE HID out. Tap Strap 2 is the off-the-shelf nearest: https://shop.tapwithus.com/products/tapwithus-tap-strap-2-wearable-keyboard-mouse-air-gesture-controller (~$99, open SDK, remappable).
+
+## Twitch sensing, no Tap Strap (1 Jan 2027)
+Rob: Tap Strap is overkill; wants finger twitches, **index = dah, middle = dit**.
+- Key insight: one finger per symbol means the sensor only has to catch the *onset* of a twitch, not hold duration. Firmware does the timing (gap between twitches = letter/word break). That opens up sensors that are bad at duration.
+- **Jarvis pick: flex sensors** on the back of the index and middle finger (fingerless glove or printed clips). Analog in, threshold with hysteresis, a few ms debounce. Two resistors + two ADC pins on the ESP32-S3. Commercial 2.2" strips ~£8-10 each, or DIY for pennies with Velostat sandwiched in conductive tape.
+- Option B: tiny IMU on each fingernail (the Kubris-disc look). Detect the flick as an accel spike. More wires, more tuning.
+- Option C: EMG (MyoWare) on the forearm, the "pure twitch" version with nothing on the fingers. Index vs middle separation through surface EMG is unreliable with hobby sensors and ~£40/channel. Cool, not first.
+- Calibration step on startup: "twitch index, twitch middle" sets per-user thresholds.
+- Trainer bonus: rest hand on desk, trainer could also read the same glove.
+
+## Status
+Idea only. Not started.
