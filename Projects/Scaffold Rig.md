@@ -96,6 +96,8 @@ Rob asked for a Locker-style app where he enters the tubes and fittings he owns,
 - **Seeded from this file:** 6x 470 capped, 10x 101 short tee, 4x 131 flange. The **D2 bench frame** is the starter design. Its bill confirms the plan: all 10 tees used, buy 2 flanges + 2 elbows (top bar) + 2 crossovers (mid uprights), cut 2x1200, 2x1030, 4x430. Modelled with a continuous 1030 rail, so the mid upright joint comes out as a crossover. The D2 note above says 126 two-socket cross, which only works if the rail is split at the mid upright. Worth settling before buying.
 - Fitting codes are only shown where I'm confident (101, 126, 131). The rest are names only, and Rob can set codes in Inventory.
 - Designs save in the browser (localStorage), so they're per-device. Export/import JSON moves them between devices.
+- **Cushions (1 Jan 2027, 22:50):** Rob has made up the massage-chair upholstery: **2 leg cushions** (run along the tube under them) and **1 chest cushion** (sits across its tube, peanut shape). They're in the palette and inventory. Sizes are my guesses from typical chairs (leg 430x150, chest 460x300, foam 60/70 + 12mm ply base) **until Rob measures them**. Each cushion can tilt round its pole in 15° steps, and the Bill counts 2 fixings per cushion (U-bolt or half coupler, per the attachment notes below).
+- **Owns some 150mm tubes** (Rob, 1 Jan 2027; quantity not given). Adding them in Inventory failed because the number boxes committed on every keystroke (typing 150 over 600 gave 600150). Fixed with buffered boxes.
 
 ## Fuck-io mount (decided 9 Sept 2026)
 
