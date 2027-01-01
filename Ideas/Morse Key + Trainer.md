@@ -51,7 +51,7 @@ Rob: MyoWare looks cool, any cheap Chinese version, ideally a wrist bracelet.
 - Plan if built: prototype FMG band first (cheap, quick), one £10 clone EMG board alongside for the fun of it.
 
 ## £20 smart ring as a tap key (1 Jan 2027)
-Rob spotted a "Goldmans Halo" smart ring at B&M for £20, asked if it could be hacked to detect taps on the ring itself.
+Rob spotted a "Goodmans Halo" (spelled Goldmans at first) smart ring at B&M for £20, asked if it could be hacked to detect taps on the ring itself.
 - Couldn't find any teardown or chip info for the Goldmans ring. It's almost certainly a rebadged Chinese OEM ring; the companion app it asks for gives away which family.
 - **If it's the Colmi R02 family (QRing app, BlueX RF03 SoC, STK8321 accelerometer): very hackable.** OTA over BLE with no signing, atc1441's ATC_RF03_Ring custom firmware + web flasher, open Python client (tahnok/colmi_r02_client), Gadgetbridge support, someone's already made one a MIDI controller. Other cheap rings use Dialog DA14584 and also take unsigned OTA.
 - **Stock firmware is useless for this:** accel only reported about once a second. Needs custom firmware streaming raw accel or running tap detection on the ring.
@@ -59,6 +59,8 @@ Rob spotted a "Goldmans Halo" smart ring at B&M for £20, asked if it could be h
 - Risk: some cheap rings have a non-functional accelerometer, and batches vary. £20 is fine as a punt; check the app before flashing anything.
 - Verdict: best value prototype of the lot if it's the right chip. No soldering, it's already a wearable with battery and BLE.
 - Refs: https://github.com/atc1441/ATC_RF03_Ring , https://github.com/tahnok/colmi_r02_client , https://hackaday.com/2025/03/04/cheap-hackable-smart-ring-gets-a-command-line-client , https://hackaday.com/2024/06/16/new-part-day-a-hackable-smart-ring
+- **Update 1 Jan 13:35, box photo:** it's **Goodmans** (Peers Hardy brand), app is **"Goodmans Fit Pro"** (Android package com.oplayer.goodmansfitpro). That's the **Oplayer / FitPro** white-label family (same stack as cheap FitPro bands), NOT QRing/Colmi. Ring cell 12mAh, 200mAh charging case, made in Hunan 03/2026. No known custom firmware or open protocol for Oplayer rings, so the atc1441 route doesn't apply. Revised verdict: a gamble, would mean sniffing BLE and probably no raw accel stream. For the ring-tap idea, buy a **Colmi R02 (QRing app)** instead, similar money on AliExpress/Amazon, and the hacking is already done.
+  Ref: https://appgoblin.info/apps/com.oplayer.goodmansfitpro
 
 ## Status
 Idea only. Not started.
