@@ -50,5 +50,15 @@ Rob: MyoWare looks cool, any cheap Chinese version, ideally a wrist bracelet.
 - **Jarvis pick for the bracelet: force myography (FMG).** A ring of 4-6 force sensors (FSRs, or DIY Velostat pads) inside a snug wristband reads the tendons bulging when a finger moves. MIT's WristFlex did finger-pinch detection this way; an open-source FSR armband (github.com/newdexterity/FMGinterface) beat raw EMG on gestures. Cheap (FSRs ~£2-5 each, Velostat pennies), no gel, no noise, ESP32-S3 ADC pins. Index vs middle = different tendon pattern, learned in the calibration step (simple nearest-pattern classifier, not ML-heavy). Most "bracelet" of all the options.
 - Plan if built: prototype FMG band first (cheap, quick), one £10 clone EMG board alongside for the fun of it.
 
+## £20 smart ring as a tap key (1 Jan 2027)
+Rob spotted a "Goldmans Halo" smart ring at B&M for £20, asked if it could be hacked to detect taps on the ring itself.
+- Couldn't find any teardown or chip info for the Goldmans ring. It's almost certainly a rebadged Chinese OEM ring; the companion app it asks for gives away which family.
+- **If it's the Colmi R02 family (QRing app, BlueX RF03 SoC, STK8321 accelerometer): very hackable.** OTA over BLE with no signing, atc1441's ATC_RF03_Ring custom firmware + web flasher, open Python client (tahnok/colmi_r02_client), Gadgetbridge support, someone's already made one a MIDI controller. Other cheap rings use Dialog DA14584 and also take unsigned OTA.
+- **Stock firmware is useless for this:** accel only reported about once a second. Needs custom firmware streaming raw accel or running tap detection on the ring.
+- **Morse mapping:** a knock on the ring is an impulse, so no hold duration. But a 3-axis accelerometer knows WHICH way it was hit: thumb tapping the side of the ring = dit, tapping the top face = dah. Same one-symbol-per-gesture trick as the twitch glove. Fallback: single knock = dit, double knock = dah (slower).
+- Risk: some cheap rings have a non-functional accelerometer, and batches vary. £20 is fine as a punt; check the app before flashing anything.
+- Verdict: best value prototype of the lot if it's the right chip. No soldering, it's already a wearable with battery and BLE.
+- Refs: https://github.com/atc1441/ATC_RF03_Ring , https://github.com/tahnok/colmi_r02_client , https://hackaday.com/2025/03/04/cheap-hackable-smart-ring-gets-a-command-line-client , https://hackaday.com/2024/06/16/new-part-day-a-hackable-smart-ring
+
 ## Status
 Idea only. Not started.
