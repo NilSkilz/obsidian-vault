@@ -87,11 +87,22 @@ Ask them to cut to the list on the saw there; stockholders usually do it free or
 
 **Still needed:** long lengths for uprights and rails (stockholder), more flanges if the design goes past four legs (131 or 132, either works; Scaffold Mart 132 £4.73), plus swivels/elbows per the legend.
 
+## Jetty: the 3D rig sandbox (built 1 Jan 2027)
+Rob asked for a Locker-style app where he enters the tubes and fittings he owns, then drags them around in 3D, slides tees and sees the rig. **Live at https://jetty.cracky.co.uk** (code `~/projects/jetty`, local git only, straight to main like Locker; README has the architecture).
+
+- 33.7 tube, axis-aligned (no raked swivel braces yet). Clamps are generic: the app works out what fitting each joint needs from what's plugged in (tee, two-socket cross, elbow, side outlet tee/elbow, crossover...) and flags collars, loose fittings, overlapping clamps and a capped end sitting in a socket.
+- Drag a tee along its tube and everything plugged into it comes too (stops at the tube end). "Lift" drags vertically, "Single" pulls one part free. Palette drops snap into sockets/flanges. Tapping a clamp offers "+ tube" on each free socket.
+- Bill tab: used vs owned per tube length and fitting type, a cut list from 5m bars (3mm kerf), copyable shopping list. Inventory tab is editable.
+- **Seeded from this file:** 6x 470 capped, 10x 101 short tee, 4x 131 flange. The **D2 bench frame** is the starter design. Its bill confirms the plan: all 10 tees used, buy 2 flanges + 2 elbows (top bar) + 2 crossovers (mid uprights), cut 2x1200, 2x1030, 4x430. Modelled with a continuous 1030 rail, so the mid upright joint comes out as a crossover. The D2 note above says 126 two-socket cross, which only works if the rail is split at the mid upright. Worth settling before buying.
+- Fitting codes are only shown where I'm confident (101, 126, 131). The rest are names only, and Rob can set codes in Inventory.
+- Designs save in the browser (localStorage), so they're per-device. Export/import JSON moves them between devices.
+
 ## Fuck-io mount (decided 9 Sept 2026)
 
 The [[Fuck-io]] machine will mount to this rig rather than getting its own base: v1 linear rail clamped to the tube (printed 33.7 saddle or spare key-clamp fittings bolted to the machine plate). The rig's mass and floor-bolted flanges kill the v1 tripod-wobble problem for free. Detail lives in the Fuck-io project file.
 
 ## Assets
+- Jetty sandbox: https://jetty.cracky.co.uk (`~/projects/jetty`)
 - Blueprint SVG: `~/generated/scaffold-rig-design.svg` (orthographic, scale ~1:5, three views + legend + notes)
 - Photoreal render: `~/generated/img-20260730-234237.png` (both pieces, studio floor, OpenAI image gen, 2026-07-30)
 
