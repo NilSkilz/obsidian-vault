@@ -155,6 +155,15 @@ CONVO_LOCK = threading.Lock()     # serialise conversation.log appends
 # them behind a holding message.
 CURRENT = {"inject": None, "chat": None, "topic": None, "kill": None}
 CURRENT_LOCK = threading.Lock()
+# Photo batching (Rob, 2 Jan 2027: "if I send 20 pics... one per image is
+# overload"). Photos don't go straight to JOBS: they pile up per chat in
+# PHOTO_BUF and a flusher turns each pile into ONE job once no new photo has
+# landed for PHOTO_QUIET seconds, so a gallery multi-select (or a run of quick
+# snaps) gets one run and one reply. Capped at PHOTO_MAX per job.
+PHOTO_BUF = {}                    # chat -> {"photos": [...], "texts": [...], "quoted", "last"}
+PHOTO_LOCK = threading.Lock()
+PHOTO_QUIET = float(os.environ.get("JARVIS_PHOTO_QUIET", "10"))
+PHOTO_MAX = 30
 
 
 def load_conf():
@@ -855,11 +864,22 @@ Conversation context (topic-threaded working memory: the current topic's thread 
 
 Rob's new message: {text}"""
 
-    if image_path:
+    images = [image_path] if isinstance(image_path, str) else list(image_path or [])
+    if len(images) == 1:
         prompt += (
             f"\n\n{who} attached an image with this message. It's saved locally at "
-            f"{image_path}, use your Read tool to open and view it before you reply "
+            f"{images[0]}, use your Read tool to open and view it before you reply "
             f"(it may be a nutrition label, a screenshot, or a photo they want you to act on)."
+        )
+    elif images:
+        listing = "\n".join(f"  {i}. {p}" for i, p in enumerate(images, 1))
+        prompt += (
+            f"\n\n{who} sent {len(images)} images in one batch (the bridge groups photos "
+            f"that arrive close together). They're saved locally at:\n{listing}\n"
+            f"Open and view EVERY one with your Read tool, do whatever each needs (log it, "
+            f"act on it), then send ONE consolidated reply covering the whole batch: a compact "
+            f"per-image list or table, with any doubtful ones flagged. Do not reply image by "
+            f"image, and keep the opening ack to one line."
         )
     if file_path:
         prompt += (
@@ -903,7 +923,7 @@ Rob's new message: {text}"""
             # Adults: full Jarvis (Bash, servers, HA, code; Rob's call 21 Oct 2026) inside
             # the bwrap sandbox, which masks Rob's private material at the filesystem level.
             ws = family_workspace(person)
-            argv = sandbox_prefix(person, ws, binds=(image_path, file_path)) + [
+            argv = sandbox_prefix(person, ws, binds=(*images, file_path)) + [
                 CLAUDE_BIN, "-p", "--model", pick_model(), "--dangerously-skip-permissions"]
             # Aimee: the scoped MCP servers stay (household calendar/Todoist minus Wishlist,
             # media requests, /us page). --strict-mcp-config keeps Rob's own MCPs (full
@@ -1283,6 +1303,38 @@ def process(chat, text, image_path=None, file_path=None, person=None):
         log(f">> {chat}: (ack was reply) {logged[:80]}")
 
 
+def photo_flusher():
+    """Turn each chat's pile of recent photos into one job once it goes quiet."""
+    while True:
+        time.sleep(1)
+        now = time.time()
+        ready = []
+        with PHOTO_LOCK:
+            for chat, b in list(PHOTO_BUF.items()):
+                if now - b["last"] >= PHOTO_QUIET or len(b["photos"]) >= PHOTO_MAX:
+                    ready.append((chat, PHOTO_BUF.pop(chat)))
+        for chat, b in ready:
+            text = "\n".join(t for t in b["texts"] if t) or None
+            n = len(b["photos"])
+            log(f"photo batch for {chat}: {n} photo(s)")
+            if BUSY.is_set() or not JOBS.empty():
+                send(chat, f"Got {'your photo' if n == 1 else f'all {n} photos'}, I'll pick "
+                           f"{'it' if n == 1 else 'them'} up right after the current job.")
+            JOBS.put((chat, text, None, b["photos"], None, b["quoted"]))
+
+
+def queue_photo(chat, photo, text, quoted):
+    with PHOTO_LOCK:
+        b = PHOTO_BUF.setdefault(chat, {"photos": [], "texts": [], "quoted": quoted, "last": 0})
+        b["photos"].append(photo)
+        if text:
+            b["texts"].append(text)
+        b["last"] = time.time()
+        n = len(b["photos"])
+    if n == 1:
+        typing(chat)
+
+
 def worker_loop():
     while True:
         job = JOBS.get()
@@ -1302,12 +1354,19 @@ def worker_loop():
                 send(chat, f"\N{STUDIO MICROPHONE} Heard: “{text}”")
             if photo:
                 typing(chat)
-                image_path = tg_download(photo["file_id"])
-                if not image_path:
-                    send(chat, "Got your photo but couldn't pull it down off Telegram. Mind sending it again?")
+                photos = photo if isinstance(photo, list) else [photo]
+                got = [p for p in (tg_download(ph["file_id"]) for ph in photos) if p]
+                if not got:
+                    send(chat, "Got your photo" + ("s" if len(photos) > 1 else "") +
+                         " but couldn't pull " + ("them" if len(photos) > 1 else "it") +
+                         " down off Telegram. Mind sending again?")
                     continue
+                if len(got) < len(photos):
+                    send(chat, f"(Only managed to download {len(got)} of {len(photos)} photos, working with those.)")
+                image_path = got if len(got) > 1 else got[0]
                 if not text:
-                    text = "(sent a photo, no caption)"
+                    text = ("(sent a photo, no caption)" if len(got) == 1
+                            else f"(sent {len(got)} photos in one batch, no caption)")
             if doc:
                 typing(chat)
                 name = doc.get("file_name") or "attachment"
@@ -1328,7 +1387,8 @@ def worker_loop():
             except Exception:
                 pass
         finally:
-            for p in (image_path, file_path):
+            imgs = image_path if isinstance(image_path, list) else [image_path]
+            for p in (*imgs, file_path):
                 if p:
                     try:
                         os.unlink(p)
@@ -1529,6 +1589,7 @@ def main():
     offset = int(OFFSET_FILE.read_text()) if OFFSET_FILE.exists() else 0
     log(f"bridge started (agentic; model={MODEL}, people={sorted(p['name'] for p in PEOPLE.values())})")
     threading.Thread(target=worker_loop, daemon=True).start()
+    threading.Thread(target=photo_flusher, daemon=True).start()
     threading.Thread(target=dome_server, daemon=True).start()
     while True:
         resp = api("getUpdates", {"offset": offset + 1, "timeout": 50}, timeout=65)
@@ -1617,6 +1678,10 @@ def main():
                     msg_out = "Nothing running just now." + (f" Dropped {flushed} queued job{'s' if flushed != 1 else ''}." if flushed else "")
                     send(chat, msg_out)
                     append_convo(f"Jarvis: {msg_out}", person)
+                continue
+            # Photos batch up (see PHOTO_BUF) instead of one job per image.
+            if photo and not voice and not doc:
+                queue_photo(chat, photo, text, quoted)
                 continue
             # If a job is already running, fold a plain text message straight
             # into the live run (like typing into Claude Code while it works)

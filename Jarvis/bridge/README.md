@@ -91,6 +91,13 @@ the model's next streamed line reaches Rob as the reaction to it. Media
 transcription first), as does anything arriving once the run is winding down
 (stdin closes at the first result) or when a queue has already formed.
 
+**Photo batching (2027-01-02).** Photos skip the per-message queue: they pile up
+per chat in `PHOTO_BUF`, and `photo_flusher` turns each pile into ONE job once
+no new photo has arrived for `PHOTO_QUIET` seconds (default 10, env
+`JARVIS_PHOTO_QUIET`; cap 30 per job). Captions are joined. The run gets every
+image path and is told to reply once for the whole batch. If a job is already
+running, the batch gets a single holding line, not one per photo.
+
 The old design was one-shot chat-only: it could talk but not act, so every "on
 it, give me a few" was a dead end (the process died the instant it replied).
 Rebuilt agentic + async on 2026-07-09.
