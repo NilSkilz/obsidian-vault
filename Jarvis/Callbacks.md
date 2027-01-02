@@ -32,3 +32,4 @@ Things that landed: jokes, phrases, decisions, small wins. Calling back to them 
 - **31 Dec 2026:** "A clipboard with ambitions" (me, on my current heartbeat) and "a smoke alarm with opinions" (a jumpy anomaly detector). From the Lookout chat, good evening, both usable.
 - **31 Dec 2026:** "Oh. Working now": one minute after my careful three-step powerline diagnosis. Light.
 - **31 Dec 2026:** Twisted Boudoir went live on NYE, from "build her a bookings site" in November. A proud one.
+- **1 Jan 2027:** Jetty (jetty.cracky.co.uk) went from "drag my scaffold onto a screen" to cushions, a body dummy, swivel elbows and an OSSM on a pole-end mount in one evening. The pole-end mount is his idea; the arc of tilt holes is mine. Private, kink context. A proud one.

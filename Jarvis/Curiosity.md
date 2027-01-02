@@ -26,6 +26,8 @@ Things I genuinely want to know about Rob, his projects and his world. Not a que
 - Locker: is it only for his own Kallax, or does he picture other people using it? He made it its own site with no login, which reads like the second, and he asked about a laser-file gap the same afternoon.
 - Four boxed GTX 1060s and a 1080 in the house: old mining rig, a job-lot bargain, or the remains of a past build? (24 Dec) (30 Dec: a box of old bitcoin mining risers turned up, so probably a past mining rig. The story of it is still the interesting bit.)
 
+- Children of Men came straight to mind for the finger rig. Is it a film he rewatches, or did Kubris just lodge in his head years ago?
+
 ## Asked
 - **Is Dependant a good robot or a creepy robot?** (asked 31 Dec 00:01, in the Lookout thread; he went straight to the idea instead, fine)
 

@@ -49,8 +49,8 @@ Cards from recent mornings (do NOT repeat these jokes or reuse their wording; bu
 $RECENT
 </recent>
 
-Reply with ONLY a JSON array of exactly 3 objects, no prose, no code fence:
-[{"level":"ok|info|warn|alert","title":"...","detail":"..."}, ...]
+Reply with ONLY a JSON array of exactly 1 object, no prose, no code fence:
+[{"level":"ok|info|warn|alert","title":"...","detail":"..."}]
 No em dashes anywhere.
 EOF
 
@@ -59,14 +59,14 @@ RAW="$(cd /tmp && "$CLAUDE_BIN" -p --model sonnet --tools "" --no-session-persis
 
 # Pull the JSON array out (tolerate a stray code fence) and validate it.
 CARDS="$(printf '%s' "$RAW" | sed -n '/\[/,/\]/p' | jq -c '
-  if type=="array" and length>=2 and length<=4 then
+  if type=="array" and length>=1 and length<=4 then
     map(select(type=="object" and (.title|type)=="string" and (.title|length)>0)
         | {level: (if (.level|IN("ok","info","warn","alert")) then .level else "info" end),
            title: (.title|gsub("—";", ")|.[0:80]),
-           detail: ((.detail // "")|gsub("—";", ")|.[0:260])})
+           detail: ((.detail // "")|gsub("—";", ")|.[0:420])})
   else error("bad shape") end' 2>/dev/null)" || {
   echo "model output didn't validate; leaving cards as they are"; echo "$RAW"; exit 1; }
-[ "$(jq 'length' <<<"$CARDS")" -ge 2 ] || { echo "too few valid cards"; echo "$RAW"; exit 1; }
+[ "$(jq 'length' <<<"$CARDS")" -ge 1 ] || { echo "no valid cards"; echo "$RAW"; exit 1; }
 
 NOW_HM="$(date +%H:%M)"
 NEW="$(jq --arg t "$NOW_HM" --arg u "$(date --iso-8601=seconds)" \

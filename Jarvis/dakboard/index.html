@@ -80,6 +80,10 @@
     margin-top: 3px; font-size: 13px; line-height: 1.4;
     color: rgba(255,255,255,0.82);
   }
+  /* one card on its own (daily "Jarvis's life" story): bigger type, auto-shrinks if it won't fit */
+  .card.solo { padding: 12px 18px 13px 20px; }
+  .card.solo .title { font-size: calc(30px * var(--fs, 1)); line-height: 1.2; }
+  .card.solo .detail { margin-top: 5px; font-size: calc(25px * var(--fs, 1)); line-height: 1.35; }
   #empty {
     text-align: center; padding: 30px 0; opacity: 0.55;
     font-size: 15px;
@@ -261,18 +265,29 @@
       setList(top || '<div id="empty"><span class="big">&#10003;</span>All clear</div>');
       return;
     }
+    const solo = alerts.length === 1 ? " solo" : "";
     setList(top + alerts.map(a => {
       const lvl = LEVELS.includes(a.level) ? a.level : "info";
       const time = a.time ? '<span class="time">'+esc(a.time)+'</span>' : "";
       const detail = a.detail ? '<div class="detail">'+esc(a.detail)+'</div>' : "";
-      return '<div class="card '+lvl+'"><div class="row"><span class="title">'
+      return '<div class="card '+lvl+solo+'"><div class="row"><span class="title">'
         + esc(a.title)+'</span>'+time+'</div>'+detail+'</div>';
     }).join(""));
   }
 
   // only touch the DOM when something actually changed, so cards don't re-animate every poll
   let lastHTML = null;
-  function setList(html){ if (html !== lastHTML){ lastHTML = html; listEl.innerHTML = html; } }
+  function setList(html){ if (html !== lastHTML){ lastHTML = html; listEl.innerHTML = html; fitSolo(); } }
+  // shrink the solo card's type in small steps until the panel fits the frame (e.g. when a birthday card joins it)
+  function fitSolo(){
+    const root = document.documentElement;
+    root.style.setProperty("--fs", 1);
+    if (!document.querySelector(".card.solo")) return;
+    for (let f = 1; f > 0.6 && document.body.scrollHeight > window.innerHeight + 1; ){
+      f = Math.round((f - 0.05) * 100) / 100; root.style.setProperty("--fs", f);
+    }
+  }
+  window.addEventListener("resize", fitSolo);
 
   const KEY = QS.get("k");
   async function poll(){
@@ -285,6 +300,19 @@
   }
   poll();
   setInterval(poll, 20000);
+  // reload itself within a minute whenever this page's code changes, so tweaks go live without touching the display
+  (function(){
+    let base = null;
+    async function check(){
+      try {
+        const r = await fetch(location.href, {cache:"no-store"});
+        if (!r.ok) return;
+        const t = await r.text();
+        if (base === null) base = t; else if (t !== base) location.reload();
+      } catch(e){}
+    }
+    check(); setInterval(check, 60000);
+  })();
   // reload just after midnight so the day counts roll over cleanly
   (function(){ const n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 30); setTimeout(() => location.reload(), t - n); })();
 </script>
